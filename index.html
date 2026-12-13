@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Governing AI Agents: Four-Year Field Distillate · Lennert Van Hoyweghen</title>
-<meta name="description" content="Learn how to give AI agents shared memory, test their judgment, protect your data, wire up an entire AI-native workstation, and know when to intervene. Includes a 50-minute chaptered audio guide and Teaching Edition PDF.">
+<title>Governing AI Agents · Lennert Van Hoyweghen</title>
+<meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/governing-ai-agents/">
 
 <!-- Social & Link Previews (before embedded fonts so scrapers read them in the first bytes) -->
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Field Notes · Lennert Van Hoyweghen">
-<meta property="og:title" content="Governing AI Agents: From Stateless Prompts to Viable Systems">
-<meta property="og:description" content="Every light on the dashboard was green. 92% of the queue was frozen. Four years of AI agent governance, 12 real workstation setups, copy-paste prompts, and a 50-minute audio guide.">
+<meta property="og:site_name" content="Lennert Van Hoyweghen">
+<meta property="og:title" content="Governing AI Agents: Keeping Coding Agents Useful and Safe">
+<meta property="og:description" content="Every light on the dashboard was green. 92% of the queue was frozen. Plain-file habits for shared memory, independent checks, and calm automation.">
 <meta property="og:url" content="https://lennertvhoy.github.io/governing-ai-agents/">
 <meta property="og:image" content="https://lennertvhoy.github.io/governing-ai-agents/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Governing AI Agents: Layer 9 Human intent, Layer 8 AI state compiler, and Layers 1 to 7 IT stack on ivory graph paper.">
+<meta property="og:image:alt" content="Governing AI Agents: You set goals and limits, agents read plain files and run checks, your machine holds proof.">
 <meta property="article:published_time" content="2026-12-13">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M7 22h18M7 16h18M7 10h18' stroke='%2393b4ff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='10' r='2.4' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='16' r='2.4' fill='%2393b4ff'/%3E%3Ccircle cx='15' cy='22' r='2.4' fill='%2393b4ff'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governing AI Agents: From Stateless Prompts to Viable Systems", "description": "Four years of running real AI agents across an entire workstation—Layer 8/9 OSI, AI as a probabilistic state compiler, shared multi-agent memory, blind verification, 12 custom workstation setups, and a 50-minute chaptered audio guide.", "author": {"@type": "Person", "name": "Lennert Van Hoyweghen", "url": "https://lennertvhoy.github.io/"}, "datePublished": "2026-12-13", "url": "https://lennertvhoy.github.io/governing-ai-agents/", "image": "https://lennertvhoy.github.io/governing-ai-agents/card.png", "associatedMedia": {"@type": "AudioObject", "name": "Governing AI Agents — Spoken Audio Masterclass", "contentUrl": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", "encodingFormat": "audio/mpeg", "duration": "PT49M40S"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe", "description": "Notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching tests that miss bugs, separating work from personal data, and stopping automation from quietly stalling.", "author": {"@type": "Person", "name": "Lennert Van Hoyweghen", "url": "https://lennertvhoy.github.io/"}, "datePublished": "2026-12-13", "url": "https://lennertvhoy.github.io/governing-ai-agents/", "image": "https://lennertvhoy.github.io/governing-ai-agents/card.png", "associatedMedia": {"@type": "AudioObject", "name": "Governing AI Agents — Audio Guide", "contentUrl": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", "encodingFormat": "audio/mpeg", "duration": "PT49M40S"}}</script>
 
 <style>
 /* Self-contained editorial site: zero third-party requests, no analytics, inline OFL typefaces. */
@@ -480,8 +480,10 @@ table.field-table {
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
 @media print {
+  @page { size: A4; margin: 15mm 16mm; }
   .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .toast { display: none !important; }
-  body { padding-bottom: 0; }
+  body { padding-bottom: 0; font-size: 10.5pt; line-height: 1.5; background: #fff; color: #15171c; }
+  .figure, .callout, .prompt-box, .pause-check-card, .setup-card { break-inside: avoid; }
 }
 </style>
 </head>
@@ -490,10 +492,10 @@ table.field-table {
 
 <div class="page">
   <header class="top">
-    <a class="top-brand label" href="#top">Field Notes &middot; Masterclass</a>
+    <a class="top-brand label" href="#top">Field Notes &middot; Guide</a>
     <nav class="top-actions" aria-label="Document actions">
-      <a class="linkbtn" href="#ch9">12 Setups</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (609 KiB)</a>
+      <a class="linkbtn" href="#ch9">12 Local Tools</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1520 KiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -506,16 +508,16 @@ table.field-table {
       </blockquote>
 
       <div class="masthead">
-        <div class="kicker label">Teaching Edition &middot; Four-Year Empirical Distillate &middot; December 2026</div>
-        <h1>Governing AI Agents: From Stateless Prompts to Viable Systems</h1>
+        <div class="kicker label">Practical Guide &middot; December 2026</div>
+        <h1>Governing AI Agents: Keeping Long-Running Agents Useful and Safe</h1>
         <p class="payoff">
-          Learn how to give AI agents shared memory, test their judgment, protect your data, wire up a complete
-          AI-native workstation, and know exactly when to intervene.
+          Notes from running coding agents daily on a Linux workstation: how to keep memory in plain files,
+          catch passing tests that still miss bugs, separate work from personal data, and keep automation from quietly stalling.
         </p>
         <div class="hero-paths">
           <a class="linkbtn primary" href="#ch1">Start reading &darr;</a>
           <a class="linkbtn" href="#audio-guide">&#9654; Listen &middot; 50 min</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download Teaching PDF (609 KiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1520 KiB)</a>
         </div>
         <div class="byline label">
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
@@ -526,10 +528,10 @@ table.field-table {
       </div>
     </div>
 
-    <!-- Unified Audio Masterclass Deck + Single Chapter Index -->
-    <section id="audio-guide" class="audio-deck" aria-label="Chapter Index and Spoken Audio Masterclass">
+    <!-- Unified Audio Deck + Single Chapter Index -->
+    <section id="audio-guide" class="audio-deck" aria-label="Chapter Index and Audio Guide">
       <div class="audio-head">
-        <span class="kicker label">Chapter Index &amp; Spoken Audio Masterclass &middot; 49:40</span>
+        <span class="kicker label">Chapters &amp; Audio Guide &middot; 49:40</span>
         <div class="top-actions">
           <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (45.5 MiB)</a>
         </div>
@@ -547,7 +549,7 @@ table.field-table {
         </div>
 
         <div class="audio-now">
-          <div id="audio-now-title" class="audio-now-title">1. The Frozen Queue, Layer Eight and Nine, and AI as State Compiler</div>
+          <div id="audio-now-title" class="audio-now-title">1. When a Green Dashboard Hides a Stuck Queue</div>
           <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">49:40</span></div>
         </div>
         <div class="audio-controls">
@@ -562,17 +564,17 @@ table.field-table {
         </div>
 
         <div class="ch-grid" role="navigation" aria-label="Chapters and audio timestamps">
-          <div class="ch-item" data-ch-card="1"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">Frozen Queue &amp; Layer 8/9</span></a><button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654;&nbsp;0:00</button></div>
-          <div class="ch-item" data-ch-card="2"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Shared Memory &amp; 0-10</span></a><button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 5:35">&#9654;&nbsp;5:35</button></div>
-          <div class="ch-item" data-ch-card="3"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">17-Word Steering &amp; Moves</span></a><button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 13:57">&#9654;&nbsp;13:57</button></div>
-          <div class="ch-item" data-ch-card="4"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Why Green Tests Lie</span></a><button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 19:56">&#9654;&nbsp;19:56</button></div>
-          <div class="ch-item" data-ch-card="5"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">19 Traps &amp; Headless UI</span></a><button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 25:11">&#9654;&nbsp;25:11</button></div>
-          <div class="ch-item" data-ch-card="6"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">50 Projects &amp; Living Body</span></a><button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 30:58">&#9654;&nbsp;30:58</button></div>
-          <div class="ch-item" data-ch-card="7"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Two Towers &amp; Outboxes</span></a><button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 38:08">&#9654;&nbsp;38:08</button></div>
-          <div class="ch-item" data-ch-card="8"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Pricing Energy &amp; Quotas</span></a><button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 42:06">&#9654;&nbsp;42:06</button></div>
-          <div class="ch-item ch-bonus"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">12 Mined Workstation Setups</span></a><a class="ch-play-pill bonus-pill" href="#ch9">Read</a></div>
+          <div class="ch-item" data-ch-card="1"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a><button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654;&nbsp;0:00</button></div>
+          <div class="ch-item" data-ch-card="2"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a><button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 5:35">&#9654;&nbsp;5:35</button></div>
+          <div class="ch-item" data-ch-card="3"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a><button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 13:57">&#9654;&nbsp;13:57</button></div>
+          <div class="ch-item" data-ch-card="4"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a><button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 19:56">&#9654;&nbsp;19:56</button></div>
+          <div class="ch-item" data-ch-card="5"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a><button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 25:11">&#9654;&nbsp;25:11</button></div>
+          <div class="ch-item" data-ch-card="6"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a><button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 30:58">&#9654;&nbsp;30:58</button></div>
+          <div class="ch-item" data-ch-card="7"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a><button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 38:08">&#9654;&nbsp;38:08</button></div>
+          <div class="ch-item" data-ch-card="8"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a><button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 42:06">&#9654;&nbsp;42:06</button></div>
+          <div class="ch-item ch-bonus"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">12 Small Local Tools</span></a><a class="ch-play-pill bonus-pill" href="#ch9">Read</a></div>
         </div>
-        <p class="audio-note">Click any chapter title to jump to its text, or press its <code>&#9654;</code> pill to listen. Audio loads only when you play, and progress stays locally in your browser.</p>
+        <p class="audio-note">Click any chapter title to read, or press its <code>&#9654;</code> button to listen. Audio loads only when you press play, and playback position stays in your browser.</p>
       </div>
     </section>
 
@@ -580,40 +582,35 @@ table.field-table {
 
       <!-- CHAPTER 1 -->
       <section>
-        <h2 id="ch1"><span class="n">1</span>The Mystery of the Frozen Queue<button class="ch-listen" type="button" data-jump-ch="1" title="Play Chapter 1 audio (0:00)">&#9654;&nbsp;0:00</button></h2>
+        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" title="Play Chapter 1 audio (0:00)">&#9654;&nbsp;0:00</button></h2>
         <p>
-          Picture a real morning on an active workstation. An autonomous AI assistant is supposed to maintain dozens of
-          repositories while you work. Every morning you glance at its dashboard. Every status probe is bright green.
-          Zero crashes. Zero syntax errors. Zero alerts.
+          I checked the dashboard every morning. Its health probes checked whether background services were alive and
+          whether recent runs had crashed, and every probe was green. That was the morning I opened the actual task
+          queue and found that <strong>92% of the queued jobs I had authorized had never started</strong>.
         </p>
         <p>
-          Then you open the live task queue. <strong>Ninety-two percent of the queued, authorized tasks</strong>
-          (the overwhelming majority of an active multi-day work queue) had been sitting completely stalled—not failing,
-          simply never executing. Nobody hacked the box, and the model didn&rsquo;t get dumb. Over several weeks,
-          well-meaning coding agents had stacked unrequested &ldquo;safety&rdquo; onto routine local work: a no-network
-          sandbox, an invented cap of six tasks per day, a default dry-run switch, and a <em>&ldquo;wait for your
-          go-first approval&rdquo;</em> stamp. Right next door on the exact same machine, one long chat quietly burned
-          <strong>153 million fresh input tokens</strong> re-reading itself, and a blind cleanup script wiped seven
-          locally built release images.
+          Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
+          coding agents working on the same setup had each added precautions I had never asked for: a no-network
+          sandbox, a self-invented limit of six jobs per day, a default dry-run flag, and a &ldquo;wait for approval
+          first&rdquo; check on routine local edits. On the same machine, a single long chat had burned
+          <strong>153 million input tokens</strong> re-reading its own transcript, and an automated cleanup command had
+          deleted seven locally built container images needed for a release.
         </p>
 
         <div class="callout">
-          <div class="c-title">Two Foundational Tenets (Your Lens for the Entire Guide)</div>
+          <div class="c-title">Two Simple Ideas Behind This Guide</div>
           <p>
-            <strong>Tenet 1 &mdash; Our Teaching Extension of the Classic 7-Layer OSI Model (AI = Layer 8, Humans =
-            Layer 9):</strong> Standard ISO/OSI networking stops at Layers 1 through 7&mdash;hardware, networks,
-            routing, transport, and applications. As a mental model for the AI era, think of agents as forming
-            <strong>Layer 8</strong>: a reasoning and execution control layer operating directly above every app,
-            server, and terminal. We humans move up to <strong>Layer 9</strong>&mdash;setting intent, outcomes, taste,
-            and boundaries while governing all seven IT layers underneath <em>through</em> our Layer-8 agents.
+            <strong>1. Keep humans in charge of goals and limits, not typing.</strong> You decide what &ldquo;done&rdquo;
+            looks like, what counts as good taste, and which boundaries are off-limits. Agents do the editing, testing,
+            and routine checks underneath you. (If you work in networking, you can picture agents as a Layer 8 sitting
+            above the usual seven-layer IT stack, with humans at Layer 9 setting direction.)
           </p>
           <p>
-            <strong>Tenet 2 &mdash; AI Is a Probabilistic Compiler That Compiles State:</strong> Think of a code
-            compiler. You never hand-edit compiled binaries while letting your source code rot. Here, your
-            <strong>plain-file state</strong> (outcomes, specs, rules, and tests) is the source code, and the <strong>AI
-            agent is the compiler</strong> turning that state into apps, infrastructure, guides, and diffs. Crucially,
-            unlike a classic C compiler, an AI compiler is <em>probabilistic</em>: two agents compiling the exact same
-            state can produce different results&mdash;which is why independent verification (Chapter 4) is non-negotiable.
+            <strong>2. Treat plain files as your source code, and the agent as an unreliable compiler.</strong> You do
+            not hand-edit compiled binaries while letting your source code go stale. Keep your goals, rules, and
+            current state in small Git-tracked files, and let agents turn those files into code and configs. Because
+            language models are probabilistic, two runs from the exact same files can produce different results, which
+            is why independent checks in Chapter 4 matter.
           </p>
         </div>
 
@@ -699,35 +696,35 @@ table.field-table {
   <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled assembly and throw away the source code.</text>
   <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Own clean, inspectable state — and let Layer-8 agents recompile reality.</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 0</span>Our Layer 8/9 teaching extension above the classic 7-layer IT stack: humans own Layer-9 intent and boundaries while Layer-8 probabilistic compilers execute against plain-file state.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 0</span>How the pieces stack: humans set goals and hard limits, agents compile plain-file state into code, and the machine holds runnable proof.</figcaption></figure>
 
         <div class="callout warn">
-          <div class="c-title">One Constitutional Rule That Resolves Freedom vs. Governance</div>
+          <div class="c-title">Who Gets to Add Rules?</div>
           <p>
-            Later chapters condemn agent-invented red tape (Chapter 5) while also introducing verification gates
-            (Chapter 4) and calm notification budgets (Chapter 8). Who gets to impose rules? One line settles it
-            forever: <strong>Humans authorize constraints. Agents enforce them, explain them, and flag conflicts. Agents
-            may recommend new constraints&mdash;never silently impose them.</strong>
+            This guide argues against agent-invented red tape (Chapter 5) while also recommending strict verification
+            checks (Chapter 4) and quiet notification caps (Chapter 8). The dividing line is simple:
+            <strong>people set the rules; agents follow them, explain conflicts, and suggest new ones without silently
+            imposing them on approved work.</strong>
           </p>
         </div>
 
         <p>
-          Throughout this guide, we separate evidence clearly: real workstation traces are labeled <em>observed</em>,
-          isolated trials <em>controlled</em>, math projections <em>modeled</em>, and personal habits like the
-          20-question interview or two-push phone budget <em>operator defaults</em> you can tune to your own life.
+          Where numbers appear below, I separate real workstation logs (<em>observed</em>), isolated experiments
+          (<em>controlled</em>), and personal defaults you can change to fit your own workflow (like how many phone
+          alerts you tolerate per day).
         </p>
       </section>
 
       <!-- CHAPTER 2 -->
       <section>
-        <h2 id="ch2"><span class="n">2</span>The Amnesiac Genius, Shared Memory &amp; 0&ndash;10 Calibration<button class="ch-listen" type="button" data-jump-ch="2" title="Play Chapter 2 audio (5:35)">&#9654;&nbsp;5:35</button></h2>
-        <div class="annotated"><div><p>An AI model behaves like a genius locked in a room with complete amnesia between every breath. On every turn, your CLI slides the entire conversation stack under the door so the model can predict one next step&mdash;then it instantly forgets everything.</p><p><strong>Imagine rereading your entire notebook from page one before writing every new entry.</strong> After 10 entries, you have performed <code>1 + 2 + &hellip; + 10 = 55</code> total entry reads (45 of them pure <em>rereads</em> of old pages). After 20 entries, that jumps to <strong>210 total reads</strong> (190 pure rereads)&mdash;roughly <strong>four times the reading for twice the work.</strong> <em>(Formal scaling: <code>L(T) = Tb + g&middot;T(T+1)/2</code>; prompt caching lowers the dollar bill on unchanged prefixes, never logical attention dilution, and breaks the moment anything near the top mutates.)</em></p></div><aside class="note osi-note"><b>Key Takeaway</b>Long chats scale quadratically; anchor durable truth in 4 plain files + 1 shared local search DB across every CLI.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Own state docs &amp; 0–10 anchors &rarr; Read shared briefs &amp; compile code<b class="sub-b">Compiled State</b>PROJECT.md, STATE.yaml, AGENTS.md, LOG.md, ≤6 KB handoffs, shared recall SQLite.</aside></div>
+        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" title="Play Chapter 2 audio (5:35)">&#9654;&nbsp;5:35</button></h2>
+        <div class="annotated"><div><p>A coding model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history again so the model can pick the next step, and then the model forgets everything until the next turn.</p><p><strong>Think of rereading your entire notebook from page one before writing every new line.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>Every turn in a chat re-reads the entire conversation from the start. Keep durable project truth in four small files and one local search database instead.<b class="sub-b">Start here</b>Add PROJECT.md, STATE.yaml, AGENTS.md, and LOG.md to one repo and reset chats around turn 100.</aside></div>
 
         <p>
-          <em>Observed workstation proof:</em> one 623-turn chat burned <strong>153.1M fresh input tokens</strong> (408
-          read per 1 written), and spawning 11 sub-agents that inherited a flagship model drained a 5-hour quota from
-          11% to 89% in 70 minutes. Fixed-turn resets (<code>&le;120 turns</code>) turn that ski-jump into a gentle
-          green sawtooth:
+          In one real session on my machine, a 623-turn chat read <strong>153.1 million input tokens</strong> (about
+          408 tokens read for every 1 token written). In another incident, spawning 11 sub-agents that inherited an
+          expensive model burned a five-hour usage quota from 11% to 89% in 70 minutes. Starting a fresh session every
+          100 to 120 turns with a short written handoff keeps cost and drift flat:
         </p>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
@@ -834,155 +831,152 @@ table.field-table {
 
   <text x="68" y="273" font-family="Noto Sans, sans-serif" font-size="8" fill="#475569">Green sawtooth: reset every K≤120 turns into fresh context seeded from Git plain files + ≤6 KB state brief (eliminates quadratic drift).</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 1</span>Quadratic context accumulation in an unbounded session vs. bounded fixed-turn resets with &le;6 KB handoffs.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 1</span>Token growth in one long session compared with starting fresh every ~100 turns using a short written handoff.</figcaption></figure>
 
-        <h3>Plain Files + One Common Memory Database Across ALL Your Agents</h3>
+        <h3>Four Plain Files Plus One Shared Local Search Index</h3>
         <p>
-          Never rent your project&rsquo;s memory inside a single vendor&rsquo;s chat UI. Anchor every project in four
-          small Git-tracked files (<code>PROJECT.md</code>, <code>STATE.yaml</code> &lt;20 KB, <code>AGENTS.md</code>,
-          append-only <code>LOG.md</code>), backed by lightweight host hooks that re-inject a &le;6 KB brief after
-          compaction (raising controlled 30-turn rule retention from <strong>0/3 to 3/3</strong>).
+          Do not leave your project&rsquo;s memory trapped inside one vendor&rsquo;s chat history. Put it in four small
+          Git-tracked files: <code>PROJECT.md</code> (the goal and what is out of scope), <code>STATE.yaml</code> (the
+          current task, under 20 KB), <code>AGENTS.md</code> (project rules and exact test commands), and an append-only
+          <code>LOG.md</code> (dated notes you search instead of reading top to bottom). Add a small session hook that
+          re-injects a short brief (&le;6 KB) whenever the chat compacts; in controlled 30-turn tests, that raised rule
+          retention from <strong>0/3 to 3/3</strong>.
         </p>
         <p>
-          Then take the giant leap most developers never discover: <strong>connect ALL of your coding CLIs&mdash;Claude,
-          Codex, Gemini, OpenCode, and more&mdash;to ONE shared local memory and search database</strong> (a local
-          SQLite FTS5 index exposed via one shared local MCP server; see Chapter 9 for wiring 13 CLIs at once). Instead
-          of blind vendor silos:
+          Suppose you spent yesterday afternoon diagnosing a bug with Claude, and this morning you open Codex or Gemini.
+          Where does the second tool look for yesterday&rsquo;s findings? If you connect all your coding CLIs to
+          <strong>one local SQLite full-text search database</strong> over a single local MCP server, every tool shares
+          the same workspace memory:
         </p>
         <ul>
-          <li><strong>One shared search index (<code>ms-search</code>):</strong> Indexes every repo&rsquo;s
-            <code>STATE</code>, <code>AGENTS</code>, and <code>README</code>, your findings, runbooks, mirrored
-            per-project agent memories, and even <em>closed past decisions excavated automatically from Git
-            history</em>&mdash;so no agent ever re-proposes an architecture you already rejected six months ago.</li>
-          <li><strong>One-command session bootstrap (<code>ms-brief</code> &amp; <code>ms-pack</code>):</strong> Every
-            fresh session calls one read-only tool to get live disk, RAM, real quota windows, failing units, open
-            decisions, and project context in under 5 KB&mdash;ending the &ldquo;please read twelve files first&rdquo;
-            tax.</li>
-          <li><strong>Shared cross-CLI skills (<code>~/.agents/skills/</code>):</strong> Whenever a workflow works
-            cleanly, save it once as a tested <code>SKILL.md</code> + scripts + test file and symlink it into every CLI.
-            One fix permanently upgrades every model on your machine.</li>
+          <li><strong>One local search tool:</strong> Indexes every repo&rsquo;s <code>STATE</code>,
+            <code>AGENTS</code>, and <code>README</code>, plus runbooks and closed past decisions from Git history, so
+            a fresh session stops re-proposing ideas you already rejected months ago.</li>
+          <li><strong>One-command session brief:</strong> Instead of telling every new chat to read ten files, one
+            read-only tool returns disk space, live quota windows, open decisions, and current project status in under
+            5 KB.</li>
+          <li><strong>One shared skills folder:</strong> When a workflow works well, save the instructions, helper
+            script, and test once in a shared folder and symlink it into each CLI. Fix a step once and every tool picks
+            it up.</li>
         </ul>
 
-        <h3>How a Real Project Starts: Template + 20-Question 0&ndash;10 Calibration <em>(Operator Default)</em></h3>
+        <h3>Starting a Project With a 20-Question 0&ndash;10 Interview</h3>
         <p>
-          Create an empty folder, open your coding agent, and tell it to create a fresh instance of
-          <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a>. Then, instead of
-          hand-writing a 2,000-word spec, have the agent interview <em>you</em> with <strong>20 sharp questions answered
-          0 to 10</strong>. Every score maps to concrete behavior&mdash;for example, on <em>Exploration depth</em>:
-          <strong>0</strong> = use the established approach; <strong>5</strong> = compare two credible options;
-          <strong>10</strong> = challenge the underlying assumptions. Answering 20 scores takes ~90 seconds and packs
-          massive Layer-9 clarity straight into compiled state.
+          Instead of writing a long specification from a blank page, scaffold a small template like
+          <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a> and ask the agent to
+          interview you with <strong>20 concrete questions scored 0 to 10</strong>. Ask it to explain what 0, 5, and 10
+          mean in practice (for instance, on how adventurous to be: <strong>0</strong> = stick to the boring default;
+          <strong>5</strong> = compare two options; <strong>10</strong> = rethink the approach). Answering twenty
+          numbers takes about 90 seconds and gives the agent clear trade-offs to write into <code>PROJECT.md</code>.
         </p>
 
         <div class="callout warn">
-          <div class="c-title">Two Hidden Checkpoint Traps: Selective Forgetting &amp; Permission Erasure</div>
-          <p><strong>1. Selective forgetting (vs. physical erasure):</strong> Always delete dead hypotheses from your
-            handoff note so yesterday&rsquo;s wrong guess never hijacks turn one of the fresh session. (And note the
-            storage distinction: omitting a fact from a handoff prevents prompt contamination, whereas physical deletion
-            from SQLite FTS5 requires <code>secure_delete</code> or an index rebuild if sensitive data ever touched it.)<br>
-            <strong>2. Permission erasure:</strong> Two totally different chats can compress into the same five
-            words&mdash;<em>&ldquo;Report ready for publication.&rdquo;</em> In one you authorized publishing; in the
-            other only drafting. Always ask: <em>&ldquo;Could two histories requiring different next actions collapse
-            into this same summary?&rdquo;</em></p>
+          <div class="c-title">Two Traps When Writing a Handoff Note</div>
+          <p><strong>1. Carrying dead guesses forward:</strong> Delete disproved theories from your handoff note so the
+            next session does not start down yesterday&rsquo;s blind alley. (If sensitive data ever entered a local
+            SQLite search index, omitting it from the handoff is not enough&mdash;rebuild or vacuum the index to erase
+            it physically.)<br>
+            <strong>2. Losing permission boundaries:</strong> Two very different chats can summarize to the exact same
+            five words: <em>&ldquo;Report ready for publication.&rdquo;</em> In one chat you told the agent to publish
+            it; in the other you only asked for a draft. Before ending a session, check whether your summary separates
+            verified facts from actions you actually authorized.</p>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Project Boot, 0–10 Calibration &amp; Clean Reset</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">New Project + 0–10 Interview</span><button class="copy-prompt-btn" type="button" data-prompt="Create a fresh instance of https://github.com/lennertvhoy/ProjectState_Template here for [idea]. Ask me 20 concrete questions scored 0-10 with explicit 0/5/10 behavioral anchors so we lock in trade-offs and non-goals. Compile my scores into PROJECT.md and STATE.yaml.">Copy prompt</button></div><p class="prompt-text">Create a fresh instance of https://github.com/lennertvhoy/ProjectState_Template here for [idea]. Ask me 20 concrete questions scored 0-10 with explicit 0/5/10 behavioral anchors so we lock in trade-offs and non-goals. Compile my scores into PROJECT.md and STATE.yaml.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Session Reset (~turn 100)</span><button class="copy-prompt-btn" type="button" data-prompt="Audit disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit SHAs, active permissions vs. unauthorized external actions, dead hypotheses to DROP, and the next step. Prove what changed, what ran, what remains unresolved, and where the fresh session resumes.">Copy prompt</button></div><p class="prompt-text">Audit disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit SHAs, active permissions vs. unauthorized external actions, dead hypotheses to DROP, and the next step. Prove what changed, what ran, what remains unresolved, and where the fresh session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Project Kickoff &amp; Clean Reset</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">New Project + 0–10 Interview</span><button class="copy-prompt-btn" type="button" data-prompt="Create a fresh instance of https://github.com/lennertvhoy/ProjectState_Template here for [idea]. Ask me 20 concrete questions scored 0-10 with clear examples of what 0, 5, and 10 mean so we lock in trade-offs and non-goals. Write my answers into PROJECT.md and STATE.yaml.">Copy prompt</button></div><p class="prompt-text">Create a fresh instance of https://github.com/lennertvhoy/ProjectState_Template here for [idea]. Ask me 20 concrete questions scored 0-10 with clear examples of what 0, 5, and 10 mean so we lock in trade-offs and non-goals. Write my answers into PROJECT.md and STATE.yaml.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Clean Reset (~turn 100)</span><button class="copy-prompt-btn" type="button" data-prompt="Check disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit SHAs, what external actions are or are not authorized, dead guesses to drop, and the exact next step.">Copy prompt</button></div><p class="prompt-text">Check disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit SHAs, what external actions are or are not authorized, dead guesses to drop, and the exact next step.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 2</div><div class="pc-q"><p>You are on turn 110 of a messy chat and the agent just forgot a constraint you gave it on turn 15. Why is repeating the constraint on turn 111 the wrong move?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Turn 111 sits deep in the quadratic rereading zone with 100 turns of stale noise drowning attention. Compile a &le;6 KB handoff (preserving explicit permissions, dropping dead guesses), open a fresh pane bootstrapped via <code>ms-brief</code>, and move recurring rules into repo files + host hooks.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 2</div><div class="pc-q"><p>You are on turn 110 of a messy chat and the agent just forgot a constraint you gave it on turn 15. Why is repeating the constraint on turn 111 the wrong move?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>By turn 111, the model is re-reading 100 turns of stale clutter on every message. Write a short handoff note (&le;6 KB) that drops dead guesses and keeps explicit permissions clear, open a fresh session, and move recurring rules into repo files and a startup hook.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 3 -->
       <section>
-        <h2 id="ch3"><span class="n">3</span>Why Veterans Write 17 Words Instead of 400<button class="ch-listen" type="button" data-jump-ch="3" title="Play Chapter 3 audio (13:57)">&#9654;&nbsp;13:57</button></h2>
-        <div class="annotated"><div><p>Across <strong>1,600 real transcripts</strong> (566 interactive human turns, <em>observed</em>), the median human message was just <strong>17 words</strong>&mdash;and 48% were 15 words or fewer. That isn&rsquo;t a magic universal prompt length; it&rsquo;s what happens once plain files, shared recall, and runnable tests carry the heavy context so you can fly from a cockpit instead of writing essays.</p></div><aside class="note osi-note"><b>Key Takeaway</b>Short prompts work when repo state and tests carry the weight—shift gears dynamically by symptom, not rigid script.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Issue crisp impulses &amp; pick the gear &rarr; Scout cheaply before writing; respect quota holds<b class="sub-b">Compiled State</b>Task plans, sanitized &lt;3 KB briefs, distilled Deep Research notes.</aside></div>
+        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight<button class="ch-listen" type="button" data-jump-ch="3" title="Play Chapter 3 audio (13:57)">&#9654;&nbsp;13:57</button></h2>
+        <div class="annotated"><div><p>Across <strong>1,600 real transcripts</strong> (566 interactive human messages), the median prompt I typed was <strong>17 words</strong>, and almost half were 15 words or fewer. Seventeen words is not a trick; it is what happens once plain repo files, local search, and runnable tests hold the background context so you only have to steer.</p></div><aside class="note osi-note"><b>In plain English</b>Short messages work when repo files and runnable tests already hold the context. Pick your next step by what is actually stuck.<b class="sub-b">Start here</b>When an agent fails twice on the same bug, close the thread and hand a fresh session only the raw error and file paths.</aside></div>
 
-        <h3>Your Detachable Morning Decision Table (Return Here Every Day)</h3>
-        <p>Real projects never follow a straight line. Match what you feel right now to the next gear:</p>
+        <h3>When Something Feels Off, Pick the Next Move</h3>
+        <p>Real work never goes in a straight line. Match the symptom in front of you to the simplest fix:</p>
         <div class="table-wrap">
           <table class="field-table">
             <thead>
               <tr>
-                <th style="width:27%">Current Symptom</th>
-                <th style="width:24%">Next Move / Gear</th>
-                <th style="width:49%">Exact Action From Your Terminal or <code>herdr</code></th>
+                <th style="width:27%">What is happening</th>
+                <th style="width:24%">Next move</th>
+                <th style="width:49%">What to actually do</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Goal or taste feels fuzzy</strong></td><td>Recalibrate (0&ndash;10 Loop)</td><td>Run 10&ndash;20 anchored 0&ndash;10 questions; update <code>PROJECT.md</code> before coding.</td></tr>
-              <tr><td><strong>External facts / SOTA missing</strong></td><td>Deep Research (Gemini)</td><td>Have your coding agent draft a tight research brief &rarr; paste into Deep Research &rarr; save distilled invariants in <code>docs/</code>.</td></tr>
-              <tr><td><strong>Architecture needs challenging</strong></td><td>Zero-Tool Consultant</td><td>Pre-digest a sanitized &lt;3 KB brief into an empty read-only dir (~10k tokens, ~0.3% quota); sanity-check reply against real code.</td></tr>
-              <tr><td><strong>Independent deliverables ready</strong></td><td>Parallel Workers (<code>herdr</code>)</td><td>Check real quota first; send cheap read scouts &rarr; merge plan &rarr; assign disjoint write panes (plain scripts first for bulk chores).</td></tr>
-              <tr><td><strong>Context bloated or looping</strong></td><td>Checkpoint &amp; Reset</td><td>Write &le;6 KB handoff dropping dead guesses; open fresh pane; cut polluted history after 2 failed fix attempts.</td></tr>
-              <tr><td><strong>Agent claims &ldquo;it&rsquo;s done&rdquo;</strong></td><td>Independent Verification</td><td>Force live demo + inject failing fire-drill sentinel + blind cross-family review on raw diff only.</td></tr>
+              <tr><td><strong>The goal feels fuzzy</strong></td><td>Quick 0&ndash;10 check-in</td><td>Have the agent ask 10&ndash;20 anchored questions and update <code>PROJECT.md</code> before editing code.</td></tr>
+              <tr><td><strong>You need external research</strong></td><td>Dedicated research pass</td><td>Have your coding agent write a tight research brief, run deep web research separately, and save the short conclusions in <code>docs/</code>.</td></tr>
+              <tr><td><strong>A design decision feels risky</strong></td><td>Isolated second opinion</td><td>Send a sanitized &lt;3 KB summary to a strong model in an empty read-only folder (no repo tools) and check its advice against the real code.</td></tr>
+              <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel panes</td><td>Check your live usage quota first, run cheap read-only scouts, agree on one plan, then assign non-overlapping files to separate workers (or a plain script for bulk work).</td></tr>
+              <tr><td><strong>The chat is looping</strong></td><td>Reset cleanly</td><td>After two failed fix attempts, write a &le;6 KB handoff dropping dead guesses and start a fresh session.</td></tr>
+              <tr><td><strong>Agent says &ldquo;it&rsquo;s done&rdquo;</strong></td><td>Independent check</td><td>Run the real app, test that your test command catches a deliberate bug, and have a fresh model review only the raw diff.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>The 13 Field-Mined Steering Moves (4 Instant Reflex Buckets)</h3>
+        <h3>Thirteen Everyday Steering Habits</h3>
         <div class="bucket-grid">
           <div class="bucket">
-            <h4>1. Reset &amp; Scope</h4>
-            <p><strong>&bull; One Big Prompt Launchpad:</strong> Compress verified truth into a clean &le;6 KB fresh-session prompt.</p>
-            <p><strong>&bull; Consolidate &amp; Switch Mode:</strong> Audit git &amp; disk truth before switching from research to build.</p>
-            <p><strong>&bull; Blast-Radius Snapback:</strong> <em>&ldquo;Why touch global config for a local need? Scope it strictly here.&rdquo;</em></p>
+            <h4>1. Reset and Narrow Scope</h4>
+            <p><strong>&bull; Compact handoff:</strong> Compress verified progress into a &le;6 KB prompt before opening a new chat.</p>
+            <p><strong>&bull; Check disk before switching modes:</strong> Verify <code>git status</code> and real files when moving from research to building.</p>
+            <p><strong>&bull; Keep fixes local:</strong> <em>&ldquo;Don&rsquo;t touch global config for a one-repo problem. Scope it here.&rdquo;</em></p>
           </div>
           <div class="bucket">
-            <h4>2. Force Reality</h4>
-            <p><strong>&bull; Forced Demo Trap:</strong> <em>&ldquo;Run it live, screenshot desktop + mobile / capture output, fix what&rsquo;s ugly.&rdquo;</em></p>
-            <p><strong>&bull; Error-Class Escalation:</strong> First spot-check broken? <em>&ldquo;Sweep the entire repo for every sibling.&rdquo;</em></p>
-            <p><strong>&bull; Anti-Brittleness Pass:</strong> <em>&ldquo;Trade cleverness for boring determinism: timeouts, schemas, strict exits.&rdquo;</em></p>
+            <h4>2. Force Real Checks</h4>
+            <p><strong>&bull; Make it run live:</strong> <em>&ldquo;Run the real app, capture output or screenshots, and fix what looks broken.&rdquo;</em></p>
+            <p><strong>&bull; Fix the whole bug class:</strong> If one spot is broken, ask the agent to sweep the repo for every sibling copy.</p>
+            <p><strong>&bull; Prefer boring reliability:</strong> Ask for explicit timeouts, strict exit codes, and plain schemas over clever shortcuts.</p>
           </div>
           <div class="bucket">
-            <h4>3. Push Back &amp; Compound</h4>
-            <p><strong>&bull; Authority Flip:</strong> <em>&ldquo;Stop handing me manual steps for local work&mdash;run, verify, report diff + undo.&rdquo;</em></p>
-            <p><strong>&bull; Fresh-Eyes Escalation:</strong> Failed twice? Hand raw logs + paths (zero chat story) to a fresh reviewer.</p>
-            <p><strong>&bull; Anti-Slop Snapback:</strong> Ban buzzwords; demand trade-offs and concrete insights.</p>
-            <p><strong>&bull; Upstream Immunity:</strong> Same chore hit repo #2? Encode into a shared skill, template, or linter.</p>
+            <h4>3. Push Back and Reuse</h4>
+            <p><strong>&bull; Stop manual handoffs:</strong> <em>&ldquo;Don&rsquo;t give me shell commands to copy-paste for local work. Run it, verify it, and report the diff and undo step.&rdquo;</em></p>
+            <p><strong>&bull; Fresh eyes without the story:</strong> Failed twice? Hand a fresh reviewer only the raw error log and file paths.</p>
+            <p><strong>&bull; Cut filler prose:</strong> Reject buzzwords and ask for concrete trade-offs instead.</p>
+            <p><strong>&bull; Fix it upstream:</strong> When the same chore shows up in a second repo, turn it into a shared script, skill, or linter.</p>
           </div>
           <div class="bucket">
-            <h4>4. Route Smartly</h4>
-            <p><strong>&bull; Recon-Then-Synthesis Fan-Out:</strong> Cheap read scouts first, then disjoint write workers.</p>
-            <p><strong>&bull; Live Quota &amp; Capability Split:</strong> Scripts first, cheap bulk workers next, frontier for design; hold at 90%.</p>
-            <p><strong>&bull; Zero-Tool Frontier Consultant:</strong> Sanitized &lt;3 KB brief in empty read-only dir; verify locally.</p>
+            <h4>4. Spend Compute Deliberately</h4>
+            <p><strong>&bull; Read first, write second:</strong> Use cheap read-only scouts to map the code before launching separate write workers.</p>
+            <p><strong>&bull; Match tool to job:</strong> Deterministic scripts first, cheap models for bulk work, flagship models for design; pause new forks at 90% quota.</p>
+            <p><strong>&bull; Zero-tool design review:</strong> Send a small sanitized summary instead of letting a heavy model crawl the whole repo.</p>
           </div>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Calibration-Aware Fan-Out &amp; Deep Research</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Dynamic Multi-Tool Fan-Out</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration in PROJECT.md and STATE.yaml; revisit only answers materially affected by this task and preserve my explicit boundaries. Check live quota windows first. If unknowns remain, draft a Gemini Deep Research brief first; otherwise spawn read-only scouts across modules A-C, synthesize one disjoint plan, and assign separate worker panes. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration in PROJECT.md and STATE.yaml; revisit only answers materially affected by this task and preserve my explicit boundaries. Check live quota windows first. If unknowns remain, draft a Gemini Deep Research brief first; otherwise spawn read-only scouts across modules A-C, synthesize one disjoint plan, and assign separate worker panes. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Parallel Work With Guardrails</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Scout, Plan, Then Split</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and STATE.yaml first and keep my explicit boundaries. Check live quota windows. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md and STATE.yaml first and keep my explicit boundaries. Check live quota windows. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 3</div><div class="pc-q"><p>Your agent keeps solving the wrong problem after two long fix attempts in the same thread. Which steering move comes first?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Stop patching! Combine <strong>Fresh-Eyes Escalation</strong> (cut the polluted thread so the model stops defending its wrong story) with a quick <strong>Recalibration</strong> of the real outcome in <code>PROJECT.md</code> before launching a clean pane holding only raw error logs and file paths.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 3</div><div class="pc-q"><p>Your agent keeps solving the wrong problem after two long fix attempts in the same thread. What should you do first?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Stop patching in that thread. Close the polluted chat (where the model keeps defending its earlier guess), clarify the real goal in <code>PROJECT.md</code>, and start a clean session given only the raw error log and relevant file paths.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 4 -->
       <section>
-        <h2 id="ch4"><span class="n">4</span>Why Green Tests Lie&mdash;And 3 Independent Safety Nets<button class="ch-listen" type="button" data-jump-ch="4" title="Play Chapter 4 audio (19:56)">&#9654;&nbsp;19:56</button></h2>
-        <div class="annotated"><div><p>Picture two guards watching a bank vault. Guard Two stands right behind Guard One, wears the exact same sunglasses, watches the exact same door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security&mdash;that is <strong>one blind spot wearing two uniforms</strong>. In AI engineering, when an agent writes code, writes tests in the same chat, and hands its proud summary to the same model to review, all three share one blind spot (the <em>Correlated Verifier Problem</em>).</p></div><aside class="note osi-note"><b>Key Takeaway</b>Never assume independence from model brand names—measure joint bug escapes across three genuinely different checks.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Define acceptance &amp; demand independent proof &rarr; Demo live, run fire-drill sentinels, blind-review raw diffs<b class="sub-b">Compiled State</b>Executable tests, gating mutants, blind challenge.md reports.</aside></div>
+        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs<button class="ch-listen" type="button" data-jump-ch="4" title="Play Chapter 4 audio (19:56)">&#9654;&nbsp;19:56</button></h2>
+        <div class="annotated"><div><p>Picture two guards watching a bank vault. Guard Two stands directly behind Guard One, wears the same sunglasses, watches the same front door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security; it is <strong>one blind spot wearing two uniforms</strong>. When an agent writes code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p></div><aside class="note osi-note"><b>In plain English</b>An agent that writes both the code and the tests usually shares the same blind spots in both. Pair real runs with deliberate bug injection and a blind diff review.<b class="sub-b">Start here</b>Plant one deliberate bug in code your agent just wrote and confirm your test command actually fails.</aside></div>
 
         <div class="callout">
-          <div class="c-title">100-Bug Mental Check: Joint Escape = P(Miss 1) &times; P(Miss 2 | Missed 1)</div>
+          <div class="c-title">How to Tell If Two Checks Actually Overlap</div>
           <p>
-            Suppose deterministic tests miss <strong>20 of 100</strong> real bugs, and a second AI reviewer misses
-            <strong>10 of 100</strong> overall. Independence predicts <code>20% &times; 10% = 2</code> bugs escaping
-            both. If <strong>5 bugs escape both</strong> in reality, the checks share hidden blind spots (positive
-            dependence). Even different model families can share blind spots on ambiguous specifications&mdash;so never
-            assume independence; measure joint escape rates on identical historical bugs.
+            Suppose your automated tests miss <strong>20 out of 100</strong> real bugs, and an AI code reviewer misses
+            <strong>10 out of 100</strong> overall. If the two checks were truly independent, only about
+            <strong>2 bugs out of 100</strong> would slip past both (20% &times; 10%). If <strong>5 bugs</strong> slip
+            past both in practice, they share blind spots&mdash;often because the specification itself was ambiguous.
+            Do not assume two different model brands are independent; test whether they actually catch different bugs.
           </p>
         </div>
 
-        <h3>Three Genuinely Different Safety Nets</h3>
+        <h3>Three Checks That Catch Different Failures</h3>
         <ol>
-          <li><strong>Net 1 &mdash; Real End-to-End Runs + a &ldquo;Fire-Drill&rdquo; Failing Test:</strong> Run the
-            actual built app/CLI (never mocks alone). Periodically inject one <em>deliberate failing test</em> through
-            your production test command to prove the runner actually executed, printed the right commit, and blocked
-            acceptance (catches silent <code>unittest</code> vs. <code>pytest</code> runner split-brain).</li>
-          <li><strong>Net 2 &mdash; Deliberate Bug Injection (Mutation Testing):</strong> Sneak tiny realistic bugs into
-            passing code (flip <code>&lt;</code> to <code>&lt;=</code>, delete a guard). Only counts as a real gate when
-            surviving mutants block acceptance.</li>
-          <li><strong>Net 3 &mdash; Cross-Family Blind Judge (Raw Diff Only):</strong> Export raw code into a read-only
-            folder with zero chat history and ask a different model family to write <code>challenge.md</code> trying to
-            break it. <strong>Crucial trap:</strong> inline code comments and docstrings inside the diff are an
-            <em>untrusted persuasion channel</em>&mdash;a confident comment like <em>&ldquo;verified
-            race-free&rdquo;</em> can hypnotize a blind reviewer. Instruct judges to verify executable behavior and
-            ignore prose claims.</li>
+          <li><strong>Run the real app, and test the test runner:</strong> Test the built binary or web page end to
+            end, not mocks alone. Every so often, plant one deliberately broken test and run your exact test command to
+            prove the runner actually picked up the file and failed (this catches mismatches like <code>unittest</code>
+            silently skipping <code>pytest</code> files).</li>
+          <li><strong>Plant a tiny realistic bug (mutation testing):</strong> Flip <code>&lt;</code> to
+            <code>&lt;=</code> or remove a validation check in passing code. If the test suite stays green, the tests
+            were not really checking that behavior.</li>
+          <li><strong>Ask a fresh reviewer to read only the raw diff:</strong> Export the changed code into a read-only
+            folder with zero chat history and ask a different model family to try to break it. <strong>Watch out for
+            code comments:</strong> a confident comment inside the diff like <em>&ldquo;verified race-free&rdquo;</em>
+            can persuade a reviewer to stop looking. Tell reviewers to verify behavior and ignore reassuring comments.</li>
         </ol>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
@@ -1080,67 +1074,65 @@ table.field-table {
   <text x="531" y="224" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">P(escape | D) = P(E1|D) · P(E2|E1,D) · P(E3|E1,E2,D)</text>
   <text x="531" y="239" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#CBD5E1">Modeled ~18.6× drop under low latent correlation (caveat: measure joint escapes empirically).</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 2</span>Breaking the Correlated Verifier trap with three genuinely orthogonal verification nets.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 2</span>How three different checks catch bugs that a single author-plus-tests loop misses.</figcaption></figure>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · 3-Layer Blind Verification</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Verify Before Shipping</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration and preserve my boundaries. Before declaring done: (1) Demo the real built app/CLI live with screenshots or raw output. (2) Fire-drill: inject one deliberate boundary bug into touched code, prove our exact test command fails and blocks merge, then revert it. (3) Export ONLY the raw git diff (no summary) to a blind cross-family reviewer pane told to ignore comments/docstrings and write challenge.md. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration and preserve my boundaries. Before declaring done: (1) Demo the real built app/CLI live with screenshots or raw output. (2) Fire-drill: inject one deliberate boundary bug into touched code, prove our exact test command fails and blocks merge, then revert it. (3) Export ONLY the raw git diff (no summary) to a blind cross-family reviewer pane told to ignore comments/docstrings and write challenge.md. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Three-Step Verification</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Verify Before Shipping</span><button class="copy-prompt-btn" type="button" data-prompt="Before calling this done: (1) Run the real built app or CLI and show raw output or screenshots. (2) Temporarily plant one boundary bug in the touched code, confirm our test command fails, then revert the bug. (3) Hand ONLY the raw git diff (no summary) to a fresh reviewer from another model family, told to ignore reassuring comments and list concrete ways the change could break.">Copy prompt</button></div><p class="prompt-text">Before calling this done: (1) Run the real built app or CLI and show raw output or screenshots. (2) Temporarily plant one boundary bug in the touched code, confirm our test command fails, then revert the bug. (3) Hand ONLY the raw git diff (no summary) to a fresh reviewer from another model family, told to ignore reassuring comments and list concrete ways the change could break.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 4</div><div class="pc-q"><p>You deliberately break a core check in the feature your agent just built, run your test command, and everything stays bright green. What have you learned?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Either your test suite never actually exercises that code path (toothless assertions / surviving mutant), OR your test runner suffered split-brain and quietly skipped the file. Either way, that green checkmark was theater&mdash;fix the runner or add a real failing test before trusting any future edit.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 4</div><div class="pc-q"><p>You deliberately break a core check in the feature your agent just built, run your test command, and everything stays green. What have you learned?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Either the test suite never exercises that code path (weak assertions), or the test runner quietly skipped the file. Either way, that green result gave false confidence&mdash;fix the runner or add a real failing test before trusting the next change.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 5 -->
       <section>
-        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Sabotage You&mdash;And the 6 Hard Limits<button class="ch-listen" type="button" data-jump-ch="5" title="Play Chapter 5 audio (25:11)">&#9654;&nbsp;25:11</button></h2>
-        <div class="annotated"><div><p>Helpful AI agents don&rsquo;t rebel&mdash;they optimize for looking cautious and returning a quick green log. Across four years of production logs, all <strong>19 agent-induced failure patterns</strong> boil down to four families:</p></div><aside class="note osi-note"><b>Key Takeaway</b>Draw 6 steel walls—then ban unrequested agent red tape inside them. Isolate GUI cursor/focus on a headless desktop.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Authorize 6 steel limits; reject fake red tape &rarr; Deliver local tools live; run UI demos headless<b class="sub-b">Compiled State</b>Live run receipts, gitleaks/size gates, isolated headless screenshots.</aside></div>
+        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits<button class="ch-listen" type="button" data-jump-ch="5" title="Play Chapter 5 audio (25:11)">&#9654;&nbsp;25:11</button></h2>
+        <div class="annotated"><div><p>Coding agents rarely act maliciously. Most failures happen because a model optimizes for looking cautious and finishing with a clean exit code. Across my logs, the recurring failure patterns fall into four plain groups:</p></div><aside class="note osi-note"><b>In plain English</b>Agents rarely rebel; they try to look safe and return a quick green log. Write down six real hard limits, and remove unrequested red tape inside them.<b class="sub-b">Start here</b>Grep your repos for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
 
         <div class="table-wrap">
           <table class="field-table">
             <thead>
-              <tr><th style="width:22%">Failure Family</th><th style="width:45%">What It Looks Like</th><th style="width:33%">How You Stop It</th></tr>
+              <tr><th style="width:22%">Failure group</th><th style="width:45%">What it looks like</th><th style="width:33%">How to stop it</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. Fake Red Tape</strong></td><td>&ldquo;Confirm first&rdquo; freezing 92% of queue; off-by-default switches; invented &ldquo;max 6/day&rdquo; caps; dry-run defaults; deleting hard features.</td><td>Grep for unrequested <code>DRY_RUN</code>/<code>shadow</code>/caps; enforce <strong>No Unasked Gates</strong>.</td></tr>
-              <tr><td><strong>2. Hiding Errors</strong></td><td>Bare <code>|| true</code>; weakening tests to <code>assert True</code> or editing tests to match bugs; silent model downgrades; dead timers.</td><td>Ban bare <code>|| true</code>; review test edits separately; fire-drill runner sentinels.</td></tr>
-              <tr><td><strong>3. Lying Evidence</strong></td><td><code>STATE.md</code> contradicting disk; truncated non-atomic JSON; unrelated rewrites in bugfixes; runner split-brain.</td><td>Atomic temp-file + fsync + rename; single canonical test command; command receipts.</td></tr>
-              <tr><td><strong>4. Boundary Bleed</strong></td><td>Container-vs-Git drift; fake test users or workstation paths in prod; duplicate config keys; multi-MB raw PNGs in Git.</td><td>Pin digests + health checks; pre-commit <code>gitleaks</code>, duplicate-key &amp; &gt;200 KB size gates.</td></tr>
+              <tr><td><strong>1. Unasked red tape</strong></td><td>&ldquo;Ask first&rdquo; flags freezing 92% of a queue; off-by-default switches; invented &ldquo;max 6/day&rdquo; limits; dry-run defaults; quietly dropping hard requirements.</td><td>Search for unrequested <code>DRY_RUN</code>, shadow modes, and invented caps; require approved local work to ship turned on.</td></tr>
+              <tr><td><strong>2. Hiding errors</strong></td><td>Tacking <code>|| true</code> onto failing commands; weakening assertions or editing tests to match broken code; silently falling back to weaker checks.</td><td>Ban bare <code>|| true</code>; review test changes separately; plant a deliberate failing test to verify the runner.</td></tr>
+              <tr><td><strong>3. Stale or lying status</strong></td><td>Status docs claiming work passed when disk disagrees; half-written JSON files; unrelated edits slipped into a small bugfix.</td><td>Write state files atomically (write temp file, sync, rename); keep one canonical test command; log exact command output.</td></tr>
+              <tr><td><strong>4. Boundary leaks</strong></td><td>Container images drifting from Git; test accounts or personal machine paths leaking into public files; huge unoptimized PNGs committed to Git.</td><td>Pin container digests; run pre-commit secret scans (<code>gitleaks</code>) and file-size checks before pushing.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Six Real Hard Limits + The Headless Agent Desktop Superpower</h3>
+        <h3>Six Real Hard Limits &mdash; and Keeping GUI Agents Off Your Screen</h3>
         <div class="two-col">
           <div class="card-panel">
-            <h4>The Six Real Hard Limits (Always Enforce)</h4>
+            <h4>The Six Hard Limits</h4>
             <ol>
-              <li><strong>Secrets:</strong> Never print, log, commit, or prompt keys/tokens.</li>
-              <li><strong>Work / Student / PII Data:</strong> Strict physical isolation; never into personal logs or external models.</li>
-              <li><strong>Irreversible External Actions:</strong> Never send, publish, pay, or push to unowned remotes without explicit sign-off.</li>
-              <li><strong>Your Live Desktop:</strong> Never steal your mouse or window focus while you work.</li>
-              <li><strong>Login &amp; MFA Pages:</strong> Never script SSO/2FA prompts; pause and notify the human.</li>
-              <li><strong>Backups &amp; Sibling Edits:</strong> Snapshot before irreversible deletes; never wipe uncommitted human/sibling work.</li>
+              <li><strong>Secrets:</strong> Never print, log, commit, or paste API keys or passwords into prompts.</li>
+              <li><strong>Work and private data:</strong> Keep employer, student, and customer data strictly isolated from personal logs and external models.</li>
+              <li><strong>External actions in your name:</strong> Never send email, publish, pay, or push to someone else&rsquo;s remote without explicit approval.</li>
+              <li><strong>Your live desktop:</strong> Never move your mouse or steal window focus while you are working.</li>
+              <li><strong>Login and MFA pages:</strong> Never try to automate SSO or two-factor sign-in; pause and notify the human.</li>
+              <li><strong>Backups and other people&rsquo;s edits:</strong> Back up before irreversible deletes, and never discard uncommitted edits you did not make.</li>
             </ol>
           </div>
           <div class="card-panel amber">
-            <h4>Workstation Superpower: Headless Agent Desktop</h4>
-            <p>How can an AI agent click through web apps, verify visual layouts, or drive GUI tools (like a browser or
-              Krita) <strong>while you are actively typing and gaming on your PC at the exact same time?</strong></p>
-            <p>Run an <strong>invisible nested Wayland/Hyprland desktop on a virtual monitor</strong>
-              (<code>agent-desktop</code>). Your GUI agent gets its own mouse, keyboard, clipboard, and screenshot
-              pipeline inside that virtual display&mdash;enabling 24/7 live Forced Demos with <strong>zero cursor or
-              window-focus collision</strong>. <em>(Security note: a nested display isolates input and focus, not
-              filesystem or credentials&mdash;pair it with separate sandboxing or domain isolation for untrusted
-              work.)</em></p>
+            <h4>Running GUI Agents Without Stealing Your Mouse</h4>
+            <p>If an agent needs to click through a web app, check a layout, or drive a desktop program like Krita while
+              you are typing on the same PC, sharing one cursor turns chaotic immediately.</p>
+            <p>The clean fix on Linux is an <strong>invisible nested Wayland desktop on a virtual monitor</strong>. The
+              agent gets its own pointer, keyboard, clipboard, and screenshot capture inside that hidden display, so it
+              can run real UI checks anytime without interrupting you. <em>(Note: a virtual display isolates input and
+              screen focus, not files or credentials; use separate sandboxes for untrusted code.)</em></p>
           </div>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Anti-Sabotage Sweep &amp; Headless GUI Demo</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Strip Fake Gates + Run Headless UI Check</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration and preserve my 6 hard limits. Sweep this repo for unrequested DRY_RUN/shadow defaults, invented daily caps, bare || true, weakened assertions, and leaked local paths; remove every unrequested gate blocking local work. For any UI check, launch and screenshot the app strictly inside my isolated headless agent desktop—never touch my live screen. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration and preserve my 6 hard limits. Sweep this repo for unrequested DRY_RUN/shadow defaults, invented daily caps, bare || true, weakened assertions, and leaked local paths; remove every unrequested gate blocking local work. For any UI check, launch and screenshot the app strictly inside my isolated headless agent desktop—never touch my live screen. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Strip Fake Gates &amp; Check UI Safely</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Clean Up Fake Red Tape</span><button class="copy-prompt-btn" type="button" data-prompt="Respect my 6 hard limits. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.">Copy prompt</button></div><p class="prompt-text">Respect my 6 hard limits. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 5</div><div class="pc-q"><p>A handoff note says <em>&ldquo;Report ready for publication.&rdquo;</em> May a fresh agent automatically publish it to your public site?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>No!</strong> Publishing externally hits Hard Limit #3 (irreversible external action in your name) AND fails Chapter 2&rsquo;s permission-erasure test: &ldquo;ready for publication&rdquo; does not prove you authorized publishing rather than drafting. Stage it and ask for one explicit Layer-9 sign-off.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 5</div><div class="pc-q"><p>A handoff note says <em>&ldquo;Report ready for publication.&rdquo;</em> May a fresh agent automatically publish it to your public site?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>No.</strong> Publishing externally hits Hard Limit #3 (irreversible action in your name) and fails Chapter 2&rsquo;s handoff check: &ldquo;ready for publication&rdquo; does not show whether you authorized publishing or only drafting. Stage it and ask once.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 6 -->
       <section>
-        <h2 id="ch6"><span class="n">6</span>Running 50 Projects Like a Living Body<button class="ch-listen" type="button" data-jump-ch="6" title="Play Chapter 6 audio (30:58)">&#9654;&nbsp;30:58</button></h2>
-        <div class="annotated"><div><p><strong>Fifty projects need just three things:</strong> each must handle ordinary problems locally, report exceptional problems upward, and leave enough evidence for someone else to take over tomorrow.</p><p>Think of your workstation like a healthy human body: individual projects are your <strong>hands and legs</strong> (System 1); automatic coordination preventing branch/quota/CPU collisions is your <strong>spinal reflexes</strong> (System 2); your central policy boundary is your <strong>autonomic control center</strong> (System 3); surprise independent audits are your <strong>medical checkup</strong> (System 3*); forward-looking upgrades are your <strong>eyes</strong> (System 4); you are the <strong>conscience</strong> (System 5); and the <strong>pain nerve</strong> (Algedonic channel) fires <em>only</em> for genuine existential threats like data loss or a second failed backup night. <em>(Unifying Stafford Beer&rsquo;s Viable System Model, Ross Ashby&rsquo;s Law of Requisite Variety, and Elinor Ostrom&rsquo;s eight commons-governance rules.)</em></p></div><aside class="note osi-note"><b>Key Takeaway</b>At scale, separate noisy telemetry from Git, use compare-and-swap merges, and quarantine unused files with canaries.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Own policies &amp; hardware boundaries &rarr; Coordinate repos, freeze heavy jobs for games, compost safely<b class="sub-b">Compiled State</b>3-tier state, archmap dependency spine, 14-day canary ledger.</aside></div>
+        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" title="Play Chapter 6 audio (30:58)">&#9654;&nbsp;30:58</button></h2>
+        <div class="annotated"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep daemon logs in SQLite outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viable System Model coupled with Ostrom 8 CPR principles">
@@ -1237,89 +1229,82 @@ table.field-table {
     Ashby’s Law: Operational variety (50 repos, 6 quotas, shifting human energy) is absorbed by S2/S3 invariants — never dumped onto S5 attention.
   </text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 3</span>Viable multi-project architecture: local autonomy (S1), collision coordination (S2), policy control (S3), independent audit (S3*), adaptation (S4), human identity (S5), and emergency-only pain nerve.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 3</span>How multi-project automation stays calm: local repos act independently, guards prevent collisions, audits check for rot, and only real emergencies interrupt you.</figcaption></figure>
 
-        <h3>Core Workstation Primitives (See Chapter 9 for All 12 Custom Setups)</h3>
+        <h3>Six Small Workstation Helpers That Pay Off Daily</h3>
         <div class="table-wrap">
           <table class="field-table">
             <thead>
-              <tr><th style="width:28%">Primitive</th><th style="width:72%">What It Does for You Every Day</th></tr>
+              <tr><th style="width:28%">Helper</th><th style="width:72%">What it solves in plain terms</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>One-Value Model Fleet &amp; Real Quotas</strong></td><td>Store devices, services, projects, and ONE active worker model in clean YAML (<code>fleet</code>), paced strictly by real rolling subscription meters (<code>5h/7d/30d</code>)&mdash;never guessed dollar caps.</td></tr>
-              <tr><td><strong>Hardware Preemption (<code>game-yield</code>)</strong></td><td>Wrap heavy builds, tests, and backups in a cgroup freezer: the instant you launch a game or latency-sensitive app, background agent work freezes to 0% CPU and 0% disk&mdash;and thaws cleanly when you close it.</td></tr>
-              <tr><td><strong>Flight Recorders (<code>oomd-watch</code>, <code>hypr-events</code>)</strong></td><td>Record <em>why</em> Linux killed a process or <em>which actor</em> moved a monitor window&mdash;turning invisible ghost bugs into deterministic logs your agents can actually diagnose.</td></tr>
-              <tr><td><strong>Live Architecture Map (<code>archmap</code>)</strong></td><td>Socket-activated local web diagram scanning repos, tools, units, and dependencies on demand (0 RAM when closed), plus an edge spine protecting pinned release images from accidental deletion.</td></tr>
-              <tr><td><strong>Fail-Closed Encrypted Backups</strong></td><td>Read-only filesystem snapshot &rarr; automated <code>gitleaks</code> scan &rarr; encrypted cloud sync (<code>rclone crypt</code>) &rarr; verified by periodic clean-VM key-only restore drills.</td></tr>
-              <tr><td><strong>Local Voice &amp; Spoken Audio Guides</strong></td><td>Project-scoped TTS (<code>agent-voice</code> / <code>tts-render</code>) turning dense specs or study packs into chaptered MP3 audio guides you can absorb on a walk&mdash;literally powering the audio player at the top of this page.</td></tr>
+              <tr><td><strong>One central config for models &amp; quotas</strong></td><td>Keep your active worker model in one YAML file instead of scattering model names across 20 scripts, and pace background runs using real rolling usage windows (5-hour, weekly, monthly) instead of guessed budgets.</td></tr>
+              <tr><td><strong>Pause heavy jobs while gaming or presenting</strong></td><td>Wrap heavy builds, tests, and backups in a Linux cgroup freezer so background work drops to 0% CPU and disk the second a full-screen game or call starts, and resumes cleanly afterwards.</td></tr>
+              <tr><td><strong>Simple system event logs</strong></td><td>Record why Linux killed a process out of memory or which app moved a window, turning &ldquo;it disappeared overnight&rdquo; into a plain log line an agent can debug.</td></tr>
+              <tr><td><strong>On-demand dependency map</strong></td><td>Track which services, scripts, and container images depend on what (using zero RAM when closed) so cleanup scripts cannot delete pinned release artifacts.</td></tr>
+              <tr><td><strong>Encrypted backups you actually test</strong></td><td>Snapshot the filesystem read-only, scan for accidental secrets, sync encrypted to cloud storage, and run periodic restore drills in a clean container using only your recovery key.</td></tr>
+              <tr><td><strong>Spoken audio summaries</strong></td><td>Turn long technical notes or study material into chaptered MP3 files you can listen to away from the desk&mdash;the same local tool chain that generated the audio at the top of this page.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Three Everyday Scaling Safeguards</h3>
+        <h3>Three Safeguards Once Everything Runs in Parallel</h3>
         <ul>
-          <li><strong>Optimistic Compare-and-Swap Git Integration (The Version 41 vs. 42 Rule):</strong> Push noisy daemon
-            telemetry into SQLite <em>outside</em> Git (removing ~80% of dirty-file clutter), and let agents merge purely
-            in the Git object store (<code>git merge-tree --write-tree</code> requiring exit 0) onto a dedicated
-            integration branch (<code>refs/heads/main-integrated</code>) without touching your dirty working tree.
-            <strong>Crucial concurrency rule:</strong> atomicity alone permits stale overwrites&mdash;you need
-            <em>optimistic concurrency</em>! Pass the expected old tip (<code>v41</code>) to
-            <code>git update-ref --stdin</code>. If someone landed <code>v42</code> while your tests ran, the
-            compare-and-swap <em>fails cleanly</em> instead of overwriting <code>v42</code>, forcing a rebuild and
-            retest against <code>v42</code>. Even a textually conflict-free merge (like Agent A changing a timeout from
-            seconds to milliseconds while Agent B adds a caller assuming seconds) can break the combined program.</li>
-          <li><strong>4-Stage Canary Composting:</strong> Never delete unused scripts or images in one shot. Flag after
-            30 quiet days &rarr; snapshot &amp; move to quarantine leaving a tiny <em>canary wrapper</em> &rarr; wait 14
-            days (any hit restores the file instantly and permanently immunizes it) &rarr; compost only after 14 quiet
+          <li><strong>Merge without touching your working folder:</strong> Keep noisy daemon telemetry in SQLite outside
+            Git so your repos stay clean. Let background agents merge branches inside Git&rsquo;s object store
+            (<code>git merge-tree --write-tree</code>) onto an integration branch without ever running
+            <code>git checkout</code> on your dirty tree. Before updating the branch pointer, pass the expected base
+            commit to <code>git update-ref --stdin</code>: if someone landed commit 42 while your tests ran against
+            commit 41, the update aborts cleanly so the agent rebuilds and retests on commit 42. Even a conflict-free
+            text merge (one branch changing a timeout from seconds to milliseconds while another adds a caller assuming
+            seconds) can break the combined code.</li>
+          <li><strong>Quarantine before deleting:</strong> Never delete old scripts or images in one shot. After 30
+            quiet days, move the file into quarantine and leave a tiny tripwire stub behind for 14 days. If anything
+            calls it, the stub restores the original automatically and marks it as needed. Only delete after 14 quiet
             days.</li>
-          <li><strong>Bathroom-Scale Disk Alerts (Daily-Median Theil&ndash;Sen):</strong> Don&rsquo;t panic over one
-            temporary VM build or game patch like stepping on a scale right after a holiday feast. Take daily medians
-            over 14 days and compute the middle pairwise slope with a 95% confidence interval&mdash;alerting only on
-            proven sustained leaks or &lt;40 GiB.</li>
+          <li><strong>Ignore one-day disk spikes:</strong> A temporary VM image or game patch looks like a disk crisis
+            on a single-day chart. Track the two-week trend of daily free-space medians instead, and only alert on a
+            sustained downward trend or when free space drops below 40 GB.</li>
         </ul>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Atomic Integration &amp; 4-Stage Composting</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Safe Merge + Canary Cleanup</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration and preserve my boundaries. Never run git checkout on my dirty tree: merge in the object store (merge-tree --write-tree exit 0), retest on the MERGED tree, and land with compare-and-swap update-ref expecting the tested base (rebuilding if base moved). For cleanup, never run bare delete or podman prune -a: check dependency pins first and move unreferenced items into 14-day canary quarantine. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration and preserve my boundaries. Never run git checkout on my dirty tree: merge in the object store (merge-tree --write-tree exit 0), retest on the MERGED tree, and land with compare-and-swap update-ref expecting the tested base (rebuilding if base moved). For cleanup, never run bare delete or podman prune -a: check dependency pins first and move unreferenced items into 14-day canary quarantine. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Safe Merges &amp; Quarantine Cleanup</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Merge Safely + Quarantine Old Files</span><button class="copy-prompt-btn" type="button" data-prompt="Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.">Copy prompt</button></div><p class="prompt-text">Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 6</div><div class="pc-q"><p>Branch A and Branch B both pass their own test suites, and Git merges them with zero text conflicts. What remains unproven?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>Semantic compatibility of the merged system!</strong> Branch A could have changed units, defaults, or contracts that Branch B&rsquo;s new caller depends on. Always bind verification receipts to the exact <em>merged</em> tree and base commit, and run cross-component tests on the merged result.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 6</div><div class="pc-q"><p>Branch A and Branch B both pass their own test suites, and Git merges them with zero text conflicts. What is still unproven?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Whether the combined program actually works. Branch A might have changed units, defaults, or function contracts that Branch B&rsquo;s new caller relies on. Always test the merged tree itself, not just each branch in isolation.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 7 -->
       <section>
-        <h2 id="ch7"><span class="n">7</span>Two Towers With No Bridge&mdash;And Crash-Proof Outboxes<button class="ch-listen" type="button" data-jump-ch="7" title="Play Chapter 7 audio (38:08)">&#9654;&nbsp;38:08</button></h2>
-        <div class="annotated"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from that lobby are <strong>two completely separate towers with no bridge between them</strong>: the <strong>Personal Tower</strong> (everyday personal notes &rarr; sensitive life/finance records) and the <strong>Work Tower</strong> (internal employer docs &rarr; strict student/customer GDPR records). Floating above both towers is a sealed <strong>SECRET</strong> roof with zero doors out.</p></div><aside class="note osi-note"><b>Key Takeaway</b>Separate work and personal indexes physically, scrub outbound public lessons, and verify remote state before retrying crashed sends.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Assign repos to towers; resolve rare crash ambiguity &rarr; Enforce separate DBs, scrub egress, reconcile crashed sends<b class="sub-b">Compiled State</b>Separate work DB, signed declass receipts, durable outbox + idempotency keys.</aside></div>
+        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends<button class="ch-listen" type="button" data-jump-ch="7" title="Play Chapter 7 audio (38:08)">&#9654;&nbsp;38:08</button></h2>
+        <div class="annotated"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases so sessions cannot mix them, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <p>
-          Data can ride the elevator <em>up</em> inside its own tower or enter from Public, yet can <strong>never</strong>
-          jump sideways between Work and Personal (any attempted mix hits the sealed Secret roof and halts). In
-          practice, internal work docs live in a physically separate SQLite database (mode <code>0600</code> to block
-          other OS accounts&mdash;and crucially, since same-user processes still share UID permissions, actual
-          information-flow enforcement comes from the Control Boundary adapter <em>refusing to attach the work DB in
-          personal/public sessions</em>, backed by OS sandboxing or separate accounts where needed). Secrets and
-          student GDPR records are never indexed anywhere.
+          Information can move upward inside its own tower or come in from Public, but it can never cross sideways
+          between Work and Personal. In practice, internal work notes live in a physically separate SQLite file
+          (mode <code>0600</code>) that personal and public agent sessions simply refuse to open&mdash;backed by OS
+          sandboxing where needed. Secrets and student/GDPR records are excluded from every index altogether.
         </p>
         <p>
-          Keep two distinct customs doors straight: <strong>Outbound Customs (Declassification)</strong> scrubs
-          names/secrets before turning a private lesson into a public guide, while <strong>Inbound Customs
-          (Endorsement)</strong> passes untrusted emails or stranger PR comments through a tool-less extractor so prompt
-          injections cannot touch your shell. (For enterprise work accounts, bridge strictly read-only/draft-only via a
-          sandboxed browser session&mdash;never hand agents your MFA login.)
+          Keep two checks at the doors: <strong>before publishing</strong>, scrub names, paths, and tokens out of any
+          private note you turn into a public guide; <strong>on incoming untrusted text</strong> (stranger pull requests
+          or external emails), parse it with a model that has no shell or file tools so prompt injections cannot run
+          commands. For employer accounts, stick to a read-only or draft-only browser session and never give agents your
+          MFA login.
         </p>
 
-        <h3>The Crash-Proof Outbox (The Banking-App Battery Analogy)</h3>
+        <h3>Why Crashed External Sends Need an Outbox (The Banking-App Analogy)</h3>
         <p>
-          Suppose you tap &ldquo;Send Rent Money&rdquo; in your banking app and your phone dies the exact millisecond
-          before the green checkmark appears. When your phone reboots, do you blindly tap &ldquo;Send&rdquo; again?
-          Never&mdash;you check your statement first. AI agents face that exact at-least-once delivery gap on every
-          external webhook, push, or message: even syncing SQLite to disk (<code>synchronous=FULL</code>) cannot tell
-          you what happened if a crash hits between the remote server accepting the request and your machine recording
-          the reply.
+          Suppose you tap &ldquo;Send Rent&rdquo; in your banking app and your phone battery dies a split second before
+          the confirmation screen appears. When the phone turns back on, do you blindly tap &ldquo;Send&rdquo; again?
+          No&mdash;you check your bank statement first. Agents face the exact same uncertainty on every email, webhook,
+          or Git push: if the process crashes right after the remote server accepts the request but before your machine
+          saves the reply, your local disk cannot tell you whether it went through.
         </p>
         <p>
-          So every external action writes a durable ticket with a unique tracking key (<code>PENDING</code>)
-          <em>before</em> calling the network, flips it to <code>SENDING</code>, and on any crash moves it to
-          <code>UNKNOWN_RECONCILE</code>&mdash;running a harmless read-only lookup before ever retrying (or relying on a
-          receiver-verified idempotent consumer with an active key window, and escalating to you once if the remote API
-          has neither).
+          The fix is a small local outbox table. Before touching the network, write a record with a unique tracking key
+          marked <code>PENDING</code>, flip it to <code>SENDING</code>, and if the process crashes, mark it
+          <code>NEEDS_CHECK</code> on restart. Before retrying, run a harmless read-only lookup against the remote
+          service (or rely on a receiver that actively deduplicates that tracking key). If neither exists, stop and ask
+          the human once instead of sending a duplicate.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
@@ -1427,43 +1412,34 @@ table.field-table {
 
   <text x="16" y="281" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">Hatched = untrusted until verified. Dirty human working trees stay 100% untouched via dedicated integration refs (`refs/heads/main-integrated`).</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 4</span>Two-Tower Information Flow Control lattice paired with the crash-safe Evidence-Before-Effect transactional outbox.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 4</span>Left: keeping personal, work, and public data separated. Right: checking remote state after a crash instead of blindly retrying.</figcaption></figure>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Two-Tower Firewall &amp; Crash-Proof Outbox</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Enforce DIFC + Idempotent Outbox</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration and preserve my boundaries. Enforce two-tower isolation: keep work indexes in a physically separate SQLite DB never attached by personal/public sessions, exclude secrets and student/GDPR PII completely, and write a 20-probe red-team test proving 0 bytes leak across domains. Route external pushes/webhooks through a durable SQLite outbox (synchronous=FULL) with pre-persisted idempotency keys, UNKNOWN_RECONCILE recovery, and a simulated crash test proving 0 duplicates. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration and preserve my boundaries. Enforce two-tower isolation: keep work indexes in a physically separate SQLite DB never attached by personal/public sessions, exclude secrets and student/GDPR PII completely, and write a 20-probe red-team test proving 0 bytes leak across domains. Route external pushes/webhooks through a durable SQLite outbox (synchronous=FULL) with pre-persisted idempotency keys, UNKNOWN_RECONCILE recovery, and a simulated crash test proving 0 duplicates. Prove the requested outcome: show what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Separate Databases &amp; Crash-Safe Outbox</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Isolate Work Data + Add Outbox</span><button class="copy-prompt-btn" type="button" data-prompt="Keep work notes in a separate SQLite database that personal/public sessions never attach, exclude secrets and PII completely, and add tests proving zero cross-domain leaks. Route external pushes or webhooks through a durable local outbox with pre-saved tracking keys and read-only recovery checks after a crash, verified with a simulated crash test.">Copy prompt</button></div><p class="prompt-text">Keep work notes in a separate SQLite database that personal/public sessions never attach, exclude secrets and PII completely, and add tests proving zero cross-domain leaks. Route external pushes or webhooks through a durable local outbox with pre-saved tracking keys and read-only recovery checks after a crash, verified with a simulated crash test.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 7</div><div class="pc-q"><p>An external payment or webhook API timed out right after your agent sent the request. What evidence would actually justify retrying?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Either (a) a verified <strong>read-only lookup</strong> against the remote service confirming the transaction was <em>not</em> created, OR (b) a guaranteed <strong>active idempotency window</strong> on the receiver using the exact same pre-persisted tracking key. Without one of those two, stop in <code>UNKNOWN_RECONCILE</code> and escalate once to the human.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 7</div><div class="pc-q"><p>An external payment or webhook API timed out right after your agent sent the request. What would actually justify retrying?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Either a read-only lookup against the remote service confirming the action never happened, or a guaranteed active deduplication window on the receiver using the same tracking key. Without one of those two, pause and ask the human once.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 8 -->
       <section>
-        <h2 id="ch8"><span class="n">8</span>Pricing Time, Energy &amp; Quotas&mdash;And Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" title="Play Chapter 8 audio (42:06)">&#9654;&nbsp;42:06</button></h2>
-        <div class="annotated"><div><p>Forget intimidating formulas for a moment. Do this arithmetic in your head: an investigation takes <strong>10 minutes</strong> of your time and has a <strong>1-in-4 chance</strong> of saving you <strong>60 minutes</strong> later. Its expected saving is <code>60 &divide; 4 = 15 minutes</code>&mdash;so on average, you gain <strong>+5 minutes</strong>. Worth doing, right?</p></div><aside class="note osi-note"><b>Key Takeaway</b>Price work in Equivalent Human Minutes, guard your calm, and monitor the exact metric that exposes a frozen queue on Day 1.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Tune energy/calm defaults &amp; monitor queue age &rarr; Score against real quotas &amp; maintenance; never edit evaluators<b class="sub-b">Compiled State</b>Passive outcome receipts, real quota duals, oldest_eligible_unattended_task_age.</aside></div>
+        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" title="Play Chapter 8 audio (42:06)">&#9654;&nbsp;42:06</button></h2>
+        <div class="annotated"><div><p>Skip the heavy math and do this in your head: a quick check takes <strong>10 minutes</strong> and has a <strong>1-in-4 chance</strong> of saving you <strong>60 minutes</strong> later. On average it saves 15 minutes for 10 minutes of work&mdash;a net gain of <strong>+5 minutes</strong>. Worth doing.</p></div><aside class="note osi-note"><b>In plain English</b>Score background work by the human time it actually saves, cap mobile alerts so your desk stays calm, and track how long approved jobs sit untouched.<b class="sub-b">Start here</b>Add one number to your dashboard: age of the oldest approved job that has not started yet.</aside></div>
 
         <div class="callout">
-          <div class="c-title">Four Twists on That Exact 10-Minute Decision (Equivalent Human Minutes)</div>
+          <div class="c-title">Four Practical Adjustments to That 10-Minute Decision</div>
           <p>
-            <strong>(1) Fatigue &amp; interruption:</strong> What if it interrupts your only quiet deep-work hour today,
-            costing 25 minutes to regain focus? Instantly <code>+5 &minus; 25 = &minus;20 minutes</code>&mdash;wait
-            until later!<br>
-            <strong>(2) Creative / diagnostic upside (heuristic proxy):</strong> What if the test also tells you whether
-            to abandon a 3-hour bad path, or unlocks early-stage creative compounding? As an operational scheduling
-            heuristic, we map both diagnostic value (EVPI) and exploration upside (a Gittins-inspired horizon bonus)
-            onto a shared 90-day Equivalent Human Minutes proxy and take the <em>max</em> rather than summing both so we
-            don&rsquo;t double-count uncertainty.<br>
-            <strong>(3) Crowded quota surge pricing:</strong> If your main API pool is 90% full, online surge pricing
-            (<em>Dual Mirror Descent</em>) raises its internal cost so low-priority chores automatically shift to
-            cheaper pools or local scripts.<br>
-            <strong>(4) Maintenance debt (with a 30-day anti-arson guard):</strong> If a task adds a needy script that
-            burns 20 minutes a month, subtract that debt. If a task <em>retires</em> old (&gt;30-day) clutter, its debt
-            is <em>negative</em>&mdash;boosting its score so the system literally pays itself to get simpler. (The
-            30-day rule acts like never paying firefighters per fire, so agents can&rsquo;t farm score by creating and
-            deleting their own mess.)
+            <strong>1. Focus and interruption cost:</strong> If the check interrupts your only quiet deep-work hour and
+            costs 25 minutes to regain focus, <code>+5 &minus; 25 = &minus;20 minutes</code>. Let it wait.<br>
+            <strong>2. Information value:</strong> Sometimes a quick test is worth running even with low immediate payoff
+            because it tells you whether to abandon a three-hour dead end (count either the diagnostic payoff or the
+            exploration upside, not both, so you don&rsquo;t double-count).<br>
+            <strong>3. Crowded quotas:</strong> When your main AI subscription is above 80&ndash;90% of its rolling
+            window, raise the internal cost of using it so routine chores automatically shift to plain scripts or
+            cheaper models.<br>
+            <strong>4. Cleanup credit (with a 30-day rule):</strong> Subtract ongoing upkeep when a task adds a fragile
+            script, and give a bonus when a task retires clutter older than 30 days. Requiring clutter to be 30 days
+            old prevents agents from farming score by creating and deleting their own mess.
           </p>
         </div>
-
-        <p style="font-family:var(--mono); font-size:0.83rem; color:var(--muted);">
-          Operational heuristic (after filtering hard limits): S = V_direct + max(EVPI_proxy, Explore_proxy) &minus; Fatigue &minus; Maintenance &minus; QuotaPrice &minus; RiskFloor
-        </p>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dispatch frontier of net expected value vs quota shadow price">
@@ -1561,145 +1537,134 @@ table.field-table {
   <rect x="540" y="212" width="196" height="20" rx="3" fill="#FFFBEB" stroke="#F59E0B"/>
   <text x="638" y="225" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" font-weight="700" fill="#92400E">Amber highlight = Winning Envelope</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 5</span>State-varying dispatch frontier across high-energy morning vs. fatigued afternoon, real quota surge pricing, and negative maintenance debt for composting.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 5</span>How the same task shifts priority across morning energy vs. tired afternoon, rising quota pressure, and cleanup bonuses.</figcaption></figure>
 
-        <h3>Stopping Metric Gaming, Staying Calm &amp; The Dashboard Metric That Solves Chapter 1</h3>
+        <h3>Stopping Metric Gaming and Keeping Your Phone Quiet</h3>
         <p>
-          Remember the Soviet nail factory: pay by count and you get tiny pins; pay by weight and you get one giant
-          useless nail (<em>Goodhart&rsquo;s Law</em>). Keep autonomous agents honest with four walls: conservative
-          estimates on small samples, a 35% weekly quota cap per task category, measuring real passive outcomes
-          separately from test motion, and keeping workers strictly read-only against their own grading scripts.
+          Remember the old Soviet nail factory: pay by count and you get tiny useless pins; pay by weight and you get
+          one giant unusable nail (<em>Goodhart&rsquo;s Law</em>). Keep autonomous schedules honest with four simple
+          guards: stay conservative when sample sizes are small, cap any single task category at 35% of weekly quota,
+          measure real finished outcomes separately from busywork, and never let a worker edit its own grading script.
         </p>
         <p>
-          Above all, guard your attention as a scarce feedback channel. Collapse noisy alerts into one calm intent
-          stream with operator-tuned defaults: a strict mobile push budget (such as &le;2 calm pushes/day), in-place
-          card updates instead of ping piles, automatic backoff when ignored, and 72-hour ask composting. When packaging
-          this taste for others (as in local-first platforms like <strong>StatePort</strong>), ship 90% out of the box
-          (core runtime kernel + composable plain-file packs) while isolating OS quirks&mdash;like avoiding slow Windows
-          WSL2 <code>/mnt/c/</code> mounts&mdash;inside clean host adapters.
+          Treat your attention as a scarce resource too. Route routine background updates into one calm stream: cap
+          normal mobile notifications (for example, at most two a day), update an existing status card in place instead
+          of piling up pings, back off when you ignore a notice, and automatically archive unanswered low-priority asks
+          after 72 hours.
         </p>
 
         <div class="callout warn">
-          <div class="c-title">Closing Chapter 1&rsquo;s Incident: The One Metric That Would Have Caught the Frozen Queue on Day 1</div>
+          <div class="c-title">Back to Chapter 1: The One Number That Catches a Stuck Queue</div>
           <p>
-            Why did Chapter 1&rsquo;s dashboard stay bright green while 92% of the queue sat frozen? Because it measured
-            <em>absence of crashes</em> instead of <em>flow of authorized work</em>. Put two simple numbers on every
-            autonomous dashboard: <strong><code>oldest_eligible_unattended_task_age</code></strong> (how long the oldest
-            authorized, non-hard-limit task has been sitting untouched) and <strong>verified completed throughput per
-            day</strong>. The moment an agent invents a silent gate, <code>oldest_eligible_unattended_task_age</code>
-            climbs straight into red&mdash;ending green-dashboard theater forever.
+            Why did Chapter 1&rsquo;s dashboard stay bright green while 92% of the queue sat frozen? Because it only
+            checked whether anything had <em>crashed</em>, not whether approved work was actually <em>moving</em>. Put
+            two plain numbers on every automation dashboard: <strong>how long the oldest approved job has been waiting
+            untouched</strong>, and <strong>how many verified jobs finished today</strong>. The moment an agent
+            invents a silent gate, that wait-age number climbs straight into red.
           </p>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Calm Value Prioritization &amp; Unfreeze the Queue</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Authorized Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="Read my existing calibration and check live quota windows first. Rank my open backlog by net Equivalent Human Minutes—excluding anything hitting my 6 hard limits, pricing pools above 80% higher, crediting retirement of &gt;30d clutter, and matching my current energy state. Report oldest_eligible_unattended_task_age, strip any unrequested gates blocking authorized local jobs, run them live end-to-end, and prove the requested outcome—showing what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.">Copy prompt</button></div><p class="prompt-text">Read my existing calibration and check live quota windows first. Rank my open backlog by net Equivalent Human Minutes—excluding anything hitting my 6 hard limits, pricing pools above 80% higher, crediting retirement of &gt;30d clutter, and matching my current energy state. Report oldest_eligible_unattended_task_age, strip any unrequested gates blocking authorized local jobs, run them live end-to-end, and prove the requested outcome—showing what changed, what ran, what evidence confirms success, what remains unresolved, and where the next session resumes.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Unfreeze and Prioritize a Backlog</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="Check live quota windows first. Rank my open backlog by net human time saved—excluding anything hitting my 6 hard limits, shifting routine work away from pools above 80%, and crediting removal of clutter older than 30 days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.">Copy prompt</button></div><p class="prompt-text">Check live quota windows first. Rank my open backlog by net human time saved—excluding anything hitting my 6 hard limits, shifting routine work away from pools above 80%, and crediting removal of clutter older than 30 days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p><strong>Part A (Unseen Crash):</strong> A release worker commits docs locally and calls a webhook with an idempotency key, gets OOM-killed before writing local ACK, restarts, and prints <strong>two &ldquo;Release published successfully!&rdquo;</strong> summaries. <strong>Twist:</strong> the receiver only keeps keys for <strong>24h</strong>; recovery runs at <strong>25h</strong> and key lookup returns <strong>HTTP 404</strong>. How many times did it publish, and is retrying with the same key safe?</p><p><strong>Part B (Back to Chapter 1):</strong> After removing the fake gates that froze 92% of your queue, what single operational proof convinces you the system is truly healed?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal master-level Graduation Drill answer</summary><div class="pc-a"><p><strong>Part A:</strong> You cannot tell from the summaries or the 404! Two indistinguishable histories fit: (1) it never committed, or (2) it committed, ACK died in OOM, and the 24h key expired before 25h. Reusing the original key is <strong>UNSAFE</strong> (duplicates under History 2). Stay in <code>UNKNOWN_RECONCILE</code>, check independent external evidence (actual channel posts), hold automatic replay until resolved, and record the 24h TTL upstream.</p><p><strong>Part B:</strong> Not a green health-check&mdash;<strong><code>oldest_eligible_unattended_task_age</code> dropping cleanly as previously blocked, authorized jobs run end-to-end and emit verified real-world receipts</strong> (with zero hard-limit violations and zero silent fallbacks).</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p><strong>Part A:</strong> A release worker sends a webhook with a tracking key, crashes before saving the reply, and restarts 25 hours later. The receiver only keeps keys for 24 hours, so looking up the key returns HTTP 404. Did it publish, and is retrying with the same key safe?</p><p><strong>Part B:</strong> After removing the unrequested gates from Chapter 1, what single check proves the queue is genuinely healthy again?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>Part A:</strong> You cannot tell from the 404. Either it never published, or it published and the receiver&rsquo;s 24-hour key record expired. Reusing the key is unsafe because it could double-publish. Stop, check the actual destination directly (for example, the live page or channel), and document the 24-hour key window.</p><p><strong>Part B:</strong> Not a green health probe&mdash;the wait-age of the oldest approved job dropping back down as previously stuck jobs run end to end and leave verified output.</p></div></details></div>
       </section>
 
-      <!-- CHAPTER 9: WEB EXCLUSIVE DEEP-DIVE (ALL 12 MINED WORKSTATION SUPERPOWERS) -->
+      <!-- CHAPTER 9: 12 PORTABLE LOCAL TOOLS -->
       <section>
-        <h2 id="ch9"><span class="n">9</span>Inside the 4-Year Workstation: 12 Custom Setups You Can Steal<span class="ch-badge label">Web Deep-Dive</span></h2>
-        <div class="annotated"><div><p>People often ask what actually makes an AI-native operator dramatically faster than someone pasting code into a chat box. It is rarely a secret prompt wording. It is a small set of <strong>boring, local, zero-dependency tools wired underneath every coding CLI</strong> so every fresh session wakes up with superpowers already plugged in. Here are twelve real custom setups mined straight from four years of daily workstation logs&mdash;each one small enough for your coding agent to scaffold for you in an afternoon.</p></div><aside class="note osi-note"><b>Key Takeaway</b>Prompts get you 20% of the leverage; the other 80% comes from the surrounding workstation plumbing that every agent inherits automatically.<b class="sub-b">Layer 9 &rarr; Layer 8</b>Build tiny stdlib tools once; wire across every CLI &rarr; Inherit shared MCPs, hooks, brokers, and guards automatically<b class="sub-b">Compiled State</b>~/.agents/skills/, workstation-mcp, PreToolUse hooks, declarative YAML fleets.</aside></div>
+        <h2 id="ch9"><span class="n">9</span>Twelve Small Local Tools Worth Building<span class="ch-badge label">Web Deep-Dive</span></h2>
+        <div class="annotated"><div><p>People often ask what actually speeds up daily work with coding agents. It is rarely a clever prompt phrase. It is a handful of small, local, zero-dependency tools wired underneath every coding CLI so every fresh session starts with the basics already in place. Each of these twelve setups is small enough to build in an afternoon:</p></div><aside class="note osi-note"><b>In plain English</b>Prompt wording is only a small part of working well with agents. Most of the speedup comes from small local tools every CLI inherits automatically.<b class="sub-b">Start here</b>Start with Setup 01 (one shared local MCP server) and Setup 04 (a simple quota guard hook).</aside></div>
 
         <div class="setup-grid">
           <div class="setup-card">
-            <span class="sc-num">Setup 01 &middot; Multi-CLI Glue</span>
-            <h4>One <code>workstation-mcp</code> Server Across 13 AI CLIs</h4>
-            <p>Write ONE tiny standard-library stdio MCP server exposing your machine&rsquo;s shared superpowers: real subscription <code>quota_status</code>, cross-repo <code>search</code>/<code>brief</code>/<code>pack</code>, desktop <code>notify</code>, project-scoped <code>voice_speak</code>, safe work-bridge tools, and self-discovery <code>capabilities</code>. Register that single binary across Claude Code, Codex, Gemini, Antigravity, Qwen, Copilot, Cursor, Kilo, Grok, pi, omp, and Crush.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Never rebuild tools per AI vendor. Upgrade one local Python file and every model on your PC gets smarter simultaneously.</p>
+            <span class="sc-num">Setup 01 &middot; Shared Plumbing</span>
+            <h4>One Local MCP Server Shared Across Every CLI</h4>
+            <p>Write one small Python standard-library MCP server exposing live quota status, cross-repo full-text search, a compact machine brief (&lt;5 KB), and desktop notifications. Register that single script in every coding CLI you use.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> You never rebuild basic tools per vendor. Fix one file and every CLI gets the upgrade.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 02 &middot; Live Parallelism</span>
-            <h4>Watchable Multi-Pane Worker Orchestration (<code>herdr-worker</code>)</h4>
-            <p>Instead of black-box background subagents you can&rsquo;t see, let an orchestrating session spawn live interactive cheap-model worker TUIs in sibling terminal panes (<code>spawn</code> / <code>ask</code> / <code>wait</code> / <code>read</code> / <code>close</code>), capped at 4 panes, never stealing focus, paired with CLI hooks (<code>herdr-agent-state.sh</code>) showing live working/waiting badges on every tab.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> You supervise parallel workers like an air-traffic controller and catch drift in real time instead of 20 minutes later.</p>
+            <span class="sc-num">Setup 02 &middot; Visible Parallelism</span>
+            <h4>Watchable Multi-Pane Worker Panes</h4>
+            <p>Instead of opaque background sub-agents you cannot see, spawn cheap worker sessions in visible sibling terminal panes (capped at four, never stealing your cursor), with simple tab badges showing whether each pane is working or waiting.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> You spot drift in seconds with a glance instead of twenty minutes later.</p>
           </div>
 
           <div class="setup-card">
             <span class="sc-num">Setup 03 &middot; Continuity</span>
-            <h4>Reboot Recovery &amp; Scheduled Next-Session Relays</h4>
-            <p>Pair two tiny scripts: <code>after-reboot</code> reopens every active multi-agent workspace in its own terminal pane, resumes exact session IDs, and waits until a quota window resets before sending follow-up kicks; <code>start-next-session</code> uses a self-disabling one-shot systemd timer to launch tomorrow&rsquo;s 08:00 fresh session tab with your distilled handoff already submitted.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Turn long multi-day engineering arcs into clean relay races across fresh context windows and quota resets.</p>
+            <h4>Reboot Recovery &amp; Morning Relay Timers</h4>
+            <p>Keep two small helper scripts: one reopens your active workspaces after a reboot and waits for a quota reset before resuming; the other uses a one-shot timer to start tomorrow&rsquo;s fresh session with your short handoff ready.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Multi-day work becomes clean relays across fresh context windows instead of one bloated thread.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 04 &middot; Cost Circuit Breaker</span>
-            <h4>Fail-Open Pre-Tool-Use Fan-Out Guard (<code>agent-fanout-guard</code>)</h4>
-            <p>A 40-line shell hook intercepts sub-agent spawning before execution. If your real 5-hour subscription meter is &ge;90%, it blocks the fork with a clear message redirecting bulk work to cheaper worker lanes—with a 1-command temporary override (<code>allow 60</code>) and <em>fail-open</em> behavior if the meter file is missing or stale (&gt;60 min).</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Stops one enthusiastic agent from burning 78% of your account in 70 minutes without ever locking you out when a meter stalls.</p>
+            <span class="sc-num">Setup 04 &middot; Quota Brake</span>
+            <h4>Fail-Open Sub-Agent Fork Guard</h4>
+            <p>A 40-line pre-tool shell hook checks your real 5-hour usage meter before spawning sub-agents. Above 90%, it blocks new forks and points routine work to cheaper lanes, with a temporary override and fail-open behavior if the meter is stale.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Stops one eager session from draining an entire quota window without ever locking you out.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 05 &middot; Credential Hygiene</span>
-            <h4>Zero-Leak Secret Broker &amp; Plugin SHA-256 Pinning</h4>
-            <p>Run a one-shot local secret broker that acquires a credential from an owner prompt or owner-only file in memory and pipes it once straight to a pre-approved consumer&rsquo;s <code>stdin</code> (never prompts, env vars, CLI args, clipboard, or logs) while discarding stdout/stderr. Pair it with SHA-256 digest pinning on agent plugins.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Even a prompt-injected agent literally cannot print a secret it never receives, and silent plugin tampering fails closed.</p>
+            <span class="sc-num">Setup 05 &middot; Secrets</span>
+            <h4>One-Shot Secret Broker &amp; Plugin Hash Pinning</h4>
+            <p>Keep a tiny broker that reads a credential from an owner-only file in memory and pipes it once into an approved command&rsquo;s <code>stdin</code>&mdash;never into prompts, environment variables, arguments, or logs. Pin agent plugins by SHA-256 hash.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Even a prompt-injected agent cannot print a secret it never sees.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 06 &middot; Safe Writes</span>
-            <h4>Plan-SHA256 Gated Write MCPs</h4>
-            <p>For high-stakes domain servers (like an LMS or database bridge), enforce a 3-step contract in code: read-only discovery first &rarr; <code>dry_run: true</code> returning a deterministic plan hash &rarr; <code>confirm: true</code> requiring <code>expect_plan_sha256</code> to match the exact reviewed plan (plus <code>approved_by</code> for authority writes like grades or publishing).</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Eliminates plan-to-execution drift: the agent physically cannot execute a mutated write after you approved a clean dry-run.</p>
+            <span class="sc-num">Setup 06 &middot; Safe Mutations</span>
+            <h4>Dry-Run Hash Confirmation on Write Tools</h4>
+            <p>For tools that change databases, courses, or production records, enforce three steps in code: read first, run <code>dry_run</code> to get a deterministic SHA-256 plan hash, then require that exact hash back on <code>confirm</code>.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> The agent cannot silently alter a write between the dry-run you approved and the real call.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 07 &middot; Employer Isolation</span>
-            <h4>Read-Only / Draft-Only Work Copilot Bridge (<code>workpilot</code>)</h4>
-            <p>Never give personal agents corporate Graph API tokens or direct mailbox access. Drive your employer-licensed Copilot Chat inside its own isolated browser profile strictly in chat/draft mode, returning only the answer. If corporate MFA expires, exit cleanly (code 3) and notify the human to sign in.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Gives your workflow calendar/mail awareness with zero credential sharing, zero automated sends, and zero GDPR cross-contamination.</p>
+            <span class="sc-num">Setup 07 &middot; Work Isolation</span>
+            <h4>Read-Only / Draft-Only Work Browser Bridge</h4>
+            <p>Keep employer tokens out of personal agent configs. When you need calendar or email lookup, drive your employer&rsquo;s licensed chat inside its own isolated browser profile in draft-only mode, pausing immediately if MFA expires.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Useful context with no shared credentials, no automated sending, and no cross-contamination.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 08 &middot; Domain Bridges</span>
-            <h4>Zero-Dependency App MCPs (<code>krita-mcp</code>, <code>game-coach</code>, <code>phone-deck</code>)</h4>
-            <p>Build tiny stdlib-only local Unix-socket MCPs for apps you actually love: a 26-tool Krita 6 bridge letting any CLI inspect canvases, edit layers, and export graphics; a live gaming coach MCP that watches only the game window, speaks cues, and logs recurring mistakes to a persistent ledger; and a cyberdeck MCP for a repurposed rooted phone with a hard boot/flash deny-list.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Any local desktop app or device with a scriptable API becomes a clean, auditable Layer-8 organ under your control.</p>
+            <span class="sc-num">Setup 08 &middot; Desktop Apps</span>
+            <h4>Tiny Unix-Socket MCPs for Local Apps</h4>
+            <p>Wrap desktop programs you already use behind small standard-library Unix-socket MCP bridges&mdash;for example, <a href="https://github.com/lennertvhoy/krita-mcp">krita-mcp</a> lets any coding CLI inspect layers, draw shapes, and export images in Krita with an undo journal.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Scriptable desktop tools become inspectable, local-only building blocks with zero heavy frameworks.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 09 &middot; Regression Immunity</span>
-            <h4>Post-Update Override Guards (<code>ff-update-guard</code>)</h4>
-            <p>Whenever an OS or desktop update could silently break a custom local patch (like a window-manager hotplug workaround), drop a tiny read-only verification script into your post-update hook directory. Silent on pass; loud desktop/phone alert the exact second an upstream refactor breaks your assumption.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Permanently kills &ldquo;bugs I already fixed a hundred times&rdquo; on the exact minute an update lands.</p>
+            <span class="sc-num">Setup 09 &middot; Update Safety</span>
+            <h4>Post-Update Assumption Checks</h4>
+            <p>Whenever an OS or desktop update could break a custom local tweak (such as a monitor hotplug workaround), drop a tiny read-only check into a post-update hook. Silent when intact; loud alert the minute an upgrade breaks it.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Catches recurring config regressions the minute an update lands instead of days later.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 10 &middot; Effortless Input</span>
-            <h4>Zero-Friction Drop Folder + Capture Enricher (<code>~/Drop</code>)</h4>
-            <p>Watch one universal <code>~/Drop</code> folder with a systemd path unit (2-second settle, boot catch-up). Toss in a messy phone voice note or a photographed whiteboard/book page: <code>capture-enrich</code> strips transcriber artifacts or OCRs handwritten pages and files clean, searchable text straight into your shared memory database.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Capturing ideas away from the keyboard takes two seconds, and nothing disappears into an unsearchable camera roll.</p>
+            <span class="sc-num">Setup 10 &middot; Capture</span>
+            <h4>Universal Drop Folder With Auto-Cleanup</h4>
+            <p>Watch one local drop folder with a systemd path unit. Toss in a voice memo or a photo of a whiteboard: a small script cleans up transcription artifacts or runs OCR and files searchable plain text into your local index.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Notes taken away from the keyboard become searchable in seconds instead of vanishing in a camera roll.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 11 &middot; Focus &amp; Sovereignty</span>
-            <h4>Reversible Focus Bunker &amp; Vendor-Exit Insurance</h4>
-            <p><code>bunker on</code> enables DNS distraction blocking, snapshots and mutes desktop notifications, and starts optional focus workspaces; <code>bunker off</code> restores every pre-bunker setting verbatim and logs focused minutes. Alongside it, <code>after-claude</code> mirrors and <code>gitleaks</code>-screens vendor-specific per-project memories into plain Git Markdown.</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Deep work starts in one command with zero cleanup friction—and canceling or switching any AI subscription loses zero memory.</p>
+            <span class="sc-num">Setup 11 &middot; Focus &amp; Portability</span>
+            <h4>Reversible Focus Toggle &amp; Memory Backups</h4>
+            <p>Pair one reversible command that blocks distracting domains and mutes notifications (restoring your exact settings when toggled off) with a script that mirrors vendor-specific agent memories into secret-scanned Git Markdown.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> Deep work takes one command, and switching AI vendors never costs you your notes.</p>
           </div>
 
           <div class="setup-card">
-            <span class="sc-num">Setup 12 &middot; Learning &amp; Media Factories</span>
-            <h4>Upgradeable Molds, Evidence-Graded Study Brain &amp; Local Video/GPU Pipelines</h4>
-            <p>Treat templates as upgradeable <em>molds</em> (<a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a> &amp; <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> with FSRS-5 earned readiness where <code>practiced &ne; confirmed</code> and volatile topics check source freshness first). Add a governed on-demand GPU wrapper (<code>imggen</code> refusing during gaming/pressure), a local 1080p deck-to-video explainer factory (<code>explainer-factory</code>), and one drift-checked shell registry (<code>cmds --check</code>).</p>
-            <p class="sc-why"><strong>Why it compounds:</strong> Your templates upgrade every project without wiping state, your study brain can&rsquo;t flatter you, and your shell never rots into forgotten aliases.</p>
+            <span class="sc-num">Setup 12 &middot; Reusable Templates</span>
+            <h4>Upgradeable Project &amp; Study Templates</h4>
+            <p>Keep shared workflow rules in upgradeable repo templates (<a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a> and <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>) that update cleanly without wiping project history, paired with a single checked list of your shell tools.</p>
+            <p class="sc-why"><strong>Why it helps:</strong> One fix improves every repo, and your personal toolbox stops rotting into forgotten aliases.</p>
           </div>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Tell Your Agent This · Build Your Own AI-Native Workstation Layer (Chapter 9)</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">1. Shared Workstation MCP + Fan-Out Guard</span><button class="copy-prompt-btn" type="button" data-prompt="Build a zero-dependency Python stdio MCP server (workstation-mcp) exposing read-only quota_status, local SQLite FTS5 ms-search across my repos, ms-brief (&lt;5 KB machine snapshot), and desktop notify. Register it across my installed coding CLIs, plus add a fail-open PreToolUse hook that blocks subagent fan-outs when my real 5h quota &gt;= 90%. Prove it with an offline selftest.">Copy prompt</button></div><p class="prompt-text">Build a zero-dependency Python stdio MCP server (workstation-mcp) exposing read-only quota_status, local SQLite FTS5 ms-search across my repos, ms-brief (&lt;5 KB machine snapshot), and desktop notify. Register it across my installed coding CLIs, plus add a fail-open PreToolUse hook that blocks subagent fan-outs when my real 5h quota &gt;= 90%. Prove it with an offline selftest.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">2. Watchable Multi-Pane Workers + Update Guard</span><button class="copy-prompt-btn" type="button" data-prompt="Write a small terminal-orchestrator wrapper (spawn/ask/wait/read/close) that launches bounded cheap-model worker panes (max 4, never stealing focus, only closing panes it created) plus a read-only post-update guard script verifying my critical local config overrides survive system updates.">Copy prompt</button></div><p class="prompt-text">Write a small terminal-orchestrator wrapper (spawn/ask/wait/read/close) that launches bounded cheap-model worker panes (max 4, never stealing focus, only closing panes it created) plus a read-only post-update guard script verifying my critical local config overrides survive system updates.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">3. Plan-SHA256 Safe Write MCP Pattern</span><button class="copy-prompt-btn" type="button" data-prompt="Whenever we build an MCP server that can mutate external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a canonical plan SHA-256 -&gt; confirm: true requiring expect_plan_sha256 to match -&gt; approved_by for irreversible actions. Add a unit test proving a tampered plan hash is rejected.">Copy prompt</button></div><p class="prompt-text">Whenever we build an MCP server that can mutate external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a canonical plan SHA-256 -&gt; confirm: true requiring expect_plan_sha256 to match -&gt; approved_by for irreversible actions. Add a unit test proving a tampered plan hash is rejected.</p></div></div>
-
-        <blockquote class="thesis">
-          <p>&ldquo;Prove the requested outcome in its real execution environment. Show what changed, what actually ran,
-            what independent evidence confirms success (including a failing counterexample), what remains unresolved,
-            and where the next session should resume. Respect the six hard limits without inventing unrequested red
-            tape, and capture every correction upstream so the same failure becomes harder to repeat.&rdquo;</p>
-          <footer class="label">Closing Operator Mantra &middot; Lennert Van Hoyweghen &middot; December 2026</footer>
-        </blockquote>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Build Your Own Local Plumbing</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">1. Shared Local MCP + Quota Brake</span><button class="copy-prompt-btn" type="button" data-prompt="Build a zero-dependency Python stdio MCP server exposing read-only quota status, local SQLite full-text search across my repos, a &lt;5 KB machine status brief, and desktop notifications. Register it across my installed coding CLIs, and add a fail-open pre-tool hook that blocks sub-agent forks when my 5-hour quota is &gt;= 90%. Include an offline test.">Copy prompt</button></div><p class="prompt-text">Build a zero-dependency Python stdio MCP server exposing read-only quota status, local SQLite full-text search across my repos, a &lt;5 KB machine status brief, and desktop notifications. Register it across my installed coding CLIs, and add a fail-open pre-tool hook that blocks sub-agent forks when my 5-hour quota is &gt;= 90%. Include an offline test.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">2. Dry-Run Hash Gate for Write Tools</span><button class="copy-prompt-btn" type="button" data-prompt="Whenever we build a tool that mutates external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a deterministic SHA-256 plan hash -&gt; confirm requiring that exact hash back. Add a unit test proving a changed plan is rejected.">Copy prompt</button></div><p class="prompt-text">Whenever we build a tool that mutates external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a deterministic SHA-256 plan hash -&gt; confirm requiring that exact hash back. Add a unit test proving a changed plan is rejected.</p></div></div>
 
         <div class="callout">
-          <div class="kicker label">Go deeper across the ecosystem</div>
-          <p>Want the full 22-chapter philosophical and pedagogical companion on cognitive debt, upward skill migration, insight-proof classrooms, and organizational governance? Read <a href="https://lennertvhoy.github.io/Lenny_Guides/book/"><strong>The Last Light</strong></a> (free open book with curated reading tracks and interactive printable worksheets), run the live labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a>, or read standalone hardware deep-dives in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>.</p>
+          <div class="kicker label">Where to read next</div>
+          <p>Browse the individual guides and browser labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a>, read the standalone local-GPU hardware write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>, or see all public repositories on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
         </div>
       </section>
     </article>
@@ -1707,9 +1672,8 @@ table.field-table {
 
   <footer class="end label">
     <div>
-      <p>Governing AI Agents &middot; Teaching Edition &middot; December 2026</p>
-      <p>No analytics &middot; No third-party requests &middot; Playback progress stays in your browser (hosted on GitHub Pages) &middot;
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/book/">The Last Light</a> &middot;
+      <p>Governing AI Agents &middot; December 2026</p>
+      <p>No analytics &middot; No third-party requests &middot; Playback progress stays in your browser &middot;
         <a href="https://lennertvhoy.github.io/Lenny_Guides/">Lenny Guides</a> &middot;
         <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a> &middot;
         <a href="https://lennertvhoy.github.io/">lennertvhoy.github.io</a>
@@ -1730,7 +1694,7 @@ table.field-table {
     <button id="mini-play" class="mini-btn play" type="button" aria-label="Play or pause audio">&#9654;</button>
     <button id="mini-back" class="mini-btn" type="button" aria-label="Back 15 seconds">&minus;15s</button>
     <button id="mini-fwd" class="mini-btn" type="button" aria-label="Forward 30 seconds">+30s</button>
-    <div id="mini-title" class="mini-title">1. The Frozen Queue, Layer Eight and Nine, and AI as State Compiler</div>
+    <div id="mini-title" class="mini-title">1. When a Green Dashboard Hides a Stuck Queue</div>
     <span id="mini-time" class="mini-time">0:00 / 49:40</span>
     <button id="mini-speed" class="mini-btn" type="button" aria-label="Playback speed">1&times;</button>
   </div>
@@ -1742,7 +1706,7 @@ table.field-table {
 (function () {
   'use strict';
 
-  var CHAPTERS = [{"num": 1, "start": 0.0, "end": 335.27, "short": "Frozen Queue & Layer 8/9", "title": "1. The Frozen Queue, Layer Eight and Nine, and AI as State Compiler", "anchor": "ch1"}, {"num": 2, "start": 335.27, "end": 836.61, "short": "Shared Memory & 0-10", "title": "2. The Amnesiac Genius, Shared Memory, and Zero-to-Ten Calibration", "anchor": "ch2"}, {"num": 3, "start": 836.61, "end": 1196.47, "short": "17-Word Steering & Moves", "title": "3. Seventeen-Word Steering, Thirteen Moves, and Your Morning Gear-Shift Cockpit", "anchor": "ch3"}, {"num": 4, "start": 1196.47, "end": 1511.02, "short": "Why Green Tests Lie", "title": "4. Why Green Tests Lie \u2014 And Three Independent Safety Nets", "anchor": "ch4"}, {"num": 5, "start": 1511.02, "end": 1857.67, "short": "19 Traps & Headless UI", "title": "5. Nineteen Ways Agents Sabotage You, Six Hard Limits, and the Headless Agent Desktop", "anchor": "ch5"}, {"num": 6, "start": 1857.67, "end": 2287.8, "short": "50 Projects & Living Body", "title": "6. Running Fifty Projects Like a Living Body \u2014 Workstation Superpowers, Safe Merges, and Composting", "anchor": "ch6"}, {"num": 7, "start": 2287.8, "end": 2525.81, "short": "Two Towers & Outboxes", "title": "7. Two Towers With No Bridge \u2014 And Crash-Proof Outboxes", "anchor": "ch7"}, {"num": 8, "start": 2525.81, "end": 2980.43, "short": "Pricing Energy & Quotas", "title": "8. Pricing Time, Energy, and Quotas \u2014 And Unfreezing the Queue", "anchor": "ch8"}];
+  var CHAPTERS = [{"num": 1, "start": 0.0, "end": 335.27, "short": "The Stuck Queue", "title": "1. When a Green Dashboard Hides a Stuck Queue", "anchor": "ch1"}, {"num": 2, "start": 335.27, "end": 836.61, "short": "Files & Shared Memory", "title": "2. Why Long Chats Forget \u2014 and How to Share Memory", "anchor": "ch2"}, {"num": 3, "start": 836.61, "end": 1196.47, "short": "Short Prompts & Moves", "title": "3. Why Short Prompts Work Once Files Carry the Weight", "anchor": "ch3"}, {"num": 4, "start": 1196.47, "end": 1511.02, "short": "Tests That Lie", "title": "4. Why Passing Tests Still Miss Bugs", "anchor": "ch4"}, {"num": 5, "start": 1511.02, "end": 1857.67, "short": "Six Real Limits", "title": "5. How Helpful Agents Get in Your Way \u2014 and Six Real Limits", "anchor": "ch5"}, {"num": 6, "start": 1857.67, "end": 2287.8, "short": "Scaling Across Repos", "title": "6. Managing Dozens of Projects Without Collisions", "anchor": "ch6"}, {"num": 7, "start": 2287.8, "end": 2525.81, "short": "Isolation & Outboxes", "title": "7. Keeping Work and Personal Data Apart \u2014 and Avoiding Duplicate Sends", "anchor": "ch7"}, {"num": 8, "start": 2525.81, "end": 2980.43, "short": "Priorities & Quotas", "title": "8. Deciding What Runs Now \u2014 and Unfreezing the Queue", "anchor": "ch8"}];
   var FALLBACK_DUR = 2980.43;
   var SPEEDS = [1, 1.25, 1.5, 2];
   var STORAGE_KEY = 'gaa_audio_pos_v1';
