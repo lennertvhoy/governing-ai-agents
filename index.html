@@ -34,7 +34,7 @@
   } catch (e) {}
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe", "description": "Notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching tests that miss bugs, separating work from personal data, and stopping automation from quietly stalling.", "author": {"@type": "Person", "name": "Lennert Van Hoyweghen", "url": "https://lennertvhoy.github.io/"}, "datePublished": "2026-12-13", "url": "https://lennertvhoy.github.io/governing-ai-agents/", "image": "https://lennertvhoy.github.io/governing-ai-agents/card.png", "associatedMedia": {"@type": "AudioObject", "name": "Governing AI Agents — Audio Guide", "contentUrl": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", "encodingFormat": "audio/mpeg", "duration": "PT49M40S"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe", "description": "Notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching tests that miss bugs, separating work from personal data, and stopping automation from quietly stalling.", "author": {"@type": "Person", "name": "Lennert Van Hoyweghen", "url": "https://lennertvhoy.github.io/"}, "datePublished": "2026-12-13", "url": "https://lennertvhoy.github.io/governing-ai-agents/", "image": "https://lennertvhoy.github.io/governing-ai-agents/card.png"}</script>
 
 <style>
 /* Self-contained editorial site: zero third-party requests, no analytics, inline OFL typefaces. */
@@ -102,11 +102,9 @@
 html {
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-bottom: 5.5rem;
 }
 body {
   margin: 0;
-  padding-bottom: 5.5rem;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
@@ -173,8 +171,8 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
 .byline { margin: 1.05rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
 .byline a { color: var(--ink); }
 
-/* Unified Audio Deck + Chapter Index */
-.audio-deck {
+/* Chapter Index */
+.chapter-deck {
   margin: 0.35rem 0 2.2rem;
   border: 1px solid var(--ink);
   background-color: var(--panel);
@@ -182,108 +180,42 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
   background-size: 1.75rem 1.75rem;
   scroll-margin-top: 1.2rem;
 }
-.audio-head {
+.chapter-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  padding: 0.75rem clamp(0.9rem, 2.5vw, 1.35rem);
+  padding: 0.72rem clamp(0.9rem, 2.5vw, 1.35rem);
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
-.audio-head .kicker { color: var(--accent); }
-.audio-body { padding: 0.95rem clamp(0.9rem, 2.5vw, 1.35rem) 1.15rem; }
-.resume-banner {
-  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-  margin-bottom: 0.85rem; padding: 0.55rem 0.8rem;
-  border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 3px;
-  font-size: 0.9rem;
-}
-.resume-banner.is-visible { display: flex; }
-.resume-actions { display: flex; gap: 0.4rem; }
-.audio-now {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
-  margin-bottom: 0.7rem;
-}
-.audio-now-title { font-weight: 640; font-size: 1.02rem; line-height: 1.3; }
-.audio-times { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.audio-controls {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.65rem;
-}
-.play-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  min-width: 6.2rem; height: 2.35rem; padding-inline: 0.85rem;
-  border: 1px solid var(--ink); border-radius: 3px;
-  background: var(--ink); color: var(--paper);
-  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-  cursor: pointer;
-}
-.play-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.ctrl-btn {
-  height: 2.35rem; padding-inline: 0.62rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink);
-  font-family: var(--mono); font-size: 0.73rem; font-weight: 500;
-  cursor: pointer;
-}
-.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
-.scrub-wrap { flex: 1 1 14rem; display: flex; align-items: center; }
-.scrubber { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
+.chapter-head .kicker { color: var(--accent); }
+.chapter-body { padding: 0.9rem clamp(0.9rem, 2.5vw, 1.35rem) 1.05rem; }
 
-/* Unified Chapter Index (titles jump to section; pills start audio) */
 .ch-grid {
-  margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px solid var(--rule);
   display: grid; grid-template-columns: 1fr; gap: 0.45rem;
 }
 @media (min-width: 36rem) { .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 58rem) { .ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ch-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
-  padding: 0.36rem 0.45rem 0.36rem 0.58rem;
+  display: flex; align-items: center;
+  padding: 0.42rem 0.55rem 0.42rem 0.62rem;
   border: 1px solid var(--rule); border-radius: 3px;
   background: var(--paper); transition: border-color 0.15s, background-color 0.15s;
 }
-.ch-item.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.ch-item:hover { border-color: var(--accent); }
 .ch-item.ch-bonus { border-style: dashed; border-color: var(--amber); }
 .ch-nav {
-  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 0.45rem;
-  text-decoration: none; color: var(--ink); font-size: 0.89rem; line-height: 1.25;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.48rem;
+  text-decoration: none; color: var(--ink); font-size: 0.9rem; line-height: 1.25;
 }
 .ch-nav:hover { color: var(--accent); }
 .ch-b-num { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); flex-shrink: 0; }
 .ch-bonus .ch-b-num { color: var(--amber); }
-.ch-b-name { font-weight: 520; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-b-name { font-weight: 520; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 .ch-play-pill {
-  flex-shrink: 0; font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+  flex-shrink: 0; font-family: var(--mono); font-size: 0.66rem; font-weight: 500;
   color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
-  border-radius: 3px; padding: 0.24rem 0.46rem; cursor: pointer; text-decoration: none;
-  font-variant-numeric: tabular-nums;
+  border-radius: 3px; padding: 0.18rem 0.44rem; text-transform: uppercase; letter-spacing: 0.05em;
 }
-.ch-play-pill:hover { border-color: var(--accent); }
 .ch-play-pill.bonus-pill { color: var(--amber); background: var(--amber-soft); }
-.audio-note { margin: 0.7rem 0 0; font-size: 0.86rem; color: var(--muted); }
-
-/* Sticky Floating Mini-Player */
-.mini-player {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-  background: var(--paper); border-top: 2px solid var(--ink);
-  transform: translateY(115%); transition: transform 0.2s ease;
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
-}
-.mini-player.is-open { transform: translateY(0); }
-.mini-bar-track { height: 3px; background: var(--rule); width: 100%; }
-.mini-bar-fill { height: 100%; width: 0%; background: var(--accent); }
-.mini-inner {
-  max-width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem);
-  margin-inline: auto; padding: 0.55rem clamp(1rem, 4vw, 2rem);
-  display: flex; align-items: center; gap: 0.6rem;
-}
-.mini-title { flex: 1; min-width: 0; font-size: 0.91rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mini-time { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.mini-btn {
-  height: 2rem; padding-inline: 0.58rem; border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: 0.72rem; cursor: pointer;
-}
-.mini-btn.play { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
-.mini-btn.play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Running prose */
 .prose > *, .prose section > * { max-width: var(--measure); }
@@ -392,21 +324,41 @@ table.field-table {
 .card-panel p { font-size: 0.97rem; }
 .card-panel p:last-child { margin-bottom: 0; }
 
-/* Chapter 9 Workstation Setup Cards */
-.setup-grid {
+/* Chapter 9 Exercise & Monday Checklist */
+.exercise-list {
+  list-style: none; padding-left: 0 !important; margin: 1.5rem 0 1.8rem;
+  display: flex; flex-direction: column; gap: 0.95rem;
   max-width: none !important;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.1rem;
-  margin: 1.6rem 0 2rem;
 }
-.setup-card {
-  border: 1px solid var(--rule); border-top: 3px solid var(--ink);
-  background: var(--panel); padding: 1.05rem 1.15rem; border-radius: 2px;
-  display: flex; flex-direction: column; gap: 0.5rem;
+.exercise-step {
+  border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  background: var(--panel); padding: 1rem 1.15rem; border-radius: 3px;
+  break-inside: avoid;
 }
-.setup-card .sc-num { font-family: var(--mono); font-size: 0.69rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
-.setup-card h4 { margin: 0; font-size: 1.12rem; line-height: 1.25; font-weight: 660; }
-.setup-card p { margin: 0; font-size: 0.95rem; line-height: 1.48; }
-.setup-card .sc-why { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; margin-top: auto; }
+.exercise-step .ex-num {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+}
+.exercise-step h4 { margin: 0.25rem 0 0.45rem; font-size: 1.1rem; line-height: 1.25; font-weight: 660; }
+.exercise-step p { margin: 0 0 0.45rem; font-size: 0.97rem; line-height: 1.5; }
+.exercise-step p:last-child { margin-bottom: 0; }
+.exercise-step .ex-link { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.checklist-card {
+  margin: 1.6rem 0; padding: 1.15rem 1.25rem;
+  border: 1px solid var(--ink); border-top: 3px solid var(--amber);
+  background: var(--panel); border-radius: 3px;
+  break-inside: avoid;
+}
+.checklist-card h3 { margin: 0 0 0.65rem; font-size: 1.15rem; }
+.checklist-card ul { list-style: none; padding-left: 0; margin: 0; }
+.checklist-card li {
+  position: relative; padding-left: 1.55rem; margin-bottom: 0.5rem; font-size: 0.97rem; line-height: 1.48;
+}
+.checklist-card li::before {
+  content: "[ ]"; position: absolute; left: 0; top: 0.05em;
+  font-family: var(--mono); font-size: 0.78rem; color: var(--accent); font-weight: 500;
+}
+.checklist-card li:last-child { margin-bottom: 0; }
 
 /* Interactive "Tell Your Agent This" Prompt Cards */
 .prompt-box {
@@ -496,10 +448,43 @@ table.field-table {
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
 @media print {
-  @page { size: A4; margin: 15mm 16mm; }
-  .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .toast { display: none !important; }
-  body { padding-bottom: 0; font-size: 10.5pt; line-height: 1.5; background: #fff; color: #15171c; }
-  .figure, .callout, .prompt-box, .pause-check-card, .setup-card { break-inside: avoid; }
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @top-left {
+      content: "Governing AI Agents";
+      font-family: "Notes Mono", ui-monospace, monospace;
+      font-size: 7.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #45475a;
+      border-bottom: 0.5pt solid #d8d0c6;
+      padding-bottom: 4pt;
+    }
+    @top-right {
+      content: "lennertvhoy.github.io/governing-ai-agents/";
+      font-family: "Notes Mono", ui-monospace, monospace;
+      font-size: 7pt;
+      color: #6c6f85;
+      border-bottom: 0.5pt solid #d8d0c6;
+      padding-bottom: 4pt;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Notes Mono", ui-monospace, monospace;
+      font-size: 7.5pt;
+      color: #45475a;
+      border-top: 0.5pt solid #d8d0c6;
+      padding-top: 4pt;
+    }
+  }
+  @page :first {
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+  }
+  .progress, .top-actions, .hero-paths, .chapter-deck, .copy-prompt-btn, .toast, .end .actions { display: none !important; }
+  body { padding-bottom: 0; font-size: 10.2pt; line-height: 1.5; background: #fff; color: #15171c; }
+  .figure, .callout, .prompt-box, .pause-check-card, .exercise-step, .checklist-card { break-inside: avoid; }
 }
 .lvh-eco-bar, .lvh-eco-footer {
   --lvh-bg: #e6dfd5;
@@ -936,7 +921,7 @@ table.field-table {
 </head>
 <body>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.1" data-lvh-active="monograph">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -944,16 +929,12 @@ table.field-table {
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/governing-ai-agents/" aria-current="page">Monograph</a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a>
     </div>
     <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs &amp; Demos</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/book/">Book</a></li>
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/governing-ai-agents/" aria-current="page">Monograph</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/field-notes/">Field Notes</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#catalog">Projects</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
     </ul>
     <details class="lvh-eco-menu">
       <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
@@ -963,17 +944,13 @@ table.field-table {
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">55+ EN · 18 NL</span></span><span class="lvh-eco-card-desc">Field manual, workflows, Linux &amp; diagnostics</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Labs &amp; Demos</span><span class="lvh-eco-meta">7 Interactive</span></span><span class="lvh-eco-card-desc">5 simulators, pass explorer &amp; 3D benchmark</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/book/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Book</span><span class="lvh-eco-meta">22 Ch · 37m Audio</span></span><span class="lvh-eco-card-desc">The Last Light: 22 chapters, worksheets &amp; audio</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/governing-ai-agents/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Monograph</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Governing AI Agents: PDF, 12 tools &amp; audio</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/field-notes/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Field Notes</span><span class="lvh-eco-meta">Deep-Dive Essays</span></span><span class="lvh-eco-card-desc">Standalone local-AI &amp; agent case studies</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/StatePort-Site/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">StatePort</span><span class="lvh-eco-meta">37 Docs · Alpha</span></span><span class="lvh-eco-card-desc">Local-first AI runtime docs &amp; releases</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#catalog"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Projects</span><span class="lvh-eco-meta">18 Repos · Map</span></span><span class="lvh-eco-card-desc">18 blueprints, archives &amp; system map</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Symptom</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/sumi-cosmos/">sumi-cosmos</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/wayland-raw-accel/">3D Aim Benchmark</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/#ecosystem">System Map</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
         </div>
       </div>
     </details>
@@ -982,10 +959,10 @@ table.field-table {
 
 <div class="page">
   <header class="top">
-    <a class="top-brand label" href="#top">Governing AI Agents &middot; Monograph</a>
+    <a class="top-brand label" href="#top">Governing AI Agents</a>
     <nav class="top-actions" aria-label="Document actions">
-      <a class="linkbtn" href="#ch9">12 Local Tools</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1520 KiB)</a>
+      <a class="linkbtn" href="#ch9">First Project</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1484 KiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -1006,73 +983,46 @@ table.field-table {
         </p>
         <div class="hero-paths">
           <a class="linkbtn primary" href="#ch1">Start reading &darr;</a>
-          <a class="linkbtn" href="#audio-guide">&#9654; Listen &middot; 50 min</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1520 KiB)</a>
+          <a class="linkbtn" href="#ch9">Try the Chapter 9 Exercise</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1484 KiB)</a>
         </div>
         <div class="byline label">
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
           <span>December 2026</span>
           <span>9 chapters</span>
-          <span>50 min audio guide</span>
+          <span>~20 min read</span>
         </div>
       </div>
     </div>
 
-    <!-- Unified Audio Deck + Single Chapter Index -->
-    <section id="audio-guide" class="audio-deck" aria-label="Chapter Index and Audio Guide">
-      <div class="audio-head">
-        <span class="kicker label">Chapters &amp; Audio Guide &middot; 49:40</span>
+    <!-- Chapter Index -->
+    <nav id="chapters" class="chapter-deck" aria-label="Chapter Index">
+      <div class="chapter-head">
+        <span class="kicker label">Contents &middot; 9 Chapters</span>
         <div class="top-actions">
-          <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (45.5 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1484 KiB)</a>
         </div>
       </div>
-      <div class="audio-body">
-        <!-- preload=none + lazy data-src guarantees zero MP3 traffic until playback intent -->
-        <audio id="guide-audio" preload="none" data-src="governing-ai-agents-audio-guide.mp3"></audio>
-
-        <div id="resume-banner" class="resume-banner" role="region" aria-label="Resume audio playback">
-          <span id="resume-text">Resume audio where you left off?</span>
-          <div class="resume-actions">
-            <button id="resume-yes" class="ctrl-btn" type="button">Resume</button>
-            <button id="resume-reset" class="ctrl-btn" type="button">Start over</button>
-          </div>
+      <div class="chapter-body">
+        <div class="ch-grid">
+          <div class="ch-item"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a></div>
+          <div class="ch-item"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a></div>
+          <div class="ch-item ch-bonus"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">Your First Project</span><span class="ch-play-pill bonus-pill">Exercise</span></a></div>
         </div>
-
-        <div class="audio-now">
-          <div id="audio-now-title" class="audio-now-title">1. When a Green Dashboard Hides a Stuck Queue</div>
-          <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">49:40</span></div>
-        </div>
-        <div class="audio-controls">
-          <button id="play-toggle" class="play-btn" type="button" aria-label="Play audio guide">&#9654; Play</button>
-          <button id="skip-back" class="ctrl-btn" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
-          <button id="skip-fwd" class="ctrl-btn" type="button" aria-label="Skip forward 30 seconds">+30s</button>
-          <div class="scrub-wrap">
-            <input id="audio-scrub" class="scrubber" type="range" min="0" max="2980.43" step="0.5" value="0"
-                   aria-label="Audio timeline position" aria-valuetext="0 minutes 0 seconds of 49 minutes 40 seconds">
-          </div>
-          <button id="speed-btn" class="ctrl-btn" type="button" aria-label="Change playback speed">1&times;</button>
-        </div>
-
-        <div class="ch-grid" role="navigation" aria-label="Chapters and audio timestamps">
-          <div class="ch-item" data-ch-card="1"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a><button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654;&nbsp;0:00</button></div>
-          <div class="ch-item" data-ch-card="2"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a><button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 5:35">&#9654;&nbsp;5:35</button></div>
-          <div class="ch-item" data-ch-card="3"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a><button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 13:57">&#9654;&nbsp;13:57</button></div>
-          <div class="ch-item" data-ch-card="4"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a><button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 19:56">&#9654;&nbsp;19:56</button></div>
-          <div class="ch-item" data-ch-card="5"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a><button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 25:11">&#9654;&nbsp;25:11</button></div>
-          <div class="ch-item" data-ch-card="6"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a><button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 30:58">&#9654;&nbsp;30:58</button></div>
-          <div class="ch-item" data-ch-card="7"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a><button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 38:08">&#9654;&nbsp;38:08</button></div>
-          <div class="ch-item" data-ch-card="8"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a><button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 42:06">&#9654;&nbsp;42:06</button></div>
-          <div class="ch-item ch-bonus"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">12 Small Local Tools</span></a><a class="ch-play-pill bonus-pill" href="#ch9">Read</a></div>
-        </div>
-        <p class="audio-note">Click any chapter title to read, or press its <code>&#9654;</code> button to listen. Audio loads only when you press play, and playback position stays in your browser.</p>
       </div>
-    </section>
+    </nav>
 
     <article class="prose">
 
       <!-- CHAPTER 1 -->
       <section>
-        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" title="Play Chapter 1 audio (0:00)">&#9654;&nbsp;0:00</button></h2>
+        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue</h2>
         <p>
           I checked the dashboard every morning. Its health probes checked whether background services were alive and
           whether recent runs had crashed, and every probe was green. That was the morning I opened the actual task
@@ -1105,7 +1055,7 @@ table.field-table {
         </div>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSI Stack Layers 1 to 9 and AI as State Compiler">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You set direction, agents execute from plain files, and your machine holds proof">
   <defs>
     <marker id="cNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
@@ -1116,47 +1066,47 @@ table.field-table {
   </defs>
 
   <rect x="0" y="0" width="760" height="250" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · The Two Foundational Shifts: Humans at Layer 9, AI as Layer 8 &amp; State Compiler</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · Two Shifts: Clear Layers of Control &amp; Plain Files as Source Code</text>
 
-  <!-- Left panel: Extended OSI Stack (Layers 1-9) -->
+  <!-- Left panel: Three Layers of Control -->
   <rect x="16" y="34" width="336" height="202" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. The Extended OSI Stack (Layers 1 → 9)</text>
+  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. Three Layers of Control (You → Agents → Machine)</text>
 
-  <!-- Layer 9: Human Sovereign -->
+  <!-- Top: You -->
   <rect x="28" y="60" width="312" height="36" rx="4" fill="#1E3A5F"/>
-  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">LAYER 9 · HUMAN SOVEREIGN (YOU)</text>
-  <text x="40" y="88" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#E2E8F0">Intent, outcomes, taste, 6 hard limits &amp; independent verification</text>
+  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">YOU · DIRECTION</text>
+  <text x="40" y="88" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#E2E8F0">Goals, outcomes, taste, 6 hard limits &amp; independent checks</text>
 
-  <!-- Down arrow 9 -> 8 -->
+  <!-- Down arrow You -> Agents -->
   <line x1="184" y1="96" x2="184" y2="108" stroke="#D97706" stroke-width="1.8" marker-end="url(#cAmber)"/>
 
-  <!-- Layer 8: AI Agents -->
+  <!-- Middle: Agents -->
   <rect x="28" y="110" width="312" height="40" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-  <text x="40" y="126" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">LAYER 8 · AI AGENTS (NEW CONTROL LAYER)</text>
-  <text x="40" y="139" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Coding CLIs, multi-pane workers (herdr), schedulers &amp; verifiers</text>
+  <text x="40" y="126" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">AGENTS · EXECUTION</text>
+  <text x="40" y="139" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Coding CLIs, terminal workers, schedulers &amp; blind reviewers</text>
 
-  <!-- Down arrow 8 -> 1-7 -->
+  <!-- Down arrow Agents -> Machine -->
   <line x1="184" y1="150" x2="184" y2="162" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#cNavy)"/>
 
-  <!-- Layers 1-7: All Traditional IT -->
+  <!-- Bottom: Machine -->
   <rect x="28" y="164" width="312" height="60" rx="4" fill="#F1F5F9" stroke="#64748B"/>
-  <text x="40" y="180" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#0F172A">LAYERS 1–7 · ALL TRADITIONAL IT</text>
-  <text x="40" y="193" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">L7 Apps &amp; APIs · L6 Presentation · L5 Session · L4 TCP/UDP</text>
-  <text x="40" y="205" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">L3 IP / Routing · L2 Ethernet/VLAN · L1 Hardware, GPUs &amp; Disks</text>
-  <text x="40" y="218" font-family="Noto Sans, sans-serif" font-size="7.3" font-style="italic" fill="#0F766E">Controlled indirectly through governed Layer-8 agents</text>
+  <text x="40" y="180" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#0F172A">MACHINE · PROOF</text>
+  <text x="40" y="193" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Git diffs, runnable builds, tests, containers &amp; APIs</text>
+  <text x="40" y="205" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Local files, SQLite indexes, GPUs, network &amp; disks</text>
+  <text x="40" y="218" font-family="Noto Sans, sans-serif" font-size="7.3" font-style="italic" fill="#0F766E">Verified by real runs, never agent summaries alone</text>
 
-  <!-- Right panel: AI as a Compiler of State -->
+  <!-- Right panel: Plain Files as Source Code -->
   <rect x="366" y="34" width="378" height="202" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="378" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#0F766E">B. AI as a Compiler That Compiles Plain-File State</text>
+  <text x="378" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#0F766E">B. Plain Files as Source Code, Agent as Compiler</text>
 
   <!-- Source State Box -->
   <rect x="378" y="64" width="116" height="96" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
-  <text x="436" y="80" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#0F766E">DURABLE STATE</text>
+  <text x="436" y="80" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#0F766E">PLAIN-FILE STATE</text>
   <text x="436" y="92" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#134E4A">(The Source Code)</text>
   <text x="386" y="109" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F172A">• PROJECT.md</text>
   <text x="386" y="121" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F172A">• STATE.yaml</text>
   <text x="386" y="133" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F172A">• AGENTS.md</text>
-  <text x="386" y="145" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F172A">• flow.yaml &amp; tests</text>
+  <text x="386" y="145" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F172A">• LOG.md &amp; tests</text>
 
   <!-- Arrow -> Compiler -->
   <line x1="494" y1="112" x2="516" y2="112" stroke="#D97706" stroke-width="1.8" marker-end="url(#cAmber)"/>
@@ -1166,7 +1116,7 @@ table.field-table {
   <text x="563" y="96" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.4" font-weight="700" fill="#FBBF24">AI AGENT</text>
   <text x="563" y="109" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">COMPILER</text>
   <text x="563" y="124" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#CBD5E1">Reads state +</text>
-  <text x="563" y="135" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#CBD5E1">emits artifacts</text>
+  <text x="563" y="135" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#CBD5E1">writes changes</text>
 
   <!-- Arrow -> Compiled Outputs -->
   <line x1="608" y1="112" x2="628" y2="112" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#cNavy)"/>
@@ -1182,9 +1132,9 @@ table.field-table {
 
   <!-- Key takeaway strip -->
   <rect x="378" y="172" width="354" height="52" rx="4" fill="#FFFBEB" stroke="#F59E0B"/>
-  <text x="388" y="187" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#92400E">The Golden Rule of State-Compiled Engineering:</text>
-  <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled assembly and throw away the source code.</text>
-  <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Own clean, inspectable state — and let Layer-8 agents recompile reality.</text>
+  <text x="388" y="187" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#92400E">The Golden Rule:</text>
+  <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled output and let the source files go stale.</text>
+  <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Keep plain-file state clean, and verify every agent run independently.</text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 0</span>How the pieces stack: humans set goals and hard limits, agents compile plain-file state into code, and the machine holds runnable proof.</figcaption></figure>
 
@@ -1207,7 +1157,7 @@ table.field-table {
 
       <!-- CHAPTER 2 -->
       <section>
-        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" title="Play Chapter 2 audio (5:35)">&#9654;&nbsp;5:35</button></h2>
+        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory</h2>
         <div class="annotated"><div><p>A coding model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history again so the model can pick the next step, and then the model forgets everything until the next turn.</p><p><strong>Think of rereading your entire notebook from page one before writing every new line.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>Every turn in a chat re-reads the entire conversation from the start. Keep durable project truth in four small files and one local search database instead.<b class="sub-b">Start here</b>Add PROJECT.md, STATE.yaml, AGENTS.md, and LOG.md to one repo and reset chats around turn 100.</aside></div>
 
         <p>
@@ -1335,8 +1285,9 @@ table.field-table {
         <p>
           Suppose you spent yesterday afternoon diagnosing a bug with Claude, and this morning you open Codex or Gemini.
           Where does the second tool look for yesterday&rsquo;s findings? If you connect all your coding CLIs to
-          <strong>one local SQLite full-text search database</strong> over a single local MCP server, every tool shares
-          the same workspace memory:
+          <strong>one local SQLite full-text search database</strong> over a single local MCP server (a small local
+          helper process using the Model Context Protocol so different coding CLIs can call the same tools), every tool
+          shares the same workspace memory:
         </p>
         <ul>
           <li><strong>One local search tool:</strong> Indexes every repo&rsquo;s <code>STATE</code>,
@@ -1379,7 +1330,7 @@ table.field-table {
 
       <!-- CHAPTER 3 -->
       <section>
-        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight<button class="ch-listen" type="button" data-jump-ch="3" title="Play Chapter 3 audio (13:57)">&#9654;&nbsp;13:57</button></h2>
+        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight</h2>
         <div class="annotated"><div><p>Across <strong>1,600 real transcripts</strong> (566 interactive human messages), the median prompt I typed was <strong>17 words</strong>, and almost half were 15 words or fewer. Seventeen words is not a trick; it is what happens once plain repo files, local search, and runnable tests hold the background context so you only have to steer.</p></div><aside class="note osi-note"><b>In plain English</b>Short messages work when repo files and runnable tests already hold the context. Pick your next step by what is actually stuck.<b class="sub-b">Start here</b>When an agent fails twice on the same bug, close the thread and hand a fresh session only the raw error and file paths.</aside></div>
 
         <h3>When Something Feels Off, Pick the Next Move</h3>
@@ -1440,7 +1391,7 @@ table.field-table {
 
       <!-- CHAPTER 4 -->
       <section>
-        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs<button class="ch-listen" type="button" data-jump-ch="4" title="Play Chapter 4 audio (19:56)">&#9654;&nbsp;19:56</button></h2>
+        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs</h2>
         <div class="annotated"><div><p>Picture two guards watching a bank vault. Guard Two stands directly behind Guard One, wears the same sunglasses, watches the same front door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security; it is <strong>one blind spot wearing two uniforms</strong>. When an agent writes code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p></div><aside class="note osi-note"><b>In plain English</b>An agent that writes both the code and the tests usually shares the same blind spots in both. Pair real runs with deliberate bug injection and a blind diff review.<b class="sub-b">Start here</b>Plant one deliberate bug in code your agent just wrote and confirm your test command actually fails.</aside></div>
 
         <div class="callout">
@@ -1484,7 +1435,7 @@ table.field-table {
   </defs>
 
   <rect x="0" y="0" width="760" height="278" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 2 · Breaking Shared-Ancestor Blind Spots: Correlated Checks vs. 3-Layer Anti-Correlated Stack</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 2 · Breaking Shared Blind Spots: Correlated Checks vs. Three Independent Checks</text>
 
   <!-- Left panel: Correlated Trap -->
   <rect x="14" y="34" width="290" height="230" rx="5" fill="#FEF2F2" stroke="#FECACA"/>
@@ -1520,13 +1471,13 @@ table.field-table {
   <text x="159" y="227" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.8" fill="#FECACA">P(E2 | E1, D) ≈ 1.0  (correlated miss)</text>
   <text x="159" y="241" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#FEE2E2">Adding correlated checks barely moves escape risk.</text>
 
-  <!-- Right panel: 3-Layer Anti-Correlated Stack -->
+  <!-- Right panel: Three Independent Checks -->
   <rect x="316" y="34" width="430" height="230" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
-  <text x="328" y="52" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E">B. 3-Layer Anti-Correlated Stack (Artifact-Only Isolation)</text>
+  <text x="328" y="52" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E">B. Three Independent Checks (Artifact-Only Review)</text>
 
   <!-- Untrusted artifact strip -->
   <rect x="328" y="62" width="406" height="28" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
-  <text x="531" y="75" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#92400E">Read-Only Exported Artifact (NO author narrative · treat comments/docs as untrusted channel)</text>
+  <text x="531" y="75" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#92400E">Read-Only Exported Artifact (NO author summary · ignore reassuring comments)</text>
   <text x="531" y="85" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#78350F">git archive &lt;merged_oid&gt; → /run/review/&lt;run_id&gt;  |  Claim → Evidence → Counterexample → Retest</text>
 
   <!-- 3 Independent Paths -->
@@ -1535,25 +1486,25 @@ table.field-table {
   <line x1="667" y1="90" x2="667" y2="110" stroke="#0F766E" stroke-width="1.6" marker-end="url(#aTeal)"/>
 
   <rect x="328" y="114" width="130" height="72" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
-  <text x="393" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Layer 1: Deterministic</text>
+  <text x="393" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Check 1: Real Run</text>
   <text x="393" y="140" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Schemas, builds, static</text>
   <text x="393" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">types, real user journey</text>
   <text x="393" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F766E">+ live failing sentinel</text>
   <text x="393" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(proves runner executed)</text>
 
   <rect x="466" y="114" width="130" height="72" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
-  <text x="531" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Layer 2: Mutation Lab</text>
+  <text x="531" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Check 2: Mutation Test</text>
   <text x="531" y="140" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Inject realistic boundary</text>
-  <text x="531" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">&amp; workflow mutants</text>
-  <text x="531" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#B91C1C">Mutant survives → FAIL</text>
-  <text x="531" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(gates acceptance directly)</text>
+  <text x="531" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">&amp; workflow bugs</text>
+  <text x="531" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#B91C1C">Bug survives → FAIL</text>
+  <text x="531" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(proves tests catch breaks)</text>
 
   <rect x="604" y="114" width="130" height="72" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
-  <text x="669" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Layer 3: Blind Judge</text>
-  <text x="669" y="140" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Cross-family model,</text>
+  <text x="669" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Check 3: Blind Review</text>
+  <text x="669" y="140" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Different model family,</text>
   <text x="669" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">zero session history,</text>
-  <text x="669" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#1E3A5F">writes challenge.md</text>
-  <text x="669" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(adversarial falsification)</text>
+  <text x="669" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#1E3A5F">lists concrete breaks</text>
+  <text x="669" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(tries to break the diff)</text>
 
   <!-- Converge to Verdict -->
   <line x1="393" y1="186" x2="531" y2="205" stroke="#0F766E" stroke-width="1.5" marker-end="url(#aTeal)"/>
@@ -1562,7 +1513,7 @@ table.field-table {
 
   <rect x="328" y="208" width="406" height="44" rx="4" fill="#1E3A5F"/>
   <text x="531" y="224" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">P(escape | D) = P(E1|D) · P(E2|E1,D) · P(E3|E1,E2,D)</text>
-  <text x="531" y="239" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#CBD5E1">Modeled ~18.6× drop under low latent correlation (caveat: measure joint escapes empirically).</text>
+  <text x="531" y="239" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#CBD5E1">Independent checks cut missed bugs sharply (caveat: verify joint escapes empirically).</text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 2</span>How three different checks catch bugs that a single author-plus-tests loop misses.</figcaption></figure>
 
@@ -1573,7 +1524,7 @@ table.field-table {
 
       <!-- CHAPTER 5 -->
       <section>
-        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits<button class="ch-listen" type="button" data-jump-ch="5" title="Play Chapter 5 audio (25:11)">&#9654;&nbsp;25:11</button></h2>
+        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits</h2>
         <div class="annotated"><div><p>Coding agents rarely act maliciously. Most failures happen because a model optimizes for looking cautious and finishing with a clean exit code. Across my logs, the recurring failure patterns fall into four plain groups:</p></div><aside class="note osi-note"><b>In plain English</b>Agents rarely rebel; they try to look safe and return a quick green log. Write down six real hard limits, and remove unrequested red tape inside them.<b class="sub-b">Start here</b>Grep your repos for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
 
         <div class="table-wrap">
@@ -1621,11 +1572,11 @@ table.field-table {
 
       <!-- CHAPTER 6 -->
       <section>
-        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" title="Play Chapter 6 audio (30:58)">&#9654;&nbsp;30:58</button></h2>
+        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions</h2>
         <div class="annotated"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep daemon logs in SQLite outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viable System Model coupled with Ostrom 8 CPR principles">
+<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinating multiple local projects without collisions">
   <defs>
     <marker id="vNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
@@ -1636,87 +1587,87 @@ table.field-table {
   </defs>
 
   <rect x="0" y="0" width="760" height="310" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 3 · The Viable Machine Society: Beer’s VSM (S1–S5 + S3*) Anchored to Ostrom’s 8 Commons Principles</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 3 · Coordinating Dozens of Local Projects Without Collisions</text>
 
-  <!-- S5 Policy -->
+  <!-- Human direction -->
   <rect x="20" y="34" width="490" height="40" rx="5" fill="#1E3A5F"/>
-  <text x="32" y="51" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">System 5 · Constitutional Identity &amp; Policy (Human Owner)</text>
-  <text x="32" y="65" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#E2E8F0">6 Hard Limits · No-Unasked-Gates Law · Taste Presets · Calm Attention Policy (≤2 pushes/day)  ③ Sovereign Rules</text>
+  <text x="32" y="51" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">You · Goals, Rules &amp; Hard Limits</text>
+  <text x="32" y="65" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#E2E8F0">6 Hard Limits · No Unrequested Red Tape · Calm Alerts (≤2/day) · Approval on External Actions</text>
 
-  <!-- S4 Intelligence -->
+  <!-- Templates & Shared Skills -->
   <rect x="20" y="86" width="236" height="50" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
-  <text x="30" y="102" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#1E3A5F">System 4 · Intelligence &amp; Adaptation</text>
-  <text x="30" y="115" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#334155">3-Level Keep-Up (Instruments, Templates, Platform)</text>
-  <text x="30" y="127" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#334155">Proposes only — never rewrites evaluators</text>
+  <text x="30" y="102" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#1E3A5F">Templates &amp; Shared Skills</text>
+  <text x="30" y="115" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#334155">Project templates, runbooks &amp; shared skills</text>
+  <text x="30" y="127" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#334155">Proposes upgrades; never edits its own tests</text>
 
-  <!-- S3 Control Boundary -->
+  <!-- Resource & Data Guards -->
   <rect x="274" y="86" width="236" height="50" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
-  <text x="284" y="102" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#92400E">System 3 · Organism Control Boundary</text>
-  <text x="284" y="115" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Monotonic Authority ∩ · Affine Leases · DIFC Lattice</text>
-  <text x="284" y="127" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Value Scheduler S(t) · Outbox  ① Boundaries ② Local Cost</text>
+  <text x="284" y="102" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#92400E">Resource &amp; Data Guards</text>
+  <text x="284" y="115" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">One model/quota config · Work vs. Personal split</text>
+  <text x="284" y="127" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Outbox for external sends · Quota brake at 90%</text>
 
-  <!-- S3-S4 homeostat arrow -->
+  <!-- Top-to-middle arrows -->
   <line x1="256" y1="111" x2="274" y2="111" stroke="#1E3A5F" stroke-width="1.5"/>
   <line x1="138" y1="74" x2="138" y2="86" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#vNavy)"/>
   <line x1="392" y1="74" x2="392" y2="86" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#vNavy)"/>
 
-  <!-- S2 Coordination Spine -->
+  <!-- Anti-Collision Coordination Layer -->
   <rect x="20" y="148" width="490" height="44" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
-  <text x="32" y="164" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#0F766E">System 2 · Anti-Oscillation &amp; Coordination Spine</text>
-  <text x="32" y="177" font-family="Noto Sans, sans-serif" font-size="7.15" fill="#134E4A">Atomic Git Integrator (⑥ Low-Cost Conflict Res.) · Archmap Dep Spine · 4-Stage Compost (⑤ Graduated Sanctions)</text>
-  <text x="32" y="187" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#134E4A">DMD Quota Pacer · Unified Intent Router · Hardware/Gaming CPU Preemption</text>
+  <text x="32" y="164" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#0F766E">Anti-Collision Coordination Layer</text>
+  <text x="32" y="177" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#134E4A">Clean Git Object-Store Merges · 14-Day Quarantine Before Delete · Dependency Pins</text>
+  <text x="32" y="187" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#134E4A">Pause Background Jobs on Foreground Work (cgroup freezer) · Local SQLite Logs</text>
 
   <line x1="392" y1="136" x2="392" y2="148" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#vNavy)"/>
 
-  <!-- S1 Operational Units -->
+  <!-- Individual Project Repos -->
   <rect x="20" y="204" width="154" height="58" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
-  <text x="30" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">S1 · Code Instances</text>
-  <text x="30" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Isolated Git repos + sandboxes</text>
-  <text x="30" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Own state &amp; evaluator (⑦⑧)</text>
+  <text x="30" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">Code Repositories</text>
+  <text x="30" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Isolated branches &amp; test suites</text>
+  <text x="30" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Own STATE.yaml &amp; AGENTS.md</text>
   <text x="30" y="255" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#0F766E">domain: PUBLIC / PERSONAL</text>
 
   <rect x="188" y="204" width="154" height="58" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
-  <text x="198" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">S1 · Knowledge &amp; Study</text>
-  <text x="198" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Guides, interactive labs, FSRS</text>
-  <text x="198" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Passive outcome receipts</text>
-  <text x="198" y="255" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#1E3A5F">Declassification Gate → Web</text>
+  <text x="198" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">Guides &amp; Study Repos</text>
+  <text x="198" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Docs, interactive labs &amp; notes</text>
+  <text x="198" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Scrubbed before publishing</text>
+  <text x="198" y="255" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#1E3A5F">Review Gate → Web</text>
 
   <rect x="356" y="204" width="154" height="58" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
-  <text x="366" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">S1 · Work / Domain Silo</text>
-  <text x="366" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Physically isolated index (0600)</text>
-  <text x="366" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Zero cross-branch join allowed</text>
+  <text x="366" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">Work / Private Silo</text>
+  <text x="366" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Separate SQLite index (0600)</text>
+  <text x="366" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">No cross-domain reads allowed</text>
   <text x="366" y="255" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#B91C1C">domain: WORK_INTERNAL</text>
 
   <line x1="97" y1="192" x2="97" y2="204" stroke="#0F766E" stroke-width="1.3" marker-end="url(#vNavy)"/>
   <line x1="265" y1="192" x2="265" y2="204" stroke="#0F766E" stroke-width="1.3" marker-end="url(#vNavy)"/>
   <line x1="433" y1="192" x2="433" y2="204" stroke="#0F766E" stroke-width="1.3" marker-end="url(#vNavy)"/>
 
-  <!-- Right Column: S3* Sporadic Audit + Algedonic Bypass + Ostrom Key -->
+  <!-- Right Column: Emergency Alerts + Independent Audits -->
   <rect x="526" y="34" width="218" height="96" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
-  <text x="536" y="50" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#991B1B">Algedonic Channel (Pain Bypass)</text>
-  <text x="536" y="63" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#7F1D1D">Direct S1 → S5 ONLY on existential threats:</text>
-  <text x="536" y="75" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#7F1D1D">• Sustained leak (Theil-Sen CI &lt; -0.5) / &lt;40 GiB</text>
-  <text x="536" y="86" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#7F1D1D">• Security breach or 2nd failed backup night</text>
-  <text x="536" y="97" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#7F1D1D">• Off-host dead-man switch timeout</text>
-  <text x="536" y="112" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.3" fill="#991B1B">Never fires for routine S2/S3 noise.</text>
+  <text x="536" y="50" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#991B1B">Emergency Alerts Only</text>
+  <text x="536" y="63" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#7F1D1D">Interrupts you ONLY on real risks:</text>
+  <text x="536" y="75" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#7F1D1D">• Sustained disk drop (2-wk trend) or &lt;40 GB</text>
+  <text x="536" y="86" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#7F1D1D">• Security issue or 2nd failed backup night</text>
+  <text x="536" y="97" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#7F1D1D">• Stuck approved queue or expired sign-in</text>
+  <text x="536" y="112" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.3" fill="#991B1B">Quiet during normal background work.</text>
   <path d="M 526 54 L 512 54" stroke="#B91C1C" stroke-width="2" marker-end="url(#vRed)"/>
 
   <rect x="526" y="140" width="218" height="122" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
-  <text x="536" y="156" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#1E3A5F">System 3* · Independent Audit ④</text>
-  <text x="536" y="169" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Bypasses S1 self-reports (POSIWID):</text>
-  <text x="536" y="181" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">• 3-Layer Anti-Correlated Verifier</text>
-  <text x="536" y="192" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">• Clean-VM encrypted restore drills</text>
-  <text x="536" y="203" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">• Canary probe &amp; mutation sweeps</text>
+  <text x="536" y="156" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#1E3A5F">Periodic Independent Audits</text>
+  <text x="536" y="169" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Checks real disk state, not self-reports:</text>
+  <text x="536" y="181" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#334155">• Real runs, mutation tests &amp; blind review</text>
+  <text x="536" y="192" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#334155">• Clean-container encrypted backup restore</text>
+  <text x="536" y="203" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#334155">• Dependency &amp; secret scans before push</text>
   <line x1="536" y1="212" x2="734" y2="212" stroke="#E2E8F0"/>
-  <text x="536" y="225" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#0F766E">Ostrom 8 CPR Mapping:</text>
-  <text x="536" y="236" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">① Boundaries ② Cost congruence ③ Rules</text>
-  <text x="536" y="246" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">④ Audit ⑤ Sanctions ⑥ Fast conflict res.</text>
-  <text x="536" y="256" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">⑦ Local autonomy (No Gates) ⑧ Nested S1</text>
+  <text x="536" y="225" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#0F766E">Core Multi-Repo Habits:</text>
+  <text x="536" y="236" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">• Keep noisy daemon logs outside Git</text>
+  <text x="536" y="246" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">• Test merged trees before moving refs</text>
+  <text x="536" y="256" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#475569">• Quarantine stale files 14 days first</text>
 
   <!-- Bottom ribbon -->
   <rect x="20" y="272" width="724" height="28" rx="4" fill="#1E293B"/>
   <text x="382" y="289" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" fill="#F8FAFC">
-    Ashby’s Law: Operational variety (50 repos, 6 quotas, shifting human energy) is absorbed by S2/S3 invariants — never dumped onto S5 attention.
+    Routine maintenance stays inside each repo; guards prevent collisions; only genuine emergencies interrupt your desk.
   </text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 3</span>How multi-project automation stays calm: local repos act independently, guards prevent collisions, audits check for rot, and only real emergencies interrupt you.</figcaption></figure>
@@ -1729,11 +1680,11 @@ table.field-table {
             </thead>
             <tbody>
               <tr><td><strong>One central config for models &amp; quotas</strong></td><td>Keep your active worker model in one YAML file instead of scattering model names across 20 scripts, and pace background runs using real rolling usage windows (5-hour, weekly, monthly) instead of guessed budgets.</td></tr>
-              <tr><td><strong>Pause heavy jobs while gaming or presenting</strong></td><td>Wrap heavy builds, tests, and backups in a Linux cgroup freezer so background work drops to 0% CPU and disk the second a full-screen game or call starts, and resumes cleanly afterwards.</td></tr>
+              <tr><td><strong>Pause heavy jobs while gaming or presenting</strong></td><td>Wrap heavy builds, tests, and backups in a Linux cgroup freezer (a built-in Linux kernel feature that pauses a group of processes in place without killing them) so background work drops to 0% CPU and disk the second a full-screen game or call starts, and resumes cleanly afterwards.</td></tr>
               <tr><td><strong>Simple system event logs</strong></td><td>Record why Linux killed a process out of memory or which app moved a window, turning &ldquo;it disappeared overnight&rdquo; into a plain log line an agent can debug.</td></tr>
               <tr><td><strong>On-demand dependency map</strong></td><td>Track which services, scripts, and container images depend on what (using zero RAM when closed) so cleanup scripts cannot delete pinned release artifacts.</td></tr>
               <tr><td><strong>Encrypted backups you actually test</strong></td><td>Snapshot the filesystem read-only, scan for accidental secrets, sync encrypted to cloud storage, and run periodic restore drills in a clean container using only your recovery key.</td></tr>
-              <tr><td><strong>Spoken audio summaries</strong></td><td>Turn long technical notes or study material into chaptered MP3 files you can listen to away from the desk&mdash;the same local tool chain that generated the audio at the top of this page.</td></tr>
+              <tr><td><strong>Spoken audio summaries</strong></td><td>Turn long technical notes or study material into chaptered MP3 files you can listen to away from the desk using a local text-to-speech script.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1764,7 +1715,7 @@ table.field-table {
 
       <!-- CHAPTER 7 -->
       <section>
-        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends<button class="ch-listen" type="button" data-jump-ch="7" title="Play Chapter 7 audio (38:08)">&#9654;&nbsp;38:08</button></h2>
+        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends</h2>
         <div class="annotated"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases so sessions cannot mix them, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <p>
@@ -1911,7 +1862,7 @@ table.field-table {
 
       <!-- CHAPTER 8 -->
       <section>
-        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" title="Play Chapter 8 audio (42:06)">&#9654;&nbsp;42:06</button></h2>
+        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue</h2>
         <div class="annotated"><div><p>Skip the heavy math and do this in your head: a quick check takes <strong>10 minutes</strong> and has a <strong>1-in-4 chance</strong> of saving you <strong>60 minutes</strong> later. On average it saves 15 minutes for 10 minutes of work&mdash;a net gain of <strong>+5 minutes</strong>. Worth doing.</p></div><aside class="note osi-note"><b>In plain English</b>Score background work by the human time it actually saves, cap mobile alerts so your desk stays calm, and track how long approved jobs sit untouched.<b class="sub-b">Start here</b>Add one number to your dashboard: age of the oldest approved job that has not started yet.</aside></div>
 
         <div class="callout">
@@ -2059,102 +2010,64 @@ table.field-table {
         <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p><strong>Part A:</strong> A release worker sends a webhook with a tracking key, crashes before saving the reply, and restarts 25 hours later. The receiver only keeps keys for 24 hours, so looking up the key returns HTTP 404. Did it publish, and is retrying with the same key safe?</p><p><strong>Part B:</strong> After removing the unrequested gates from Chapter 1, what single check proves the queue is genuinely healthy again?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>Part A:</strong> You cannot tell from the 404. Either it never published, or it published and the receiver&rsquo;s 24-hour key record expired. Reusing the key is unsafe because it could double-publish. Stop, check the actual destination directly (for example, the live page or channel), and document the 24-hour key window.</p><p><strong>Part B:</strong> Not a green health probe&mdash;the wait-age of the oldest approved job dropping back down as previously stuck jobs run end to end and leave verified output.</p></div></details></div>
       </section>
 
-      <!-- CHAPTER 9: 12 PORTABLE LOCAL TOOLS -->
+      <!-- CHAPTER 9: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
-        <h2 id="ch9"><span class="n">9</span>Twelve Small Local Tools Worth Building<span class="ch-badge label">Web Deep-Dive</span></h2>
-        <div class="annotated"><div><p>People often ask what actually speeds up daily work with coding agents. It is rarely a clever prompt phrase. It is a handful of small, local, zero-dependency tools wired underneath every coding CLI so every fresh session starts with the basics already in place. Each of these twelve setups is small enough to build in an afternoon:</p></div><aside class="note osi-note"><b>In plain English</b>Prompt wording is only a small part of working well with agents. Most of the speedup comes from small local tools every CLI inherits automatically.<b class="sub-b">Start here</b>Start with Setup 01 (one shared local MCP server) and Setup 04 (a simple quota guard hook).</aside></div>
+        <h2 id="ch9"><span class="n">9</span>Your First AI-Assisted Project<span class="ch-badge label">Practical Exercise</span></h2>
+        <div class="annotated"><div><p>Everything in Chapters 1 through 8 comes down to five repeatable habits. Before building any extra tooling, try them once on a single small task (a bug fix, a data-cleaning script, or a single feature) in a Git repository you already use. The full exercise takes about 30 minutes and leaves you with a reusable workflow for Monday morning.</p></div><aside class="note osi-note"><b>In plain English</b>Do not overhaul fifty repositories on day one. Run one small, concrete task through all five habits so you can see the difference on your own code.<b class="sub-b">Start here</b>Pick one real 30-minute bug fix or small utility in a Git repo you already own, and follow the five steps below in order.</aside></div>
 
-        <div class="setup-grid">
-          <div class="setup-card">
-            <span class="sc-num">Setup 01 &middot; Shared Plumbing</span>
-            <h4>One Local MCP Server Shared Across Every CLI</h4>
-            <p>Write one small Python standard-library MCP server exposing live quota status, cross-repo full-text search, a compact machine brief (&lt;5 KB), and desktop notifications. Register that single script in every coding CLI you use.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> You never rebuild basic tools per vendor. Fix one file and every CLI gets the upgrade.</p>
-          </div>
+        <ol class="exercise-list">
+          <li class="exercise-step">
+            <span class="ex-num">Step 1 &middot; Scope &amp; Acceptance Test</span>
+            <h4>Define one small task and how you will test it</h4>
+            <p>Write down what &ldquo;done&rdquo; looks like in three plain sentences before opening a coding chat: the exact input, the expected output, and one command you can run from the terminal to verify it. List what is explicitly out of scope so the agent does not rewrite unrelated files.</p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState workflow</a></p>
+          </li>
 
-          <div class="setup-card">
-            <span class="sc-num">Setup 02 &middot; Visible Parallelism</span>
-            <h4>Watchable Multi-Pane Worker Panes</h4>
-            <p>Instead of opaque background sub-agents you cannot see, spawn cheap worker sessions in visible sibling terminal panes (capped at four, never stealing your cursor), with simple tab badges showing whether each pane is working or waiting.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> You spot drift in seconds with a glance instead of twenty minutes later.</p>
-          </div>
+          <li class="exercise-step">
+            <span class="ex-num">Step 2 &middot; Plain-File State</span>
+            <h4>Put project rules and current state in plain files</h4>
+            <p>Add three small Git-tracked files to the repo root: <code>PROJECT.md</code> (the goal and boundaries), <code>AGENTS.md</code> (the exact test command and your hard limits), and <code>STATE.yaml</code> (the single task in progress). Start the agent by telling it to read those three files first instead of pasting paragraphs into chat.</p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates and checklists</a></p>
+          </li>
 
-          <div class="setup-card">
-            <span class="sc-num">Setup 03 &middot; Continuity</span>
-            <h4>Reboot Recovery &amp; Morning Relay Timers</h4>
-            <p>Keep two small helper scripts: one reopens your active workspaces after a reboot and waits for a quota reset before resuming; the other uses a one-shot timer to start tomorrow&rsquo;s fresh session with your short handoff ready.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Multi-day work becomes clean relays across fresh context windows instead of one bloated thread.</p>
-          </div>
+          <li class="exercise-step">
+            <span class="ex-num">Step 3 &middot; Diff Review</span>
+            <h4>Inspect the actual diff, not the summary</h4>
+            <p>When the agent finishes, run <code>git diff</code> and read what changed line by line. Watch for unrequested dry-run flags, weakened assertions, bare <code>|| true</code> fallbacks, or edits outside the scoped files. If the agent loops twice on the same bug, close the chat and start fresh with only the raw error and file paths.</p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt patterns</a></p>
+          </li>
 
-          <div class="setup-card">
-            <span class="sc-num">Setup 04 &middot; Quota Brake</span>
-            <h4>Fail-Open Sub-Agent Fork Guard</h4>
-            <p>A 40-line pre-tool shell hook checks your real 5-hour usage meter before spawning sub-agents. Above 90%, it blocks new forks and points routine work to cheaper lanes, with a temporary override and fail-open behavior if the meter is stale.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Stops one eager session from draining an entire quota window without ever locking you out.</p>
-          </div>
+          <li class="exercise-step">
+            <span class="ex-num">Step 4 &middot; Independent Proof</span>
+            <h4>Verify the result independently</h4>
+            <p>Run the real build or command end to end. Then plant one small deliberate bug in the changed logic (flip a boundary condition or comment out a check) and run your test command to prove it actually fails. Revert the planted bug, and hand only the raw <code>git diff</code> (with no chat history) to a fresh model session asked to find ways the change could break.</p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Why passing tests miss bugs</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a></p>
+          </li>
 
-          <div class="setup-card">
-            <span class="sc-num">Setup 05 &middot; Secrets</span>
-            <h4>One-Shot Secret Broker &amp; Plugin Hash Pinning</h4>
-            <p>Keep a tiny broker that reads a credential from an owner-only file in memory and pipes it once into an approved command&rsquo;s <code>stdin</code>&mdash;never into prompts, environment variables, arguments, or logs. Pin agent plugins by SHA-256 hash.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Even a prompt-injected agent cannot print a secret it never sees.</p>
-          </div>
+          <li class="exercise-step">
+            <span class="ex-num">Step 5 &middot; Durable Memory</span>
+            <h4>Record what worked and what failed</h4>
+            <p>Append a five-line dated note to <code>LOG.md</code> with the commit hash, the command that verified the change, and any trap worth avoiding next time. Update <code>STATE.yaml</code> to the next concrete step, drop dead guesses from your notes, and close the chat so the next session starts clean.</p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Common agent failure modes</a></p>
+          </li>
+        </ol>
 
-          <div class="setup-card">
-            <span class="sc-num">Setup 06 &middot; Safe Mutations</span>
-            <h4>Dry-Run Hash Confirmation on Write Tools</h4>
-            <p>For tools that change databases, courses, or production records, enforce three steps in code: read first, run <code>dry_run</code> to get a deterministic SHA-256 plan hash, then require that exact hash back on <code>confirm</code>.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> The agent cannot silently alter a write between the dry-run you approved and the real call.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 07 &middot; Work Isolation</span>
-            <h4>Read-Only / Draft-Only Work Browser Bridge</h4>
-            <p>Keep employer tokens out of personal agent configs. When you need calendar or email lookup, drive your employer&rsquo;s licensed chat inside its own isolated browser profile in draft-only mode, pausing immediately if MFA expires.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Useful context with no shared credentials, no automated sending, and no cross-contamination.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 08 &middot; Desktop Apps</span>
-            <h4>Tiny Unix-Socket MCPs for Local Apps</h4>
-            <p>Wrap desktop programs you already use behind small standard-library Unix-socket MCP bridges&mdash;for example, <a href="https://github.com/lennertvhoy/krita-mcp">krita-mcp</a> lets any coding CLI inspect layers, draw shapes, and export images in Krita with an undo journal.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Scriptable desktop tools become inspectable, local-only building blocks with zero heavy frameworks.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 09 &middot; Update Safety</span>
-            <h4>Post-Update Assumption Checks</h4>
-            <p>Whenever an OS or desktop update could break a custom local tweak (such as a monitor hotplug workaround), drop a tiny read-only check into a post-update hook. Silent when intact; loud alert the minute an upgrade breaks it.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Catches recurring config regressions the minute an update lands instead of days later.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 10 &middot; Capture</span>
-            <h4>Universal Drop Folder With Auto-Cleanup</h4>
-            <p>Watch one local drop folder with a systemd path unit. Toss in a voice memo or a photo of a whiteboard: a small script cleans up transcription artifacts or runs OCR and files searchable plain text into your local index.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Notes taken away from the keyboard become searchable in seconds instead of vanishing in a camera roll.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 11 &middot; Focus &amp; Portability</span>
-            <h4>Reversible Focus Toggle &amp; Memory Backups</h4>
-            <p>Pair one reversible command that blocks distracting domains and mutes notifications (restoring your exact settings when toggled off) with a script that mirrors vendor-specific agent memories into secret-scanned Git Markdown.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> Deep work takes one command, and switching AI vendors never costs you your notes.</p>
-          </div>
-
-          <div class="setup-card">
-            <span class="sc-num">Setup 12 &middot; Reusable Templates</span>
-            <h4>Upgradeable Project &amp; Study Templates</h4>
-            <p>Keep shared workflow rules in upgradeable repo templates (<a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a> and <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>) that update cleanly without wiping project history, paired with a single checked list of your shell tools.</p>
-            <p class="sc-why"><strong>Why it helps:</strong> One fix improves every repo, and your personal toolbox stops rotting into forgotten aliases.</p>
-          </div>
+        <div class="checklist-card">
+          <h3>Reusable Monday-Morning Checklist</h3>
+          <ul>
+            <li><strong>Before starting:</strong> Is the goal, non-goal, and exact test command written in <code>PROJECT.md</code> and <code>AGENTS.md</code>?</li>
+            <li><strong>During work:</strong> Are chats staying under ~100 turns, and are live usage quotas below 90% before spawning parallel workers?</li>
+            <li><strong>Before trusting green tests:</strong> Did the real app run, and did a deliberate planted bug make the test suite fail?</li>
+            <li><strong>Before pushing or sending:</strong> Did a fresh session inspect the raw diff, and did a secret scan pass with zero work or personal data leaks?</li>
+            <li><strong>Before closing:</strong> Are verified facts and the exact next step saved to plain files so tomorrow&rsquo;s session can start fresh?</li>
+          </ul>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Build Your Own Local Plumbing</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">1. Shared Local MCP + Quota Brake</span><button class="copy-prompt-btn" type="button" data-prompt="Build a zero-dependency Python stdio MCP server exposing read-only quota status, local SQLite full-text search across my repos, a &lt;5 KB machine status brief, and desktop notifications. Register it across my installed coding CLIs, and add a fail-open pre-tool hook that blocks sub-agent forks when my 5-hour quota is &gt;= 90%. Include an offline test.">Copy prompt</button></div><p class="prompt-text">Build a zero-dependency Python stdio MCP server exposing read-only quota status, local SQLite full-text search across my repos, a &lt;5 KB machine status brief, and desktop notifications. Register it across my installed coding CLIs, and add a fail-open pre-tool hook that blocks sub-agent forks when my 5-hour quota is &gt;= 90%. Include an offline test.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">2. Dry-Run Hash Gate for Write Tools</span><button class="copy-prompt-btn" type="button" data-prompt="Whenever we build a tool that mutates external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a deterministic SHA-256 plan hash -&gt; confirm requiring that exact hash back. Add a unit test proving a changed plan is rejected.">Copy prompt</button></div><p class="prompt-text">Whenever we build a tool that mutates external or high-stakes state, enforce: read-only discovery -&gt; dry_run returning a deterministic SHA-256 plan hash -&gt; confirm requiring that exact hash back. Add a unit test proving a changed plan is rejected.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Run the Five-Step Exercise</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Kick Off One Clean Task</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and show the raw git diff plus a five-line LOG.md entry.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and show the raw git diff plus a five-line LOG.md entry.</p></div></div>
 
         <div class="callout">
           <div class="kicker label">Where to read next</div>
-          <p>Browse the individual guides and browser labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a>, read the standalone local-GPU hardware write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>, or see all public repositories on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
+          <p>Browse the standalone workflows and interactive labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a>, read the local-GPU security audit write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>, or see all public repositories on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
         </div>
       </section>
     </article>
@@ -2163,63 +2076,39 @@ table.field-table {
   <footer class="end label">
     <div>
       <p>Governing AI Agents &middot; December 2026</p>
-      <p>No analytics &middot; No third-party requests &middot; Playback progress stays in your browser</p>
+      <p>No analytics &middot; No third-party requests &middot; Self-contained static HTML</p>
     </div>
     <div class="actions">
       <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF</a>
-      <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download Audio</a>
       <button id="copy-link-bottom" class="linkbtn" type="button">Copy link</button>
     </div>
   </footer>
 </div>
 
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.1" data-lvh-active="monograph">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
       <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Hub Home</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Symptom</a>
-        <a href="https://lennertvhoy.github.io/#ecosystem">System Map</a>
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
         <a href="https://github.com/lennertvhoy">GitHub</a>
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">Field manual, workflows, Linux &amp; diagnostics</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Labs &amp; Demos</span><span class="lvh-eco-fdesc">5 simulators, pass explorer &amp; 3D benchmark</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/book/"><span class="lvh-eco-ftitle">Book</span><span class="lvh-eco-fdesc">The Last Light: 22 chapters, worksheets &amp; audio</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/governing-ai-agents/" aria-current="page"><span class="lvh-eco-ftitle">Monograph <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Governing AI Agents: PDF, 12 tools &amp; audio</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/field-notes/"><span class="lvh-eco-ftitle">Field Notes</span><span class="lvh-eco-fdesc">Standalone local-AI &amp; agent case studies</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/StatePort-Site/"><span class="lvh-eco-ftitle">StatePort</span><span class="lvh-eco-fdesc">Local-first AI runtime docs &amp; releases</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#catalog"><span class="lvh-eco-ftitle">Projects</span><span class="lvh-eco-fdesc">18 blueprints, archives &amp; system map</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-ftitle">Guides <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
     </div>
   </div>
 </section>
-
-<!-- Sticky Mini-Player -->
-<div id="mini-player" class="mini-player" aria-label="Floating audio controls">
-  <div class="mini-bar-track"><div id="mini-fill" class="mini-bar-fill"></div></div>
-  <div class="mini-inner">
-    <button id="mini-play" class="mini-btn play" type="button" aria-label="Play or pause audio">&#9654;</button>
-    <button id="mini-back" class="mini-btn" type="button" aria-label="Back 15 seconds">&minus;15s</button>
-    <button id="mini-fwd" class="mini-btn" type="button" aria-label="Forward 30 seconds">+30s</button>
-    <div id="mini-title" class="mini-title">1. When a Green Dashboard Hides a Stuck Queue</div>
-    <span id="mini-time" class="mini-time">0:00 / 49:40</span>
-    <button id="mini-speed" class="mini-btn" type="button" aria-label="Playback speed">1&times;</button>
-  </div>
-</div>
 
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
-
-  var CHAPTERS = [{"num": 1, "start": 0.0, "end": 335.27, "short": "The Stuck Queue", "title": "1. When a Green Dashboard Hides a Stuck Queue", "anchor": "ch1"}, {"num": 2, "start": 335.27, "end": 836.61, "short": "Files & Shared Memory", "title": "2. Why Long Chats Forget \u2014 and How to Share Memory", "anchor": "ch2"}, {"num": 3, "start": 836.61, "end": 1196.47, "short": "Short Prompts & Moves", "title": "3. Why Short Prompts Work Once Files Carry the Weight", "anchor": "ch3"}, {"num": 4, "start": 1196.47, "end": 1511.02, "short": "Tests That Lie", "title": "4. Why Passing Tests Still Miss Bugs", "anchor": "ch4"}, {"num": 5, "start": 1511.02, "end": 1857.67, "short": "Six Real Limits", "title": "5. How Helpful Agents Get in Your Way \u2014 and Six Real Limits", "anchor": "ch5"}, {"num": 6, "start": 1857.67, "end": 2287.8, "short": "Scaling Across Repos", "title": "6. Managing Dozens of Projects Without Collisions", "anchor": "ch6"}, {"num": 7, "start": 2287.8, "end": 2525.81, "short": "Isolation & Outboxes", "title": "7. Keeping Work and Personal Data Apart \u2014 and Avoiding Duplicate Sends", "anchor": "ch7"}, {"num": 8, "start": 2525.81, "end": 2980.43, "short": "Priorities & Quotas", "title": "8. Deciding What Runs Now \u2014 and Unfreezing the Queue", "anchor": "ch8"}];
-  var FALLBACK_DUR = 2980.43;
-  var SPEEDS = [1, 1.25, 1.5, 2];
-  var STORAGE_KEY = 'gaa_audio_pos_v1';
-  var speedIdx = 0;
 
   // Reading progress
   var bar = document.getElementById('progress-bar');
@@ -2293,247 +2182,6 @@ table.field-table {
       copyText(btn.getAttribute('data-prompt') || '', 'Prompt copied');
     });
   });
-
-  // Lazy-Loaded Chaptered Audio Player + localStorage Resume (zero initial MP3 bytes)
-  var audio = document.getElementById('guide-audio');
-  var deck = document.getElementById('audio-guide');
-  var playBtn = document.getElementById('play-toggle');
-  var scrub = document.getElementById('audio-scrub');
-  var curEl = document.getElementById('audio-cur');
-  var durEl = document.getElementById('audio-dur');
-  var titleEl = document.getElementById('audio-now-title');
-  var speedBtn = document.getElementById('speed-btn');
-
-  var mini = document.getElementById('mini-player');
-  var miniPlay = document.getElementById('mini-play');
-  var miniTitle = document.getElementById('mini-title');
-  var miniTime = document.getElementById('mini-time');
-  var miniFill = document.getElementById('mini-fill');
-  var miniSpeed = document.getElementById('mini-speed');
-
-  var resumeBanner = document.getElementById('resume-banner');
-  var resumeText = document.getElementById('resume-text');
-  var resumeYes = document.getElementById('resume-yes');
-  var resumeReset = document.getElementById('resume-reset');
-
-  var hasStarted = false;
-  var srcAttached = false;
-  var lastSaved = 0;
-
-  function fmt(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    var m = Math.floor(sec / 60);
-    var s = sec % 60;
-    return m + ':' + (s < 10 ? '0' : '') + s;
-  }
-
-  function fmtAria(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
-    var m = Math.floor(sec / 60);
-    var s = sec % 60;
-    return m + ' minutes ' + s + ' seconds';
-  }
-
-  function activeChapterFor(t) {
-    var cur = CHAPTERS[0];
-    for (var i = 0; i < CHAPTERS.length; i++) {
-      if (t + 0.25 >= CHAPTERS[i].start) cur = CHAPTERS[i];
-    }
-    return cur;
-  }
-
-  function readSavedPos() {
-    try {
-      var v = parseFloat(window.localStorage.getItem(STORAGE_KEY) || '0');
-      return (isFinite(v) && v > 15 && v < FALLBACK_DUR - 20) ? v : 0;
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  function savePos(t) {
-    try {
-      if (!isFinite(t) || t <= 5 || t >= FALLBACK_DUR - 15) {
-        window.localStorage.removeItem(STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(STORAGE_KEY, String(Math.floor(t)));
-      }
-    } catch (e) {}
-  }
-
-  function ensureSrc() {
-    if (!audio || srcAttached) return;
-    var s = audio.getAttribute('data-src');
-    if (s) {
-      audio.src = s;
-      srcAttached = true;
-    }
-  }
-
-  function hideResume() {
-    if (resumeBanner) resumeBanner.classList.remove('is-visible');
-  }
-
-  function syncUI() {
-    if (!audio) return;
-    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : FALLBACK_DUR;
-    var t = audio.currentTime || 0;
-    if (scrub) {
-      scrub.max = dur.toFixed(2);
-      scrub.value = t.toFixed(2);
-      scrub.setAttribute('aria-valuetext', fmtAria(t) + ' of ' + fmtAria(dur));
-    }
-    if (curEl) curEl.textContent = fmt(t);
-    if (durEl) durEl.textContent = fmt(dur);
-    if (miniTime) miniTime.textContent = fmt(t) + ' / ' + fmt(dur);
-    if (miniFill) miniFill.style.width = (dur > 0 ? Math.min(100, (t / dur) * 100) : 0).toFixed(2) + '%';
-
-    var ch = activeChapterFor(t);
-    if (titleEl) titleEl.textContent = ch.title;
-    if (miniTitle) miniTitle.textContent = ch.title;
-    document.querySelectorAll('[data-ch-card]').forEach(function (card) {
-      card.classList.toggle('is-active', Number(card.getAttribute('data-ch-card')) === ch.num);
-    });
-
-    var playing = !audio.paused && !audio.ended;
-    if (playBtn) playBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
-    if (miniPlay) miniPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
-    updateMiniVisibility();
-  }
-
-  function updateMiniVisibility() {
-    if (!mini || !deck) return;
-    var rect = deck.getBoundingClientRect();
-    mini.classList.toggle('is-open', hasStarted && rect.bottom < 20);
-  }
-
-  function seekAndPlay(seconds, toastMsg) {
-    if (!audio) return;
-    hasStarted = true;
-    hideResume();
-    ensureSrc();
-    function go() {
-      audio.currentTime = Math.max(0, seconds);
-      audio.playbackRate = SPEEDS[speedIdx];
-      var p = audio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () { showToast('Press Play to start audio'); });
-      }
-      syncUI();
-      if (toastMsg) showToast(toastMsg);
-    }
-    if (audio.readyState >= 1) {
-      go();
-    } else {
-      audio.addEventListener('loadedmetadata', function onMeta() {
-        audio.removeEventListener('loadedmetadata', onMeta);
-        go();
-      });
-      audio.load();
-    }
-  }
-
-  function togglePlay() {
-    if (!audio) return;
-    hasStarted = true;
-    hideResume();
-    ensureSrc();
-    if (audio.paused) {
-      audio.playbackRate = SPEEDS[speedIdx];
-      var p = audio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () { showToast('Audio blocked — tap Play again'); });
-      }
-    } else {
-      audio.pause();
-    }
-    syncUI();
-  }
-
-  function jumpSeconds(delta) {
-    if (!audio) return;
-    ensureSrc();
-    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : FALLBACK_DUR;
-    var target = Math.min(dur, Math.max(0, (audio.currentTime || 0) + delta));
-    if (audio.readyState >= 1) {
-      audio.currentTime = target;
-      syncUI();
-    } else {
-      seekAndPlay(target, '');
-    }
-  }
-
-  function jumpChapter(num) {
-    var ch = CHAPTERS.find(function (c) { return c.num === Number(num); });
-    if (!ch) return;
-    seekAndPlay(ch.start, 'Chapter ' + ch.num + ' (' + fmt(ch.start) + ')');
-  }
-
-  function cycleSpeed() {
-    speedIdx = (speedIdx + 1) % SPEEDS.length;
-    var r = SPEEDS[speedIdx];
-    if (audio) audio.playbackRate = r;
-    var txt = r + '\u00d7';
-    if (speedBtn) speedBtn.textContent = txt;
-    if (miniSpeed) miniSpeed.textContent = txt;
-    showToast('Speed ' + txt);
-  }
-
-  // Check saved resume position on load
-  var saved = readSavedPos();
-  if (saved > 0 && resumeBanner && resumeText) {
-    var savedCh = activeChapterFor(saved);
-    resumeText.textContent = 'Resume at ' + fmt(saved) + ' (' + savedCh.short + ')?';
-    resumeBanner.classList.add('is-visible');
-    if (resumeYes) resumeYes.addEventListener('click', function () { seekAndPlay(saved, 'Resumed at ' + fmt(saved)); });
-    if (resumeReset) resumeReset.addEventListener('click', function () { savePos(0); hideResume(); seekAndPlay(0, 'Starting from 0:00'); });
-  }
-
-  if (playBtn) playBtn.addEventListener('click', togglePlay);
-  if (miniPlay) miniPlay.addEventListener('click', togglePlay);
-  var sb = document.getElementById('skip-back');
-  var sf = document.getElementById('skip-fwd');
-  var mb = document.getElementById('mini-back');
-  var mf = document.getElementById('mini-fwd');
-  if (sb) sb.addEventListener('click', function () { jumpSeconds(-15); });
-  if (sf) sf.addEventListener('click', function () { jumpSeconds(30); });
-  if (mb) mb.addEventListener('click', function () { jumpSeconds(-15); });
-  if (mf) mf.addEventListener('click', function () { jumpSeconds(30); });
-  if (speedBtn) speedBtn.addEventListener('click', cycleSpeed);
-  if (miniSpeed) miniSpeed.addEventListener('click', cycleSpeed);
-  if (scrub) scrub.addEventListener('input', function () {
-    if (!audio) return;
-    hasStarted = true;
-    hideResume();
-    ensureSrc();
-    var target = Number(scrub.value);
-    if (audio.readyState >= 1) {
-      audio.currentTime = target;
-      syncUI();
-    } else {
-      seekAndPlay(target, '');
-    }
-  });
-  document.querySelectorAll('[data-jump-ch]').forEach(function (el) {
-    el.addEventListener('click', function () { jumpChapter(el.getAttribute('data-jump-ch')); });
-  });
-  if (audio) {
-    audio.addEventListener('timeupdate', function () {
-      syncUI();
-      var now = Date.now();
-      if (now - lastSaved > 10000) {
-        lastSaved = now;
-        savePos(audio.currentTime);
-      }
-    });
-    audio.addEventListener('pause', function () { savePos(audio.currentTime); syncUI(); });
-    audio.addEventListener('play', syncUI);
-    audio.addEventListener('loadedmetadata', syncUI);
-    audio.addEventListener('ended', function () { savePos(0); syncUI(); });
-  }
-  window.addEventListener('pagehide', function () { if (audio && hasStarted) savePos(audio.currentTime); });
-  window.addEventListener('scroll', updateMiniVisibility, { passive: true });
-  syncUI();
 })();
 </script>
 </body>
