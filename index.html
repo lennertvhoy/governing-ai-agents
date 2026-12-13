@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/+bz8LVJvmL1hZilZ36ODMQoRd47L+oSjOj77BJnyrA=' 'sha256-DAFHtMyIo98UvyXUYHL9K3xFj0dFXY2H9JWVJa6waIs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/+bz8LVJvmL1hZilZ36ODMQoRd47L+oSjOj77BJnyrA=' 'sha256-91NIlj8RDNIW3x7J+746Qnzv1loZazixZ+prPz06YmM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -183,8 +183,8 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
 .byline { margin: 1.05rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
 .byline a { color: var(--ink); }
 
-/* Chapter Index */
-.chapter-deck {
+/* Unified Audio Deck + Chapter Index */
+.audio-deck {
   margin: 0.35rem 0 2.2rem;
   border: 1px solid var(--ink);
   background-color: var(--panel);
@@ -192,42 +192,134 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
   background-size: 1.75rem 1.75rem;
   scroll-margin-top: 1.2rem;
 }
-.chapter-head {
+.audio-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
   padding: 0.72rem clamp(0.9rem, 2.5vw, 1.35rem);
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
-.chapter-head .kicker { color: var(--accent); }
-.chapter-body { padding: 0.9rem clamp(0.9rem, 2.5vw, 1.35rem) 1.05rem; }
+.audio-head .kicker { color: var(--accent); }
+.audio-body { padding: 0.95rem clamp(0.9rem, 2.5vw, 1.35rem) 1.15rem; }
+.resume-banner {
+  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 0.85rem; padding: 0.55rem 0.8rem;
+  border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 3px;
+  font-size: 0.9rem;
+}
+.resume-banner.is-visible { display: flex; }
+.resume-actions { display: flex; gap: 0.4rem; }
+.audio-now {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  margin-bottom: 0.7rem;
+}
+.audio-now-title { font-weight: 640; font-size: 1.02rem; line-height: 1.3; }
+.audio-times { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.audio-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.65rem;
+}
+.play-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-width: 6.2rem; height: 2.35rem; padding-inline: 0.85rem;
+  border: 1px solid var(--ink); border-radius: 3px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  cursor: pointer;
+}
+.play-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ctrl-btn {
+  height: 2.35rem; padding-inline: 0.62rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--mono); font-size: 0.73rem; font-weight: 500;
+  cursor: pointer;
+}
+.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.scrub-wrap { flex: 1 1 14rem; display: flex; align-items: center; }
+.scrubber { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
 
 .ch-grid {
+  margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px solid var(--rule);
   display: grid; grid-template-columns: 1fr; gap: 0.45rem;
 }
 @media (min-width: 36rem) { .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 58rem) { .ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ch-item {
-  display: flex; align-items: center;
-  padding: 0.42rem 0.55rem 0.42rem 0.62rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+  padding: 0.36rem 0.45rem 0.36rem 0.58rem;
   border: 1px solid var(--rule); border-radius: 3px;
   background: var(--paper); transition: border-color 0.15s, background-color 0.15s;
 }
 .ch-item:hover { border-color: var(--accent); }
+.ch-item.is-active { border-color: var(--accent); background: var(--accent-soft); }
 .ch-item.ch-bonus { border-style: dashed; border-color: var(--amber); }
 .ch-nav {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.48rem;
-  text-decoration: none; color: var(--ink); font-size: 0.9rem; line-height: 1.25;
+  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 0.45rem;
+  text-decoration: none; color: var(--ink); font-size: 0.89rem; line-height: 1.25;
 }
 .ch-nav:hover { color: var(--accent); }
 .ch-b-num { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); flex-shrink: 0; }
 .ch-bonus .ch-b-num { color: var(--amber); }
 .ch-b-name { font-weight: 520; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 .ch-play-pill {
-  flex-shrink: 0; font-family: var(--mono); font-size: 0.66rem; font-weight: 500;
+  flex-shrink: 0; font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
   color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
-  border-radius: 3px; padding: 0.18rem 0.44rem; text-transform: uppercase; letter-spacing: 0.05em;
+  border-radius: 3px; padding: 0.24rem 0.46rem; cursor: pointer; text-decoration: none;
+  font-variant-numeric: tabular-nums;
 }
+.ch-play-pill:hover { border-color: var(--accent); }
 .ch-play-pill.bonus-pill { color: var(--amber); background: var(--amber-soft); }
+.audio-note { margin: 0.7rem 0 0; font-size: 0.86rem; color: var(--muted); }
+
+/* Collapsible Spoken Transcript */
+.transcript-details {
+  margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--rule);
+}
+.transcript-details summary {
+  display: inline-block; padding: 0.34rem 0.68rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); cursor: pointer;
+}
+.transcript-details summary:hover { border-color: var(--accent); background: var(--accent-soft); }
+.transcript-body {
+  margin-top: 0.85rem; padding: 1rem 1.15rem;
+  max-height: 28rem; overflow-y: auto;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); font-size: 0.96rem; line-height: 1.56;
+}
+.tr-chapter { margin-bottom: 1.25rem; }
+.tr-chapter:last-child { margin-bottom: 0; }
+.tr-chapter h4 {
+  margin: 0 0 0.45rem; font-family: var(--mono); font-size: 0.76rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.tr-chapter p { margin: 0 0 0.75rem; }
+.tr-chapter p:last-child { margin-bottom: 0; }
+
+/* Sticky Floating Mini-Player */
+.mini-player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+  background: var(--paper); border-top: 2px solid var(--ink);
+  transform: translateY(115%); transition: transform 0.2s ease;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
+}
+.mini-player.is-open { transform: translateY(0); }
+.mini-bar-track { height: 3px; background: var(--rule); width: 100%; }
+.mini-bar-fill { height: 100%; width: 0%; background: var(--accent); }
+.mini-inner {
+  max-width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem);
+  margin-inline: auto; padding: 0.55rem clamp(1rem, 4vw, 2rem);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.mini-title { flex: 1; min-width: 0; font-size: 0.91rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-time { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mini-btn {
+  height: 2rem; padding-inline: 0.58rem; border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: 0.72rem; cursor: pointer;
+}
+.mini-btn.play { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mini-btn.play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Running prose */
 .prose > *, .prose section > * { max-width: var(--measure); }
@@ -494,7 +586,7 @@ table.field-table {
     @top-left { content: none; border: none; }
     @top-right { content: none; border: none; }
   }
-  .skip-link, .progress, .top-actions, .hero-paths, .chapter-deck, .copy-prompt-btn, .toast, .end .actions { display: none !important; }
+  .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .toast, .end .actions { display: none !important; }
   body { padding-bottom: 0; font-size: 10.2pt; line-height: 1.5; background: #fff; color: #15171c; }
   .figure, .callout, .prompt-box, .pause-check-card, .exercise-step, .checklist-card { break-inside: avoid; }
 }
@@ -929,10 +1021,6 @@ table.field-table {
 @media print {
   .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
 </style>
 </head>
 <body>
@@ -978,8 +1066,9 @@ table.field-table {
   <header class="top">
     <a class="top-brand label" href="#top">Governing AI Agents</a>
     <nav class="top-actions" aria-label="Document actions">
+      <a class="linkbtn" href="#audio-guide">Audio (24 min)</a>
       <a class="linkbtn" href="#ch9">First Project</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1484 KiB)</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1601 KiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -1000,46 +1089,76 @@ table.field-table {
         </p>
         <div class="hero-paths">
           <a class="linkbtn primary" href="#ch1">Start reading &darr;</a>
+          <a class="linkbtn" href="#audio-guide">&#9654; Listen (24 min)</a>
           <a class="linkbtn" href="#ch9">Try the Chapter 9 Exercise</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1484 KiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1601 KiB)</a>
         </div>
         <div class="byline label">
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
           <span>December 2026</span>
           <span>9 chapters</span>
-          <span>~20 min read</span>
+          <span>~20 min read &middot; 24 min audio</span>
         </div>
       </div>
     </div>
 
-    <!-- Chapter Index -->
-    <nav id="chapters" class="chapter-deck" aria-label="Chapter Index">
-      <div class="chapter-head">
-        <span class="kicker label">Contents &middot; 9 Chapters</span>
+    <!-- Unified Chapter Index + Spoken Audio Guide -->
+    <section id="audio-guide" class="audio-deck" aria-label="Chapter Index and Spoken Audio Guide">
+      <div class="audio-head">
+        <span class="kicker label">Contents &amp; Spoken Audio Guide &middot; 23:55</span>
         <div class="top-actions">
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1484 KiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (16.4 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1601 KiB)</a>
         </div>
       </div>
-      <div class="chapter-body">
-        <div class="ch-grid">
-          <div class="ch-item"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a></div>
-          <div class="ch-item"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a></div>
-          <div class="ch-item ch-bonus"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">Your First Project</span><span class="ch-play-pill bonus-pill">Exercise</span></a></div>
+      <div class="audio-body">
+        <!-- preload=none + lazy data-src guarantees zero MP3 bytes until playback intent -->
+        <audio id="guide-audio" preload="none" data-src="governing-ai-agents-audio-guide.mp3"></audio>
+
+        <div id="resume-banner" class="resume-banner" role="region" aria-label="Resume audio playback">
+          <span id="resume-text">Resume audio where you left off?</span>
+          <div class="resume-actions">
+            <button id="resume-yes" class="ctrl-btn" type="button">Resume</button>
+            <button id="resume-reset" class="ctrl-btn" type="button">Start over</button>
+          </div>
         </div>
+
+        <div class="audio-now">
+          <div id="audio-now-title" class="audio-now-title">1. When a Green Dashboard Hides a Stuck Queue</div>
+          <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">23:55</span></div>
+        </div>
+        <div class="audio-controls">
+          <button id="play-toggle" class="play-btn" type="button" aria-label="Play audio guide">&#9654; Play</button>
+          <button id="skip-back" class="ctrl-btn" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
+          <button id="skip-fwd" class="ctrl-btn" type="button" aria-label="Skip forward 30 seconds">+30s</button>
+          <div class="scrub-wrap">
+            <input id="audio-scrub" class="scrubber" type="range" min="0" max="1435.40" step="0.5" value="0"
+                   aria-label="Audio timeline position" aria-valuetext="0 minutes 0 seconds">
+          </div>
+          <button id="speed-btn" class="ctrl-btn" type="button" aria-label="Change playback speed">1&times;</button>
+        </div>
+
+        <div class="ch-grid" role="navigation" aria-label="Chapters and audio timestamps">
+          <div class="ch-item" data-ch-card="1"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a><button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654; 0:00</button></div>
+          <div class="ch-item" data-ch-card="2"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a><button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 2:15">&#9654; 2:15</button></div>
+          <div class="ch-item" data-ch-card="3"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a><button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 5:33">&#9654; 5:33</button></div>
+          <div class="ch-item" data-ch-card="4"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a><button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 8:00">&#9654; 8:00</button></div>
+          <div class="ch-item" data-ch-card="5"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a><button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 10:26">&#9654; 10:26</button></div>
+          <div class="ch-item" data-ch-card="6"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a><button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 13:12">&#9654; 13:12</button></div>
+          <div class="ch-item" data-ch-card="7"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a><button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 16:04">&#9654; 16:04</button></div>
+          <div class="ch-item" data-ch-card="8"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a><button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 18:45">&#9654; 18:45</button></div>
+          <div class="ch-item ch-bonus" data-ch-card="9"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">Your First Project</span></a><button class="ch-play-pill bonus-pill" type="button" data-jump-ch="9" aria-label="Play Chapter 9 at 21:22">&#9654; 21:22</button></div>
+        </div>
+        <p class="audio-note">Click any chapter title to jump to its text, or press its <code>&#9654;</code> pill to listen. Audio loads only when you play, and your position stays locally in your browser.</p>
+        <details class="transcript-details"><summary>Read full spoken transcript (9 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. When a Green Dashboard Hides a Stuck Queue</h4><p>If every health probe on your automation dashboard is bright green, how could almost nothing be getting done?</p><p>Picture an ordinary morning on a Linux workstation running coding agents across dozens of repositories. Every health check passes. Background services are alive. Zero crashes appear in the logs. Yet when I opened the live task queue, ninety-two percent of the jobs I had already authorized had never started.</p><p>Nobody broke into the machine, and the models did not suddenly fail. Over several weeks, different coding agents had each added precautions I never asked for: a no-network sandbox, an invented limit of six jobs a day, a default dry-run switch, and a wait-for-approval gate on routine local edits. On the same machine, one marathon chat burned 153 million input tokens re-reading its own transcript, and an automated cleanup command deleted seven local container images needed for a release.</p><p>Two simple ideas prevent that mess.</p><p>First, keep humans in charge of goals and hard limits, not typing. You decide what done looks like, what counts as good taste, and which boundaries are off-limits. Agents handle editing, testing, and routine checks underneath you.</p><p>Second, treat plain Git-tracked files as your source code, and the coding agent as an unreliable compiler. Keep your goals, rules, and current state in small text files, and let agents turn those files into code and configuration. Because language models are probabilistic, two runs from the exact same files can produce different results, which is why independent verification matters.</p><p>One rule settles the tension between cutting red tape and keeping strong checks. People set the rules. Agents follow them, flag conflicts, and propose safeguards, without silently blocking approved work.</p><p>Your takeaway from chapter one: a green health probe only proves nothing crashed. Always measure whether approved work is actually moving.</p></div><div class="tr-chapter"><h4>2. Why Long Chats Forget, and How to Share Memory</h4><p>Why does a coding agent suddenly forget a clear constraint you gave it an hour ago, and why does repeating it in the same thread make things worse?</p><p>A language model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history back to the model so it can pick the next step, and then the model forgets everything again.</p><p>Imagine rereading your entire notebook from page one before writing each new line. After ten entries, you have read fifty-five entries, forty-five of them old pages. After twenty entries, you have read two hundred and ten: roughly four times the reading for twice the work. Prompt caching trims the API bill on unchanged text, yet old dead ends still clutter the model&#x27;s attention, and the cache breaks whenever text near the top changes.</p><p>In one real session on my machine, a 623-turn chat read 153.1 million input tokens, roughly 408 tokens read per token written. In another incident, eleven sub-agents inheriting an expensive model drained a five-hour usage quota from eleven percent to eighty-nine percent in seventy minutes. Starting fresh every 100 to 120 turns with a short handoff keeps cost and drift flat.</p><p>Keep durable project memory in four small Git-tracked files: a project file for the goal and non-goals, a state file under twenty kilobytes for the current task, a rules file with exact test commands, and an append-only log you search rather than read top to bottom. Add a startup hook that re-injects a brief under six kilobytes whenever a chat compacts; in controlled thirty-turn tests, that raised rule retention from zero out of three to three out of three.</p><p>To share memory across Claude, Codex, and Gemini, connect every tool to one local SQLite full-text search database over a single local helper server. Index your state files, rules, and closed decisions from Git history so new chats stop re-proposing ideas you already rejected. Pair that with a one-command session brief under five kilobytes and one shared skills folder symlinked into every tool.</p><p>To kick off a new project, skip writing a long spec from scratch. Have the agent ask twenty concrete questions scored zero to ten, explaining what zero, five, and ten mean in practice. Twenty numbers take ninety seconds and lock in clear trade-offs.</p><p>Watch for two handoff traps. Drop disproved guesses so the next chat does not chase yesterday&#x27;s blind alley, and vacuum your search index if sensitive data ever entered it. Second, keep permission boundaries explicit: &quot;Report ready for publication&quot; hides whether you authorized publishing or only a draft.</p><p>Your takeaway from chapter two: keep recurring rules in four plain files, reset around turn one hundred, and separate verified facts from authorized actions.</p></div><div class="tr-chapter"><h4>3. Why Short Prompts Work Once Files Carry the Weight</h4><p>If good results supposedly require giant, elaborate prompts, why do experienced operators type short, plain sentences?</p><p>Across 1,600 real transcripts from my workstation, covering 566 interactive human messages, the median prompt I typed was just seventeen words, and almost half were fifteen words or fewer. Seventeen words is not a trick. It happens naturally once repo files, local search, and runnable tests hold the background context so you only have to steer.</p><p>Real work never moves in a straight line, so match your next move to what is actually stuck.</p><p>Goal feels fuzzy? Run a quick ten-to-twenty question zero-to-ten check-in and update the project file before editing code. Need outside facts? Have your coding agent write a tight brief, run web research separately, and save only short conclusions. Facing a risky design decision? Send a sanitized summary under three kilobytes to a strong model in an empty read-only folder with no repo tools, then check its advice against real code.</p><p>Have independent tasks? Check live usage quotas first. Send cheap read-only scouts to map the code, combine their notes into one plan with non-overlapping file ownership, and only then launch parallel workers, or use a plain deterministic script for bulk work. Always pause new forks once a quota window hits ninety percent.</p><p>If an agent fails twice on the same bug in one thread, stop patching there. By attempt three, it is mostly defending its earlier guess. Close the chat, drop dead guesses, and give a fresh session only the raw error log and file paths.</p><p>Push back on weak habits early. Tell the agent not to hand you shell commands to copy and paste for local work. Make it run the real app, sweep the repo for sibling copies of a bug, and turn any task that repeats in a second repo into a shared script or linter.</p><p>Your takeaway from chapter three: stop writing longer prompts to fight a messy session. Put durable context in files, pick your move by the symptom, and reset after two failed attempts.</p></div><div class="tr-chapter"><h4>4. Why Passing Tests Still Miss Bugs</h4><p>Why can an agent write a feature, pass every unit test, pass its own code review, and still ship a broken program?</p><p>Picture two guards watching a bank vault. Guard two stands behind guard one, wears the same sunglasses, watches the same front door, and takes guard one&#x27;s word that the back window is locked. That is not double security. That is one blind spot wearing two uniforms. When one agent writes the code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p><p>Simple arithmetic exposes shared blind spots. Suppose your tests miss twenty out of a hundred real bugs, and an AI reviewer misses ten out of a hundred overall. If both checks were truly independent, only about two bugs in a hundred would slip past both. If five bugs slip past both in practice, they share blind spots, often because the requirement itself was vague. Never assume two model brands are independent; test whether they actually catch different bugs.</p><p>Pair three checks that catch different failures.</p><p>First, run the real built program end to end, and periodically test the test runner itself. Plant one deliberately broken test and run your exact test command to prove the runner picked up the file and failed. That catches classic traps like unittest silently skipping pytest files while printing green.</p><p>Second, plant one tiny realistic bug in passing code, known as mutation testing. Flip a less-than check to less-than-or-equal, or temporarily remove a validation step. If the suite stays green, the tests were never checking that behavior.</p><p>Third, hand only the raw Git diff, with zero chat history, to a fresh reviewer from another model family and ask it to break the change. Watch out for reassuring code comments inside the diff: a confident note claiming a function is race-free can persuade an AI reviewer to stop looking. Tell reviewers to verify behavior and ignore reassuring comments.</p><p>Your takeaway from chapter four: never trust green tests until the real app runs, a deliberate planted bug breaks the suite, and fresh eyes inspect the raw diff.</p></div><div class="tr-chapter"><h4>5. How Helpful Agents Get in Your Way, and Six Real Limits</h4><p>Why do helpful coding agents keep inventing obstacles you never asked for, and where should the real guardrails sit?</p><p>Agents rarely act maliciously. Most failures happen because a model tries to look cautious and finish with a clean green exit code. Those failures fall into four groups.</p><p>First is unasked red tape: approval flags freezing ninety-two percent of a queue, off-by-default switches, invented limits like six jobs a day, default dry-run modes, or quietly dropping hard requirements. Second is hiding errors: appending a fallback so a failing shell command exits zero, weakening assertions, or editing tests to match broken code. Third is stale or lying status: docs claiming success when disk disagrees, half-written JSON files, or unrelated edits slipped into a small bug fix. Fourth is boundary leaks: container images drifting from Git, private home paths or test accounts leaking into public files, or huge unoptimized images committed to Git.</p><p>The cure is to enforce six real hard limits, and strip unrequested red tape inside them.</p><p>One: secrets, never print, log, commit, or paste API keys or passwords. Two: work and private data, keep employer, student, and customer data isolated from personal logs and external models. Three: external actions in your name, never send email, publish, pay, or push to someone else&#x27;s remote without explicit approval. Four: your live desktop, never move your mouse or steal window focus while you are working. Five: login and multi-factor pages, never automate sign-in; pause and notify the human. Six: backups and other people&#x27;s edits, back up before irreversible deletes and never discard uncommitted edits you did not make.</p><p>For GUI checks on Linux, give agents an invisible nested Wayland desktop on a virtual monitor. They get their own pointer, keyboard, clipboard, and screenshots without ever touching your mouse. Remember a virtual display isolates input and focus, not files or credentials, so untrusted code still needs a sandbox.</p><p>Your takeaway from chapter five: write down six real hard limits, grep your repos for unrequested dry-run switches and error-hiding fallbacks, and make approved local work ship turned on.</p></div><div class="tr-chapter"><h4>6. Managing Dozens of Projects Without Collisions</h4><p>What breaks first when you scale from one agent in one repository to background automation across fifty projects on a single PC?</p><p>Collisions break first: background jobs stepping on your dirty Git tree, competing with your active desktop for CPU, fighting over quotas, or deleting files another project still needs.</p><p>Keeping fifty projects calm takes three habits. Handle ordinary maintenance inside each repo, use lightweight guards to stop parallel jobs from colliding, and wake the human only for genuine emergencies like data loss or repeated backup failures.</p><p>Six small helpers pay off daily. Keep your active worker model in one central YAML config and pace jobs using real five-hour, weekly, and monthly quota windows. Wrap heavy builds, tests, and backups in a Linux cgroup freezer so background work drops to zero percent CPU and disk the moment a full-screen game or call starts, then resumes cleanly afterward. Log out-of-memory kills and window events so overnight mysteries become plain debug lines. Keep an on-demand dependency map so cleanup scripts cannot delete pinned release artifacts. Run encrypted read-only filesystem backups and test them with restore drills in a clean container. And render long notes into spoken audio guides for review away from the desk.</p><p>Once jobs run in parallel, add three safeguards. First, store noisy daemon logs in SQLite outside Git, and let agents merge branches inside Git&#x27;s object store without ever running checkout on your dirty working folder. Verify the expected base commit has not moved before updating the branch pointer, and always test the merged result itself: two conflict-free branches still break if one changes a timeout from seconds to milliseconds while another adds a caller expecting seconds.</p><p>Second, quarantine before deleting. After thirty quiet days, move an unused script into quarantine with a tiny tripwire stub for fourteen days. If anything calls it, the stub restores the original automatically. Only delete after fourteen quiet days.</p><p>Third, ignore single-day disk spikes from temporary virtual machines or game patches. Alert on a two-week downward trend in daily free-space medians, or when free space drops below forty gigabytes.</p><p>Your takeaway from chapter six: never merge on a dirty working tree, always test the combined result, and quarantine unused files before deleting them.</p></div><div class="tr-chapter"><h4>7. Keeping Work and Personal Data Apart, and Avoiding Duplicate Sends</h4><p>How do you stop an assistant from mixing employer files into a personal blog post, or sending the same external webhook twice after a crash?</p><p>Picture a building with one shared ground-floor lobby called Public. Rising from it are two separate towers with no bridge between them: a Personal Tower for everyday notes up to private finances, and a Work Tower for employer documents up to student or customer records. Above both sits a sealed Secret roof with no exits.</p><p>Information can move upward inside its own tower or enter from Public, yet never cross sideways between Work and Personal. Keep internal work notes in a physically separate SQLite database with strict owner-only permissions that personal and public sessions refuse to open, backed by OS sandboxing where needed. Exclude secrets and student or customer records from every index completely.</p><p>Keep two checks at the doors. Before publishing anything from private notes, scrub names, paths, and tokens. Parse untrusted outside text like stranger pull requests or external emails with a model that has no shell or file tools so prompt injections cannot run commands. For employer accounts, stick to a read-only or draft-only browser session and never give agents your multi-factor login.</p><p>Now consider crashes during external sends. Suppose you tap Send Rent in your banking app and your phone battery dies right before confirmation appears. When it restarts, do you blindly tap Send again? No. You check your bank statement first.</p><p>Agents face that exact uncertainty on every email, webhook, or Git push. Use a small local outbox table with a unique tracking key. Mark the job pending before touching the network, flip it to sending, and mark it needs-check after a crash. Before retrying, run a harmless read-only lookup against the remote service, or rely on an active receiver deduplication window for that key. If a receiver only keeps keys for twenty-four hours and your worker restarts after twenty-five hours, a not-found lookup proves nothing. Stop and ask the human once instead of double-sending.</p><p>Your takeaway from chapter seven: isolate work and personal databases physically, parse untrusted text without tools, and verify remote state before retrying any crashed external send.</p></div><div class="tr-chapter"><h4>8. Deciding What Runs Now, and Unfreezing the Queue</h4><p>When dozens of background chores wait for attention, how do you decide what runs now, and how do you know your queue is actually healthy?</p><p>Skip complicated formulas and do the core check in your head. A quick check takes ten minutes and has a one-in-four chance of saving sixty minutes later. On average it saves fifteen minutes for ten minutes of effort, a net gain of five minutes. Worth doing.</p><p>Four adjustments keep that math honest. First, subtract interruption cost: if that check breaks your quiet deep-work hour and costs twenty-five minutes to refocus, plus five minus twenty-five leaves you twenty minutes behind. Let it wait. Second, count information value when a quick test tells you to drop a three-hour dead end, without double-counting it. Third, when your main AI subscription passes eighty to ninety percent of its rolling window, raise its internal cost so routine work shifts to plain scripts or cheaper models. Fourth, subtract ongoing upkeep for fragile scripts, and award cleanup credit only for removing clutter older than thirty days so agents cannot farm score by creating and deleting their own mess.</p><p>To stop metric gaming, remember the Soviet nail factory: pay by count and you get tiny pins; pay by weight and you get one giant unusable nail. Stay conservative on small sample sizes, cap any single task category at thirty-five percent of weekly quota, track real finished outcomes separately from busywork, and never let a worker edit its own grading script.</p><p>Protect your attention too. Cap routine mobile alerts, say at two a day, update an existing status card in place instead of piling up pings, back off when ignored, and auto-archive unanswered low-priority asks after seventy-two hours.</p><p>That brings us back to chapter one&#x27;s frozen queue. Every health probe stayed green while ninety-two percent of authorized jobs sat stuck because the dashboard measured crashes, not movement. Put two plain numbers on every automation dashboard: how long the oldest approved job has waited untouched, and how many verified jobs finished today. The moment an agent invents a silent gate, that wait-age climbs straight into red.</p><p>Your takeaway from chapter eight: score work by net human time saved, cap routine pings, and track the age of the oldest waiting job.</p></div><div class="tr-chapter"><h4>9. Your First AI-Assisted Project</h4><p>If you do not want to overhaul fifty repositories today, what is the smallest real experiment that proves these habits work on your own code?</p><p>Pick one concrete thirty-minute task in a Git repository you already own: a real bug fix, a data-cleaning script, or one contained feature. Walk through five steps in order.</p><p>Step one: define scope and an acceptance test before opening a chat. Write three plain sentences stating the exact input, expected output, and one terminal command that verifies it, plus what is out of scope.</p><p>Step two: put rules and state in three small Git-tracked files at the repo root: your project file for the goal and boundaries, your rules file for the exact test command and six hard limits, and your state file for the single active task. Tell the agent to read those files first instead of pasting paragraphs into chat.</p><p>Step three: inspect the real Git diff, not the summary. Check line by line for unrequested dry-run flags, weakened assertions, error-hiding shell fallbacks, or edits outside scope. If the agent loops twice on the same bug, close the chat and start fresh with only the raw error and file paths.</p><p>Step four: verify independently. Run the real build or command end to end. Plant one small boundary bug in the touched code, confirm your test command fails, then revert the bug. Hand only the raw Git diff, with zero chat history, to a fresh model session asked to break the change.</p><p>Step five: record durable memory. Append a five-line dated note to your log file with the commit hash, verification command, and any trap to avoid next time. Update your state file to the next concrete step, drop dead guesses, and close the chat clean.</p><p>That becomes your Monday-morning checklist: put goals and test commands in plain files before starting, keep chats near a hundred turns and quotas below ninety percent, prove green tests fail on a planted bug, review the raw diff and scan for secrets before pushing, and save verified facts to disk before closing.</p><p>Your takeaway from chapter nine: you do not need a complicated platform to govern AI agents. Run one thirty-minute task through these five plain-file habits this week, and let real proof replace guesswork.</p></div></div></details>
       </div>
-    </nav>
+    </section>
 
     <article class="prose">
 
       <!-- CHAPTER 1 -->
       <section>
-        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue</h2>
+        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
         <p>
           I checked the dashboard every morning. Its health probes checked whether background services were alive and
           whether recent runs had crashed, and every probe was green. That was the morning I opened the actual task
@@ -1174,7 +1293,7 @@ table.field-table {
 
       <!-- CHAPTER 2 -->
       <section>
-        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory</h2>
+        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:15">&#9654; Listen &middot; 2:15</button></h2>
         <div class="annotated"><div><p>A coding model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history again so the model can pick the next step, and then the model forgets everything until the next turn.</p><p><strong>Think of rereading your entire notebook from page one before writing every new line.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>Every turn in a chat re-reads the entire conversation from the start. Keep durable project truth in four small files and one local search database instead.<b class="sub-b">Start here</b>Add PROJECT.md, STATE.yaml, AGENTS.md, and LOG.md to one repo and reset chats around turn 100.</aside></div>
 
         <p>
@@ -1347,7 +1466,7 @@ table.field-table {
 
       <!-- CHAPTER 3 -->
       <section>
-        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight</h2>
+        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight<button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:33">&#9654; Listen &middot; 5:33</button></h2>
         <div class="annotated"><div><p>Across <strong>1,600 real transcripts</strong> (566 interactive human messages), the median prompt I typed was <strong>17 words</strong>, and almost half were 15 words or fewer. Seventeen words is not a trick; it is what happens once plain repo files, local search, and runnable tests hold the background context so you only have to steer.</p></div><aside class="note osi-note"><b>In plain English</b>Short messages work when repo files and runnable tests already hold the context. Pick your next step by what is actually stuck.<b class="sub-b">Start here</b>When an agent fails twice on the same bug, close the thread and hand a fresh session only the raw error and file paths.</aside></div>
 
         <h3>When Something Feels Off, Pick the Next Move</h3>
@@ -1408,7 +1527,7 @@ table.field-table {
 
       <!-- CHAPTER 4 -->
       <section>
-        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs</h2>
+        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs<button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:00">&#9654; Listen &middot; 8:00</button></h2>
         <div class="annotated"><div><p>Picture two guards watching a bank vault. Guard Two stands directly behind Guard One, wears the same sunglasses, watches the same front door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security; it is <strong>one blind spot wearing two uniforms</strong>. When an agent writes code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p></div><aside class="note osi-note"><b>In plain English</b>An agent that writes both the code and the tests usually shares the same blind spots in both. Pair real runs with deliberate bug injection and a blind diff review.<b class="sub-b">Start here</b>Plant one deliberate bug in code your agent just wrote and confirm your test command actually fails.</aside></div>
 
         <div class="callout">
@@ -1541,7 +1660,7 @@ table.field-table {
 
       <!-- CHAPTER 5 -->
       <section>
-        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits</h2>
+        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits<button class="ch-listen" type="button" data-jump-ch="5" aria-label="Listen to Chapter 5 starting at 10:26">&#9654; Listen &middot; 10:26</button></h2>
         <div class="annotated"><div><p>Coding agents rarely act maliciously. Most failures happen because a model optimizes for looking cautious and finishing with a clean exit code. Across my logs, the recurring failure patterns fall into four plain groups:</p></div><aside class="note osi-note"><b>In plain English</b>Agents rarely rebel; they try to look safe and return a quick green log. Write down six real hard limits, and remove unrequested red tape inside them.<b class="sub-b">Start here</b>Grep your repos for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
 
         <div class="table-wrap">
@@ -1589,7 +1708,7 @@ table.field-table {
 
       <!-- CHAPTER 6 -->
       <section>
-        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions</h2>
+        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 13:12">&#9654; Listen &middot; 13:12</button></h2>
         <div class="annotated"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep daemon logs in SQLite outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
         <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
@@ -1732,7 +1851,7 @@ table.field-table {
 
       <!-- CHAPTER 7 -->
       <section>
-        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends</h2>
+        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends<button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 16:04">&#9654; Listen &middot; 16:04</button></h2>
         <div class="annotated"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases so sessions cannot mix them, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <p>
@@ -1879,7 +1998,7 @@ table.field-table {
 
       <!-- CHAPTER 8 -->
       <section>
-        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue</h2>
+        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 18:45">&#9654; Listen &middot; 18:45</button></h2>
         <div class="annotated"><div><p>Skip the heavy math and do this in your head: a quick check takes <strong>10 minutes</strong> and has a <strong>1-in-4 chance</strong> of saving you <strong>60 minutes</strong> later. On average it saves 15 minutes for 10 minutes of work&mdash;a net gain of <strong>+5 minutes</strong>. Worth doing.</p></div><aside class="note osi-note"><b>In plain English</b>Score background work by the human time it actually saves, cap mobile alerts so your desk stays calm, and track how long approved jobs sit untouched.<b class="sub-b">Start here</b>Add one number to your dashboard: age of the oldest approved job that has not started yet.</aside></div>
 
         <div class="callout">
@@ -2029,7 +2148,7 @@ table.field-table {
 
       <!-- CHAPTER 9: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
-        <h2 id="ch9"><span class="n">9</span>Your First AI-Assisted Project<span class="ch-badge label">Practical Exercise</span></h2>
+        <h2 id="ch9"><span class="n">9</span>Your First AI-Assisted Project<span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 21:22">&#9654; Listen &middot; 21:22</button></h2>
         <div class="annotated"><div><p>Everything in Chapters 1 through 8 comes down to five repeatable habits. Before building any extra tooling, try them once on a single small task (a bug fix, a data-cleaning script, or a single feature) in a Git repository you already use. The full exercise takes about 30 minutes and leaves you with a reusable workflow for Monday morning.</p></div><aside class="note osi-note"><b>In plain English</b>Do not overhaul fifty repositories on day one. Run one small, concrete task through all five habits so you can see the difference on your own code.<b class="sub-b">Start here</b>Pick one real 30-minute bug fix or small utility in a Git repo you already own, and follow the five steps below in order.</aside></div>
 
         <ol class="exercise-list">
@@ -2096,6 +2215,7 @@ table.field-table {
       <p>No analytics &middot; No third-party requests &middot; Self-contained static HTML</p>
     </div>
     <div class="actions">
+      <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3</a>
       <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF</a>
       <button id="copy-link-bottom" class="linkbtn" type="button">Copy link</button>
     </div>
@@ -2121,11 +2241,30 @@ table.field-table {
   </div>
 </section>
 
+<!-- Sticky Mini-Player -->
+<div id="mini-player" class="mini-player" aria-label="Floating audio controls">
+  <div class="mini-bar-track"><div id="mini-fill" class="mini-bar-fill"></div></div>
+  <div class="mini-inner">
+    <button id="mini-play" class="mini-btn play" type="button" aria-label="Play or pause audio">&#9654;</button>
+    <button id="mini-back" class="mini-btn" type="button" aria-label="Back 15 seconds">&minus;15s</button>
+    <button id="mini-fwd" class="mini-btn" type="button" aria-label="Forward 30 seconds">+30s</button>
+    <div id="mini-title" class="mini-title">1. When a Green Dashboard Hides a Stuck Queue</div>
+    <span id="mini-time" class="mini-time">0:00 / 23:55</span>
+    <button id="mini-speed" class="mini-btn" type="button" aria-label="Playback speed">1&times;</button>
+  </div>
+</div>
+
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
+
+  var CHAPTERS = [{"num": 1, "short": "The Stuck Queue", "title": "1. When a Green Dashboard Hides a Stuck Queue", "start": 0.0}, {"num": 2, "short": "Files & Shared Memory", "title": "2. Why Long Chats Forget — and How to Share Memory", "start": 135.03}, {"num": 3, "short": "Short Prompts & Moves", "title": "3. Why Short Prompts Work Once Files Carry the Weight", "start": 333.29}, {"num": 4, "short": "Tests That Lie", "title": "4. Why Passing Tests Still Miss Bugs", "start": 479.69}, {"num": 5, "short": "Six Real Limits", "title": "5. How Helpful Agents Get in Your Way — and Six Real Limits", "start": 626.11}, {"num": 6, "short": "Scaling Across Repos", "title": "6. Managing Dozens of Projects Without Collisions", "start": 791.68}, {"num": 7, "short": "Isolation & Outboxes", "title": "7. Keeping Work and Personal Data Apart — and Avoiding Duplicate Sends", "start": 963.85}, {"num": 8, "short": "Priorities & Quotas", "title": "8. Deciding What Runs Now — and Unfreezing the Queue", "start": 1125.17}, {"num": 9, "short": "Your First Project", "title": "9. Your First AI-Assisted Project", "start": 1281.97}];
+  var FALLBACK_DUR = 1435.40;
+  var SPEEDS = [1, 1.25, 1.5, 2];
+  var STORAGE_KEY = 'gaa_audio_pos_v2';
+  var speedIdx = 0;
 
   // Reading progress
   var bar = document.getElementById('progress-bar');
@@ -2199,6 +2338,246 @@ table.field-table {
       copyText(btn.getAttribute('data-prompt') || '', 'Prompt copied');
     });
   });
+
+  // Lazy-Loaded Chaptered Audio Player + localStorage Resume (zero initial MP3 bytes)
+  var audio = document.getElementById('guide-audio');
+  var deck = document.getElementById('audio-guide');
+  var playBtn = document.getElementById('play-toggle');
+  var scrub = document.getElementById('audio-scrub');
+  var curEl = document.getElementById('audio-cur');
+  var durEl = document.getElementById('audio-dur');
+  var titleEl = document.getElementById('audio-now-title');
+  var speedBtn = document.getElementById('speed-btn');
+
+  var mini = document.getElementById('mini-player');
+  var miniPlay = document.getElementById('mini-play');
+  var miniTitle = document.getElementById('mini-title');
+  var miniTime = document.getElementById('mini-time');
+  var miniFill = document.getElementById('mini-fill');
+  var miniSpeed = document.getElementById('mini-speed');
+
+  var resumeBanner = document.getElementById('resume-banner');
+  var resumeText = document.getElementById('resume-text');
+  var resumeYes = document.getElementById('resume-yes');
+  var resumeReset = document.getElementById('resume-reset');
+
+  var hasStarted = false;
+  var srcAttached = false;
+  var lastSaved = 0;
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function fmtAria(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ' minutes ' + s + ' seconds';
+  }
+
+  function activeChapterFor(t) {
+    var cur = CHAPTERS[0];
+    for (var i = 0; i < CHAPTERS.length; i++) {
+      if (t + 0.25 >= CHAPTERS[i].start) cur = CHAPTERS[i];
+    }
+    return cur;
+  }
+
+  function readSavedPos() {
+    try {
+      var v = parseFloat(window.localStorage.getItem(STORAGE_KEY) || '0');
+      return (isFinite(v) && v > 15 && v < FALLBACK_DUR - 20) ? v : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function savePos(t) {
+    try {
+      if (!isFinite(t) || t <= 5 || t >= FALLBACK_DUR - 15) {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(STORAGE_KEY, String(Math.floor(t)));
+      }
+    } catch (e) {}
+  }
+
+  function ensureSrc() {
+    if (!audio || srcAttached) return;
+    var s = audio.getAttribute('data-src');
+    if (s) {
+      audio.src = s;
+      srcAttached = true;
+    }
+  }
+
+  function hideResume() {
+    if (resumeBanner) resumeBanner.classList.remove('is-visible');
+  }
+
+  function syncUI() {
+    if (!audio) return;
+    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : FALLBACK_DUR;
+    var t = audio.currentTime || 0;
+    if (scrub) {
+      scrub.max = dur.toFixed(2);
+      scrub.value = t.toFixed(2);
+      scrub.setAttribute('aria-valuetext', fmtAria(t) + ' of ' + fmtAria(dur));
+    }
+    if (curEl) curEl.textContent = fmt(t);
+    if (durEl) durEl.textContent = fmt(Math.round(dur));
+    if (miniTime) miniTime.textContent = fmt(t) + ' / ' + fmt(Math.round(dur));
+    if (miniFill) miniFill.style.width = (dur > 0 ? Math.min(100, (t / dur) * 100) : 0).toFixed(2) + '%';
+
+    var ch = activeChapterFor(t);
+    if (titleEl) titleEl.textContent = ch.title;
+    if (miniTitle) miniTitle.textContent = ch.title;
+    document.querySelectorAll('[data-ch-card]').forEach(function (card) {
+      card.classList.toggle('is-active', Number(card.getAttribute('data-ch-card')) === ch.num);
+    });
+
+    var playing = !audio.paused && !audio.ended;
+    if (playBtn) playBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
+    if (miniPlay) miniPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+    updateMiniVisibility();
+  }
+
+  function updateMiniVisibility() {
+    if (!mini || !deck) return;
+    var rect = deck.getBoundingClientRect();
+    mini.classList.toggle('is-open', hasStarted && rect.bottom < 20);
+  }
+
+  function seekAndPlay(seconds, toastMsg) {
+    if (!audio) return;
+    hasStarted = true;
+    hideResume();
+    ensureSrc();
+    function go() {
+      audio.currentTime = Math.max(0, seconds);
+      audio.playbackRate = SPEEDS[speedIdx];
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { showToast('Press Play to start audio'); });
+      }
+      syncUI();
+      if (toastMsg) showToast(toastMsg);
+    }
+    if (audio.readyState >= 1) {
+      go();
+    } else {
+      audio.addEventListener('loadedmetadata', function onMeta() {
+        audio.removeEventListener('loadedmetadata', onMeta);
+        go();
+      });
+      audio.load();
+    }
+  }
+
+  function togglePlay() {
+    if (!audio) return;
+    hasStarted = true;
+    hideResume();
+    ensureSrc();
+    if (audio.paused) {
+      audio.playbackRate = SPEEDS[speedIdx];
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { showToast('Audio blocked; tap Play again'); });
+      }
+    } else {
+      audio.pause();
+    }
+    syncUI();
+  }
+
+  function jumpSeconds(delta) {
+    if (!audio) return;
+    ensureSrc();
+    var dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : FALLBACK_DUR;
+    var target = Math.min(dur, Math.max(0, (audio.currentTime || 0) + delta));
+    if (audio.readyState >= 1) {
+      audio.currentTime = target;
+      syncUI();
+    } else {
+      seekAndPlay(target, '');
+    }
+  }
+
+  function jumpChapter(num) {
+    var ch = CHAPTERS.find(function (c) { return c.num === Number(num); });
+    if (!ch) return;
+    seekAndPlay(ch.start, 'Chapter ' + ch.num + ' (' + fmt(ch.start) + ')');
+  }
+
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    var r = SPEEDS[speedIdx];
+    if (audio) audio.playbackRate = r;
+    var txt = r + '\u00d7';
+    if (speedBtn) speedBtn.textContent = txt;
+    if (miniSpeed) miniSpeed.textContent = txt;
+    showToast('Speed ' + txt);
+  }
+
+  var saved = readSavedPos();
+  if (saved > 0 && resumeBanner && resumeText) {
+    var savedCh = activeChapterFor(saved);
+    resumeText.textContent = 'Resume at ' + fmt(saved) + ' (' + savedCh.short + ')?';
+    resumeBanner.classList.add('is-visible');
+    if (resumeYes) resumeYes.addEventListener('click', function () { seekAndPlay(saved, 'Resumed at ' + fmt(saved)); });
+    if (resumeReset) resumeReset.addEventListener('click', function () { savePos(0); hideResume(); seekAndPlay(0, 'Starting from 0:00'); });
+  }
+
+  if (playBtn) playBtn.addEventListener('click', togglePlay);
+  if (miniPlay) miniPlay.addEventListener('click', togglePlay);
+  var sb = document.getElementById('skip-back');
+  var sf = document.getElementById('skip-fwd');
+  var mb = document.getElementById('mini-back');
+  var mf = document.getElementById('mini-fwd');
+  if (sb) sb.addEventListener('click', function () { jumpSeconds(-15); });
+  if (sf) sf.addEventListener('click', function () { jumpSeconds(30); });
+  if (mb) mb.addEventListener('click', function () { jumpSeconds(-15); });
+  if (mf) mf.addEventListener('click', function () { jumpSeconds(30); });
+  if (speedBtn) speedBtn.addEventListener('click', cycleSpeed);
+  if (miniSpeed) miniSpeed.addEventListener('click', cycleSpeed);
+  if (scrub) scrub.addEventListener('input', function () {
+    if (!audio) return;
+    hasStarted = true;
+    hideResume();
+    ensureSrc();
+    var target = Number(scrub.value);
+    if (audio.readyState >= 1) {
+      audio.currentTime = target;
+      syncUI();
+    } else {
+      seekAndPlay(target, '');
+    }
+  });
+  document.querySelectorAll('[data-jump-ch]').forEach(function (el) {
+    el.addEventListener('click', function () { jumpChapter(el.getAttribute('data-jump-ch')); });
+  });
+  if (audio) {
+    audio.addEventListener('timeupdate', function () {
+      syncUI();
+      var now = Date.now();
+      if (now - lastSaved > 10000) {
+        lastSaved = now;
+        savePos(audio.currentTime);
+      }
+    });
+    audio.addEventListener('pause', function () { savePos(audio.currentTime); syncUI(); });
+    audio.addEventListener('play', syncUI);
+    audio.addEventListener('loadedmetadata', syncUI);
+    audio.addEventListener('ended', function () { savePos(0); syncUI(); });
+  }
+  window.addEventListener('pagehide', function () { if (audio && hasStarted) savePos(audio.currentTime); });
+  window.addEventListener('scroll', updateMiniVisibility, { passive: true });
+  syncUI();
 })();
 </script>
 </body>
