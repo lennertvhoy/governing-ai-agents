@@ -21,9 +21,19 @@
 <meta property="article:published_time" content="2026-12-13">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M7 22h18M7 16h18M7 10h18' stroke='%2393b4ff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='10' r='2.4' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='16' r='2.4' fill='%2393b4ff'/%3E%3Ccircle cx='15' cy='22' r='2.4' fill='%2393b4ff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2311111b'/%3E%3Cpath d='M7 22h18M7 16h18M7 10h18' stroke='%2389b4fa' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='10' r='2.4' fill='%23eba0ac'/%3E%3Ccircle cx='20' cy='16' r='2.4' fill='%23fab387'/%3E%3Ccircle cx='15' cy='22' r='2.4' fill='%2394e2d5'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('lvh-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe", "description": "Notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching tests that miss bugs, separating work from personal data, and stopping automation from quietly stalling.", "author": {"@type": "Person", "name": "Lennert Van Hoyweghen", "url": "https://lennertvhoy.github.io/"}, "datePublished": "2026-12-13", "url": "https://lennertvhoy.github.io/governing-ai-agents/", "image": "https://lennertvhoy.github.io/governing-ai-agents/card.png", "associatedMedia": {"@type": "AudioObject", "name": "Governing AI Agents — Audio Guide", "contentUrl": "https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3", "encodingFormat": "audio/mpeg", "duration": "PT49M40S"}}</script>
 
 <style>
@@ -36,16 +46,18 @@
 /* embedded-fonts:end */
 
 :root {
-  --paper: #f6f4ee;
-  --panel: #fbfaf6;
-  --ink: #15171c;
-  --muted: #5b5e66;
-  --rule: #d5d1c5;
-  --accent: #1c3fb7;
-  --accent-soft: rgba(28, 63, 183, 0.10);
-  --amber: #b45309;
-  --amber-soft: rgba(217, 119, 6, 0.11);
-  --grid: rgba(28, 63, 183, 0.07);
+  --paper: #faf6ef;
+  --panel: #fffdf8;
+  --ink: #252433;
+  --muted: #45475a;
+  --rule: #d8d0c6;
+  --accent: #244574;
+  --accent-hover: #762f44;
+  --accent-soft: rgba(36, 69, 116, 0.10);
+  --amber: #683615;
+  --amber-soft: rgba(104, 54, 21, 0.10);
+  --mark-bg: rgba(249, 226, 175, 0.48);
+  --grid: rgba(69, 71, 90, 0.05);
   --serif: "Source Serif 4", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 39rem;
@@ -55,30 +67,34 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0d1422;
-    --panel: #121b2d;
-    --ink: #e7eaf1;
-    --muted: #9aa3b6;
-    --rule: #28334b;
-    --accent: #93b4ff;
-    --accent-soft: rgba(147, 180, 255, 0.14);
-    --amber: #fbbf24;
-    --amber-soft: rgba(251, 191, 36, 0.13);
-    --grid: rgba(147, 180, 255, 0.06);
+    --paper: #1e1e2e;
+    --panel: #181825;
+    --ink: #cdd6f4;
+    --muted: #bac2de;
+    --rule: #313244;
+    --accent: #89b4fa;
+    --accent-hover: #eba0ac;
+    --accent-soft: rgba(137, 180, 250, 0.14);
+    --amber: #fab387;
+    --amber-soft: rgba(250, 179, 135, 0.13);
+    --mark-bg: rgba(249, 226, 175, 0.16);
+    --grid: rgba(186, 194, 222, 0.04);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0d1422;
-  --panel: #121b2d;
-  --ink: #e7eaf1;
-  --muted: #9aa3b6;
-  --rule: #28334b;
-  --accent: #93b4ff;
-  --accent-soft: rgba(147, 180, 255, 0.14);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.13);
-  --grid: rgba(147, 180, 255, 0.06);
+  --paper: #1e1e2e;
+  --panel: #181825;
+  --ink: #cdd6f4;
+  --muted: #bac2de;
+  --rule: #313244;
+  --accent: #89b4fa;
+  --accent-hover: #eba0ac;
+  --accent-soft: rgba(137, 180, 250, 0.14);
+  --amber: #fab387;
+  --amber-soft: rgba(250, 179, 135, 0.13);
+  --mark-bg: rgba(249, 226, 175, 0.16);
+  --grid: rgba(186, 194, 222, 0.04);
   color-scheme: dark;
 }
 
@@ -486,44 +502,44 @@ table.field-table {
   .figure, .callout, .prompt-box, .pause-check-card, .setup-card { break-inside: avoid; }
 }
 .lvh-eco-bar, .lvh-eco-footer {
-  --lvh-bg: #f1eee7;
-  --lvh-surface: #ffffff;
-  --lvh-surface-hover: #f7f4ec;
-  --lvh-ink: #181715;
-  --lvh-muted: #4c4840;
-  --lvh-border: #d6d0c3;
-  --lvh-accent: #85510a;
-  --lvh-accent-ink: #ffffff;
-  --lvh-accent-soft: rgba(133, 81, 10, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(24, 23, 21, 0.18);
+  --lvh-bg: #e6dfd5;
+  --lvh-surface: #fffdf8;
+  --lvh-surface-hover: #eee8df;
+  --lvh-ink: #252433;
+  --lvh-muted: #45475a;
+  --lvh-border: #d8d0c6;
+  --lvh-accent: #762f44;
+  --lvh-accent-ink: #fffdf8;
+  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
+  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .lvh-eco-bar,
   :root:not([data-theme="light"]) .lvh-eco-footer {
-  --lvh-bg: #131311;
-  --lvh-surface: #1b1b18;
-  --lvh-surface-hover: #24231e;
-  --lvh-ink: #edeae2;
-  --lvh-muted: #b5afa4;
-  --lvh-border: #2e2d27;
-  --lvh-accent: #e5b352;
-  --lvh-accent-ink: #141310;
-  --lvh-accent-soft: rgba(229, 179, 82, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  --lvh-bg: #11111b;
+  --lvh-surface: #181825;
+  --lvh-surface-hover: #313244;
+  --lvh-ink: #cdd6f4;
+  --lvh-muted: #bac2de;
+  --lvh-border: #313244;
+  --lvh-accent: #eba0ac;
+  --lvh-accent-ink: #11111b;
+  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
+  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
   }
 }
 [data-theme="dark"] .lvh-eco-bar,
 [data-theme="dark"] .lvh-eco-footer {
-  --lvh-bg: #131311;
-  --lvh-surface: #1b1b18;
-  --lvh-surface-hover: #24231e;
-  --lvh-ink: #edeae2;
-  --lvh-muted: #b5afa4;
-  --lvh-border: #2e2d27;
-  --lvh-accent: #e5b352;
-  --lvh-accent-ink: #141310;
-  --lvh-accent-soft: rgba(229, 179, 82, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  --lvh-bg: #11111b;
+  --lvh-surface: #181825;
+  --lvh-surface-hover: #313244;
+  --lvh-ink: #cdd6f4;
+  --lvh-muted: #bac2de;
+  --lvh-border: #313244;
+  --lvh-accent: #eba0ac;
+  --lvh-accent-ink: #11111b;
+  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
+  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
 }
 .lvh-eco-bar {
   position: relative;
@@ -2228,7 +2244,7 @@ table.field-table {
     toastTimer = setTimeout(function () { toast.classList.remove('is-shown'); }, 2200);
   }
 
-  // Theme toggle
+  // Theme toggle (synced with same-origin lvh-theme across lennertvhoy.github.io)
   var themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
@@ -2237,9 +2253,15 @@ table.field-table {
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
       root.setAttribute('data-theme', next);
-      showToast(next === 'dark' ? 'Dark mode' : 'Light mode');
+      try { localStorage.setItem('lvh-theme', next); } catch (e) {}
+      showToast(next === 'dark' ? 'Warm Mocha (Dark)' : 'Paper (Light)');
     });
   }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'lvh-theme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+      document.documentElement.setAttribute('data-theme', ev.newValue);
+    }
+  });
 
   // Copy helpers
   function copyText(text, okMsg) {
