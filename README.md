@@ -3,11 +3,12 @@
 Practical notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching passing tests that still miss bugs, separating work from personal data, and keeping background automation from quietly stalling.
 
 - **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/>
-- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (1.5 MiB)
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (1.6 MiB)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (23:55, 16.4 MiB, 9 embedded chapters with a full transcript on the web page)
 
 ## Chapters
 
+- [Before the Techniques: Working at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
 - [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
 - [2. Why Long Chats Forget, and How to Share Memory](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`2:15`)
 - [3. Why Short Prompts Work Once Files Carry the Weight](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`5:33`)

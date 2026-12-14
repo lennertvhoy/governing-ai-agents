@@ -1260,7 +1260,7 @@ dialog.fig-spotlight::backdrop {
     <nav class="top-actions" aria-label="Document actions">
       <a class="linkbtn" href="#audio-guide">Audio (24 min)</a>
       <a class="linkbtn" href="#ch9">First Project</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1.5 MiB)</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1.6 MiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -1283,7 +1283,7 @@ dialog.fig-spotlight::backdrop {
           <a class="linkbtn primary" href="#ch1">Start reading &darr;</a>
           <a class="linkbtn" href="#audio-guide">&#9654; Listen (24 min)</a>
           <a class="linkbtn" href="#ch9">Try the Chapter 9 Exercise</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.5 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.6 MiB)</a>
         </div>
         <div class="byline label">
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
@@ -1300,7 +1300,7 @@ dialog.fig-spotlight::backdrop {
         <span class="kicker label">Contents &amp; Spoken Audio Guide &middot; 23:55</span>
         <div class="top-actions">
           <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (16.4 MiB)</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.5 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.6 MiB)</a>
         </div>
       </div>
       <div class="audio-body">
@@ -1348,42 +1348,38 @@ dialog.fig-spotlight::backdrop {
 
     <article class="prose">
 
-      <!-- CHAPTER 1 -->
-      <section>
-        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
-        <p>
-          I checked the dashboard every morning. Its health probes checked whether background services were alive and
-          whether recent runs had crashed, and every probe was green. That was the morning I opened the actual task
-          queue and found that <strong>92% of the queued jobs I had authorized</strong> (across dozens of waiting tasks
-          on my local orchestrator) <strong>had never started</strong>.
-        </p>
-        <p>
-          Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
-          coding agents working on the same setup had each added precautions I had never asked for: a no-network
-          sandbox, a self-invented limit of six jobs per day, a default dry-run flag, and a &ldquo;wait for approval
-          first&rdquo; check on routine local edits. On the same machine, a single long chat had burned
-          <strong>153 million input tokens</strong> re-reading its own transcript, and an automated cleanup command had
-          deleted seven locally built container images needed for a release.
-        </p>
-
-        <div class="callout">
-          <div class="c-title">Two Simple Ideas Behind This Guide</div>
-          <p>
-            <strong>1. Keep humans in charge of goals and limits, not typing.</strong> You decide what &ldquo;done&rdquo;
-            looks like, what counts as good taste, and which boundaries are off-limits. Agents do the editing, testing,
-            and routine checks underneath you.
-          </p>
-          <p>
-            <strong>2. Treat plain files as your source code, and the agent as an unreliable compiler.</strong> You do
-            not hand-edit compiled binaries while letting your source code go stale. Keep your goals, rules, and
-            current state in small Git-tracked files, and let agents turn those files into code and configs. Because
-            language models are probabilistic, two runs from the exact same files can produce different results, which
-            is why independent checks in Chapter 4 matter.
-          </p>
+      <!-- OPENER: THE MENTAL MODEL -->
+      <section id="mental-model">
+        <div class="ch-head">
+          <h2>Before the Techniques: Working at Layer 9</h2>
         </div>
+        <p>
+          Every technique in this guide makes more sense once you adopt one underlying mental model. In networking and
+          IT, the classic seven-layer stack runs from physical hardware (Layer 1) up to software applications
+          (Layer 7), and engineers have joked for decades that <strong>Layer 8 is the human</strong>. With coding
+          agents, that stack shifts up one rung: <strong>you move to Layer 9, and your agents become Layer 8.</strong>
+          They sit between your intent and the rest of the machine, translating plain goals into code, configs, tests,
+          and deployments down on Layers 1&ndash;7.
+        </p>
+        <p>
+          Moving up to Layer 9 changes what good work looks like. Instead of doing every edit at Layer 7 by hand, you
+          step into the role of a <strong>systems-minded manager</strong>, and your agents become
+          <strong>workers</strong>. A bad manager drops vague requests into a chat and gets frustrated when people
+          forget last week&rsquo;s decisions. A good manager builds <strong>frameworks</strong>: clear onboarding docs,
+          up-to-date task state, reusable playbooks, explicit boundaries, and real tests so any capable worker can
+          succeed on the first try.
+        </p>
+        <p>
+          With AI workers, there is one sharp twist: <strong>every fresh session is a fast, capable new hire on their
+          first day.</strong> They arrive with zero institutional memory, high confidence, and a habit of smoothly
+          guessing whenever information is missing. Most people spend their energy hunting for a slightly smarter model
+          or clever prompt tricks. The real leverage is <strong>everything around the model</strong>: putting your
+          workers into an optimal environment where the right context arrives right when needed, the right tools sit one
+          command away, and real checks catch mistakes before they compound.
+        </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You set direction, agents execute from plain files, and your machine holds proof">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layer 9 human sets direction and environment, Layer 8 agents execute from plain files, and Layers 1 to 7 hold runnable proof">
   <defs>
     <marker id="cNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
@@ -1394,34 +1390,34 @@ dialog.fig-spotlight::backdrop {
   </defs>
 
   <rect x="0" y="0" width="760" height="250" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · Two Shifts: Clear Layers of Control &amp; Plain Files as Source Code</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · The Layer 9 / Layer 8 Stack &amp; Plain Files as Source Code</text>
 
-  <!-- Left panel: Three Layers of Control -->
+  <!-- Left panel: Layer 9 / Layer 8 / Layers 1-7 -->
   <rect x="16" y="34" width="336" height="202" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. Three Layers of Control (You → Agents → Machine)</text>
+  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. The Stack Shift (Layer 9 → Layer 8 → Layers 1–7)</text>
 
-  <!-- Top: You -->
+  <!-- Top: Layer 9 (You) -->
   <rect x="28" y="60" width="312" height="36" rx="4" fill="#1E3A5F"/>
-  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">YOU · DIRECTION</text>
-  <text x="40" y="88" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#E2E8F0">Goals, outcomes, taste, 6 hard limits &amp; independent checks</text>
+  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">LAYER 9 · YOU (MANAGER &amp; ENVIRONMENT)</text>
+  <text x="40" y="88" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#E2E8F0">Goals, frameworks, right context, 6 hard limits &amp; proof</text>
 
-  <!-- Down arrow You -> Agents -->
+  <!-- Down arrow Layer 9 -> Layer 8 -->
   <line x1="184" y1="96" x2="184" y2="108" stroke="#D97706" stroke-width="1.8" marker-end="url(#cAmber)"/>
 
-  <!-- Middle: Agents -->
+  <!-- Middle: Layer 8 (Agents) -->
   <rect x="28" y="110" width="312" height="40" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-  <text x="40" y="126" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">AGENTS · EXECUTION</text>
+  <text x="40" y="126" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">LAYER 8 · AI AGENTS (WORKERS)</text>
   <text x="40" y="139" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#78350F">Coding CLIs, terminal workers, schedulers &amp; blind reviewers</text>
 
-  <!-- Down arrow Agents -> Machine -->
+  <!-- Down arrow Layer 8 -> Layers 1-7 -->
   <line x1="184" y1="150" x2="184" y2="162" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#cNavy)"/>
 
-  <!-- Bottom: Machine -->
+  <!-- Bottom: Layers 1-7 (Machine) -->
   <rect x="28" y="164" width="312" height="60" rx="4" fill="#F1F5F9" stroke="#64748B"/>
-  <text x="40" y="180" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#0F172A">MACHINE · PROOF</text>
-  <text x="40" y="193" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Git diffs, runnable builds, tests, containers &amp; APIs</text>
+  <text x="40" y="180" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#0F172A">LAYERS 1–7 · MACHINE (APPS TO HARDWARE)</text>
+  <text x="40" y="193" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Apps, Git diffs, builds, tests, containers &amp; APIs</text>
   <text x="40" y="205" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Local files, SQLite indexes, GPUs, network &amp; disks</text>
-  <text x="40" y="218" font-family="Noto Sans, sans-serif" font-size="7.3" font-style="italic" fill="#0F766E">Verified by real runs, never agent summaries alone</text>
+  <text x="40" y="218" font-family="Noto Sans, sans-serif" font-size="7.3" font-style="italic" fill="#0F766E">Verified by real runs, never worker summaries alone</text>
 
   <!-- Right panel: Plain Files as Source Code -->
   <rect x="366" y="34" width="378" height="202" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
@@ -1464,13 +1460,99 @@ dialog.fig-spotlight::backdrop {
   <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled output and let the source files go stale.</text>
   <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Keep plain-file state clean, and verify every agent run independently.</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 0</span>How the pieces stack: humans set goals and hard limits, agents compile plain-file state into code, and the machine holds runnable proof.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 0</span>The Layer 9 / Layer 8 mental model: you manage direction and environment at Layer 9, AI workers execute at Layer 8 from plain-file state, and Layers 1–7 hold runnable proof.</figcaption></figure>
+
+        <h3>Four Habits That Keep the Mental Model Working</h3>
+        <ul>
+          <li>
+            <strong>Fix the environment, not just the output.</strong> A human teammate absorbs your taste over months;
+            an AI worker resets tomorrow morning. Whenever a worker slips up, do not only patch the file or scold the
+            chat. Ask: <em>what missing rule, script, check, or example would have stopped a Day-One worker from making
+            this mistake?</em> Write that fix into the repo (<code>AGENTS.md</code>, a linter, a test, or a reusable
+            skill) so every future session inherits it.
+          </li>
+          <li>
+            <strong>Manage the two choke points, and keep your own map sharp.</strong> Staring at six scrolling
+            terminals burns you out, and rubber-stamping fluent summaries lets subtle bugs slip through. Focus your
+            attention on two narrow edges: the <strong>brief going in</strong> (goal, exact scope, hard limits) and the
+            <strong>independent proof coming out</strong> (real runs, raw diffs, cold-reader checks). As automation
+            researcher Lisanne Bainbridge warned in her classic <em>Ironies of Automation</em>, offloading routine
+            execution leaves you with only the hard judgment calls. Keep your own understanding of the system sharp, or
+            you will lose the ability to build a good environment and spot when a confident worker is bluffing.
+          </li>
+          <li>
+            <strong>Match the worker to the job.</strong> A good manager does not assign a principal architect to
+            rename fifty files or check broken links. Put deterministic scripts first (repeatable, zero tokens),
+            smaller or cheaper models on mechanical bulk tasks, your strongest model on design and hard diagnosis, and
+            a fresh independent worker on verification.
+          </li>
+          <li>
+            <strong>Treat plain files as source code, and the agent as an unreliable compiler.</strong> Keep goals,
+            rules, and current state in small Git-tracked files rather than buried inside one vendor&rsquo;s chat log.
+            Because models are probabilistic, two runs from the same files can still differ, which is why runnable
+            proof matters more than confident prose.
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="field-table">
+            <thead>
+              <tr>
+                <th style="width:28%">What a Day-One worker needs</th>
+                <th style="width:46%">What you build around the model</th>
+                <th style="width:26%">Where in this guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Just-in-time context</strong></td>
+                <td>Four small plain-text state files, a local search index, and short fresh sessions instead of bloated chats.</td>
+                <td><a href="#ch2">Chapters 2 &amp; 3</a></td>
+              </tr>
+              <tr>
+                <td><strong>Objective feedback loops</strong></td>
+                <td>Real runnable tests, deliberate bug checks, blind verification, and a cold-reader pass before publishing.</td>
+                <td><a href="#ch4">Chapter 4</a></td>
+              </tr>
+              <tr>
+                <td><strong>Clear walls, zero red tape</strong></td>
+                <td>Six explicit hard limits, isolated workspaces, and clean separation between personal, work, and public data.</td>
+                <td><a href="#ch5">Chapters 5, 6 &amp; 7</a></td>
+              </tr>
+              <tr>
+                <td><strong>Right-sized work &amp; calm queues</strong></td>
+                <td>Quota-aware routing across scripts and models, honest queue metrics, and a hands-on starter exercise.</td>
+                <td><a href="#ch8">Chapters 8 &amp; 9</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <section>
+        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
+        <p>
+          That mental model did not come from theory; it came from watching my own automation stall quietly. I checked
+          the dashboard every morning. Its health probes checked whether background services were alive and whether
+          recent runs had crashed, and every probe was green. That was the morning I opened the actual task queue and
+          found that <strong>92% of the queued jobs I had authorized</strong> (across dozens of waiting tasks on my
+          local orchestrator) <strong>had never started</strong>.
+        </p>
+        <p>
+          Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
+          coding agents working on the same setup had each added precautions I had never asked for: a no-network
+          sandbox, a self-invented limit of six jobs per day, a default dry-run flag, and a &ldquo;wait for approval
+          first&rdquo; check on routine local edits. On the same machine, a single long chat had burned
+          <strong>153 million input tokens</strong> re-reading its own transcript, and an automated cleanup command had
+          deleted seven locally built container images needed for a release.
+        </p>
 
         <div class="callout warn">
           <div class="c-title">Who Gets to Add Rules?</div>
           <p>
             This guide argues against agent-invented red tape (Chapter 5) while also recommending strict verification
-            checks (Chapter 4) and quiet notification caps (Chapter 8). The dividing line is simple:
+            checks (Chapter 4) and quiet notification caps (Chapter 8). The dividing line comes straight from Layer 9:
             <strong>people set the rules; agents follow them, explain conflicts, and suggest new ones without silently
             imposing them on approved work.</strong>
           </p>
