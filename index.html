@@ -1453,11 +1453,12 @@ dialog.fig-spotlight::backdrop {
         <div class="kicker label">Practical Guide &middot; December 2026</div>
         <h1>Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe</h1>
         <p class="payoff">
-          Notes from running coding agents daily on a Linux workstation: how to keep memory in plain files,
-          catch passing tests that still miss bugs, separate work from personal data, and keep automation from quietly stalling.
+          Notes from four years of running coding agents daily on a Linux workstation: how to keep memory in plain files,
+          catch passing tests that still miss bugs, separate work from personal data, keep automation from stalling, and
+          climb to higher levels of abstraction as the tools mature.
         </p>
         <p class="scope-line">
-          Works with any coding agent (command-line interfaces such as Claude Code, Codex, OpenCode, and Gemini CLI, or editor tools like Cursor and GitHub Copilot) on Linux, macOS, or Windows for all core workflows; two Linux-only recipes (virtual desktop checks in Chapter 5 and cgroup process pausing in Chapter 6) are marked explicitly.
+          Works with any coding agent (command-line tools such as Claude Code, Codex, OpenCode, and Gemini CLI, or editor tools like Cursor and GitHub Copilot) on Linux, macOS, or Windows for all core workflows; two Linux-only recipes (virtual desktop checks in Chapter 5 and pausing background processes in Chapter 6) are marked explicitly.
         </p>
         <div class="hero-paths">
           <a class="linkbtn primary" href="#mental-model">Start reading &darr;</a>
@@ -1652,14 +1653,14 @@ dialog.fig-spotlight::backdrop {
         <h3>Why Context in Files Matters: The Compiler (and the Lens)</h3>
         <p>
           If you build software, think of your plain Git-tracked files (<code>PROJECT.md</code>,
-          <code>STATE.yaml</code> in YAML, a plain-text key-value format, <code>AGENTS.md</code>, examples, and tests) as your <strong>source code</strong>,
+          <code>AGENTS.md</code>, <code>STATE.yaml</code>, examples, and tests) as your <strong>source code</strong>,
           the AI agent as a <strong>probabilistic compiler</strong>, and the resulting code, configs, guides, or slides
-          as the <strong>compiled artifact</strong>. No experienced developer hand-patches a compiled binary while
-          leaving the source code stale, because the very next build wipes the patch or reproduces the same bug. The
-          same rule holds here: if you keep critical rules and decisions trapped in a throwaway chat instead of written
-          into your files, every new session compiles from stale source. Fix the files and re-run rather than arguing
-          with the compiler, and verify every run with real tests because a probabilistic compiler can still vary from
-          one build to the next.
+          as the <strong>compiled artifact</strong>. (YAML is simply a readable plain-text key-value format.) No
+          experienced developer hand-patches a compiled binary while leaving the source code stale, because the very next
+          build wipes the patch or reproduces the same bug. The same rule holds here: if you keep critical rules and
+          decisions trapped in a throwaway chat instead of written into your files, every new session compiles from
+          stale source. Fix the files and re-run rather than arguing with the compiler, and verify every run with real
+          tests because a probabilistic compiler can still vary from one build to the next.
         </p>
         <p>
           Or, if you prefer a more poetic picture: <strong>you are the light source, AI is the lens, and your work is
@@ -1717,7 +1718,7 @@ dialog.fig-spotlight::backdrop {
             <tbody>
               <tr>
                 <td><strong>Just-in-time, lean context</strong></td>
-                <td>Four small plain-text state files, a local search index, short fresh sessions, and focused subagents that keep context size small.</td>
+                <td>Lightweight plain-text project files, shared search when working across many repos, fresh sessions, and focused subagents that keep context small.</td>
                 <td><a href="#ch2">Chapters 2 &amp; 3</a></td>
               </tr>
               <tr>
@@ -1744,12 +1745,12 @@ dialog.fig-spotlight::backdrop {
           <p>
             Early coding agents needed two kinds of crutches: heavy file-and-script scaffolding around brittle tools,
             and constant low-level conceptual handholding because the models themselves were less capable. Both are
-            shrinking fast as frontier models improve and coding CLIs absorb native subagents, built-in Git worktrees,
-            hooks, and MCP (Model Context Protocol) integrations. Read each chapter with one filter: <strong>if your
-            tool or model already handles a step natively, drop the workaround, climb a rung up the abstraction ladder,
-            and keep only the durable core</strong> (clear intent, independent proof, lean context, and six real
-            limits). <a href="#ch9">Chapter 9</a> unpacks what stopped being necessary, how humans adapt to higher
-            abstractions, and what our role becomes next.
+            shrinking fast as frontier models improve and command-line coding tools (CLIs) absorb native subagents,
+            built-in Git worktrees, hooks, and MCP (Model Context Protocol, a standard way for AI tools to call local
+            helper programs). Read each chapter with one filter: <strong>if your tool or model already handles a step
+            natively, drop the workaround and climb one rung higher.</strong> Keep only the durable core: clear intent,
+            independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a> unpacks what stopped
+            being necessary, how humans adapt to higher abstractions, and what our role becomes next.
           </p>
         </div>
 
@@ -1770,9 +1771,8 @@ dialog.fig-spotlight::backdrop {
         <p>
           That mental model did not come from theory; it came from watching my own automation stall quietly. I checked
           the dashboard every morning. Its health probes checked whether background services were alive and whether
-          recent runs had crashed, and every probe was green. That was the morning I opened the actual task queue and
-          found that <strong>92% of the queued jobs I had authorized</strong> (across dozens of waiting tasks on my
-          local orchestrator) <strong>had never started</strong>.
+          recent runs had crashed, and every probe was green. That was the morning I opened the actual task queue across
+          dozens of waiting tasks and found that <strong>92% of the jobs I had authorized had never started</strong>.
         </p>
         <p>
           Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
@@ -1807,7 +1807,7 @@ dialog.fig-spotlight::backdrop {
       <!-- CHAPTER 2 -->
       <section>
         <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:15">&#9654; Listen &middot; 2:15</button></h2>
-        <div class="annotated"><div><p>A coding model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history again so the model can pick the next step, and then the model forgets everything until the next turn.</p><p><strong>Think of rereading your entire notebook from page one before writing every new line.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>Every turn in a chat re-reads the entire conversation from the start. Keep durable project truth in four small files and one local search database instead.<b class="sub-b">Start here</b>Add PROJECT.md, STATE.yaml, AGENTS.md, and LOG.md to one repo and reset chats around turn 100.</aside></div>
+        <div class="annotated"><div><p>A coding model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history again so the model can pick the next step, and then the model forgets everything until the next turn.</p><p><strong>Think of rereading your entire notebook from page one before writing every new line.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>Every turn in a chat re-reads the entire conversation from the start. Keep durable project truth in small plain files instead of long chat threads.<b class="sub-b">Start here</b>Start light with AGENTS.md and PROJECT.md; add STATE.yaml and LOG.md once work spans multiple sessions.</aside></div>
 
         <p>
           In one real session on my machine, a 623-turn chat read <strong>153.1 million input tokens</strong> (about
@@ -1959,13 +1959,13 @@ dialog.fig-spotlight::backdrop {
         <h3>Clarifying Fuzzy Goals With a Short 0&ndash;10 Check-In</h3>
         <p>
           You do not need a giant upfront specification, and for most tasks you do not need a 20-question interrogation
-          either. When a goal feels fuzzy before writing code, ask the agent for <strong>5 to 10 concrete questions
-          scored 0 to 10</strong> (or use your CLI&rsquo;s built-in plan/interview mode), explaining what 0, 5, and 10
-          mean in practice (for instance, on how adventurous to be: <strong>0</strong> = stick to the boring default;
-          <strong>5</strong> = compare two options; <strong>10</strong> = rethink the approach). Answering a handful of
-          numbers takes under a minute and locks clear trade-offs into <code>PROJECT.md</code>. And often an even faster
-          way to discover what you want is letting the agent ship a rough concrete draft first (<a href="#ch9">Chapter
-          9</a>).
+          either. When a goal feels fuzzy before writing code, use your CLI&rsquo;s plan mode or ask the agent for
+          <strong>5 to 10 concrete questions scored 0 to 10</strong>, with a short example of what 0, 5, and 10 mean in
+          practice. For instance, on how bold a refactor should be: <strong>0</strong> means keep the boring default,
+          <strong>5</strong> means compare two options, and <strong>10</strong> means rethink the approach from scratch.
+          Answering a handful of numbers takes under a minute and locks clear trade-offs into <code>PROJECT.md</code>.
+          Often an even faster way to discover what you want is letting the agent ship a rough concrete draft first, as
+          covered in <a href="#ch9">Chapter 9</a>.
         </p>
 
         <div class="callout warn">
@@ -2007,7 +2007,7 @@ dialog.fig-spotlight::backdrop {
               <tr><td><strong>The goal feels fuzzy</strong></td><td>Quick 0&ndash;10 check-in or rough draft</td><td>Either run a 5&ndash;10 question 0&ndash;10 check-in into <code>PROJECT.md</code>, or ship a fast rough draft so you can react to something concrete (<a href="#ch9">Chapter 9</a>).</td></tr>
               <tr><td><strong>You need external research</strong></td><td>Focused lookup</td><td>Use built-in web search or a short separate research pass, then save only concise conclusions and links in <code>docs/</code> so raw web pages do not bloat your coding thread.</td></tr>
               <tr><td><strong>A design decision feels risky</strong></td><td>Isolated second opinion</td><td>Send a sanitized &lt;3 KB summary to a strong model in an empty read-only folder (no repo tools) and check its advice against the real code.</td></tr>
-              <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel streams</td><td>Check live usage quota and your own cognitive WIP limit (typically 2&ndash;3 active streams), run read-only scouts, lock interfaces, then assign non-overlapping files to separate worktrees (or a plain script for bulk work).</td></tr>
+              <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel streams</td><td>Check live usage quota and your own human review limit (typically 2&ndash;3 active streams), run read-only scouts, lock interfaces, then assign non-overlapping files to separate worktrees (or a plain script for bulk work).</td></tr>
               <tr><td><strong>The chat is looping</strong></td><td>Reset cleanly</td><td>After two failed fix attempts, write a &le;6 KB handoff dropping dead guesses and start a fresh session with only raw evidence.</td></tr>
               <tr><td><strong>Agent says &ldquo;it&rsquo;s done&rdquo;</strong></td><td>Independent check</td><td>Run the real app, test that your test command catches a deliberate bug, and have a fresh model review only the raw diff.</td></tr>
             </tbody>
@@ -2086,9 +2086,9 @@ dialog.fig-spotlight::backdrop {
 
         <h3>Five Durable Multi-Agent Workflow Patterns</h3>
         <p>
-          Earlier versions of this guide listed seven patterns, including keeping a dedicated LLM sidecar pane running
-          just to watch <code>git status</code> and <code>pytest</code>. That is obsolete: a zero-token file watcher
-          or pre-commit hook runs faster and burns no quota. These five patterns still earn their keep:
+          You might be tempted to keep a dedicated AI agent pane running alongside your builder just to watch
+          <code>git status</code> and <code>pytest</code>. Skip it: a zero-token file watcher or pre-commit hook runs
+          faster and burns no quota. These five multi-agent patterns actually earn their keep:
         </p>
         <div class="bucket-grid">
           <div class="bucket">
@@ -2332,7 +2332,7 @@ dialog.fig-spotlight::backdrop {
               <li><strong>Work and private data:</strong> Keep employer, student, and customer data strictly isolated from personal logs and external models.</li>
               <li><strong>External actions in your name:</strong> Never send email, publish, pay, or push to someone else&rsquo;s remote without explicit approval.</li>
               <li><strong>Your live desktop:</strong> Never move your mouse or steal window focus while you are working.</li>
-              <li><strong>Login and MFA (multi-factor authentication) pages:</strong> Never try to automate SSO (single sign-on) or two-factor sign-in; pause and notify the human.</li>
+              <li><strong>Login and multi-factor (MFA) pages:</strong> Never try to automate single sign-on (SSO) or two-factor sign-in; pause and notify the human.</li>
               <li><strong>Backups and other people&rsquo;s edits:</strong> Back up before irreversible deletes, and never discard uncommitted edits you did not make.</li>
             </ol>
           </div>
@@ -2340,10 +2340,11 @@ dialog.fig-spotlight::backdrop {
             <h4>Running GUI Agents Without Stealing Your Mouse</h4>
             <p>If an agent needs to click through a web app, check a layout, or drive a desktop program like Krita (a
               desktop drawing app) while you are typing on the same PC, sharing one cursor turns chaotic immediately.</p>
-            <p>The clean fix on Linux is an <strong>invisible nested Wayland (Linux&rsquo;s modern display server) desktop on a virtual monitor</strong>. The
-              agent gets its own pointer, keyboard, clipboard, and screenshot capture inside that hidden display, so it
-              can run real UI checks anytime without interrupting you. <em>(Note: a virtual display isolates input and
-              screen focus, not files or credentials; use separate sandboxes for untrusted code.)</em></p>
+            <p>The clean fix on Linux is an <strong>invisible nested desktop on a virtual monitor</strong> using Wayland
+              (Linux&rsquo;s modern display server). The agent gets its own pointer, keyboard, clipboard, and screenshot
+              capture inside that hidden display, so it can run real UI checks anytime without interrupting you.
+              <em>(Note: a virtual display isolates input and screen focus, not files or credentials; use separate
+              sandboxes for untrusted code.)</em></p>
           </div>
         </div>
 
@@ -2513,10 +2514,10 @@ dialog.fig-spotlight::backdrop {
 
         <p>
           Information can move upward inside its own tower or come in from Public, but it can never cross sideways
-          between Work and Personal. In practice, internal work notes live in a physically separate SQLite file
-          (mode <code>0600</code>, owner-only permissions) that personal and public agent sessions simply refuse to
-          open, backed by OS sandboxing where needed. Secrets, student/GDPR (EU privacy) records, and personally
-          identifiable information (PII) are excluded from every index altogether.
+          between Work and Personal. In practice, internal work notes live in a physically separate SQLite file with
+          owner-only permissions (mode <code>0600</code>) that personal and public agent sessions simply refuse to open,
+          backed by OS sandboxing where needed. Secrets, student records, EU privacy (GDPR) data, and other personally
+          identifiable information (PII) stay out of every search index completely.
         </p>
         <p>
           Keep two checks at the doors: <strong>before publishing</strong>, scrub names, paths, and tokens out of any
@@ -2815,13 +2816,13 @@ dialog.fig-spotlight::backdrop {
         </p>
         <p>
           When models get that much more capable, old crutches flip into cages. Studies from Wharton Generative AI Labs
-          (2025) showed that classic 2023 prompt rituals such as explicit <strong>Chain-of-Thought</strong> directives
-          (telling a model to &ldquo;think step by step&rdquo;) and expert personas (&ldquo;act as a world-class
-          architect&rdquo;) add little or negative accuracy on modern reasoning models while inflating latency by 20% to
-          80%. Similarly, Microsoft Research&rsquo;s <em>Freehand</em> study (2026) found that bloated multi-tool
-          harnesses act as a crutch for weak models but slow down and degrade frontier ones, while Vercel reported
-          cutting <strong>80% of an internal agent&rsquo;s custom tools</strong> in favor of plain shell access and
-          watching accuracy jump from 80% to 100% at 3.5&times; the speed. My own logs tell the exact same story:
+          in 2025 showed that classic 2023 prompt rituals, such as explicit <strong>Chain-of-Thought</strong> prompts
+          telling a model to &ldquo;think step by step&rdquo; or expert personas like &ldquo;act as a world-class
+          architect,&rdquo; add little or negative accuracy on modern reasoning models while slowing replies by 20% to
+          80%. Microsoft Research&rsquo;s <em>Freehand</em> study in 2026 found the same reversal in agent harnesses:
+          bloated multi-tool setups help weaker models but slow down and degrade frontier ones. Vercel saw it in
+          production too, cutting <strong>80% of an internal agent&rsquo;s custom tools</strong> in favor of plain shell
+          access and watching accuracy jump from 80% to 100% at 3.5&times; the speed. My own logs tell the same story:
         </p>
 
         <div class="table-wrap">
@@ -2842,7 +2843,7 @@ dialog.fig-spotlight::backdrop {
               <tr>
                 <td><strong>Constant session drift &amp; lost rules</strong></td>
                 <td>Huge multi-file repo templates (546 files across profiles), manual read-order lists, and bookkeeping ceremonies that added 1.7&times;&ndash;2.4&times; overhead.</td>
-                <td>Cut 470 files. Modern CLIs auto-load <code>AGENTS.md</code> and run lightweight startup/compaction hooks; small repos start with <code>AGENTS.md</code> + runnable tests.</td>
+                <td>We trimmed 470 files away. Modern CLIs auto-load <code>AGENTS.md</code> and run lightweight startup hooks; small repos start with <code>AGENTS.md</code> and runnable tests.</td>
               </tr>
               <tr>
                 <td><strong>Manual context copying &amp; branch juggling</strong></td>
@@ -2869,14 +2870,16 @@ dialog.fig-spotlight::backdrop {
         </div>
 
         <p>
-          Notice what <strong>did not</strong> go away, even with far stronger models: (1) <strong>human clarity of
-          intent, taste, and non-goals</strong>, (2) <strong>independent, artifact-based verification</strong> (even
-          capable models still rationalize passing tests or claim they inspected files they only glimpsed in search
-          snippets), (3) <strong>lean context hygiene and resetting stuck loops</strong>, (4) <strong>explicit hard
-          boundaries around secrets, work data, and external sends</strong>, and (5) <strong>using deterministic scripts
-          before paying tokens</strong>. Everything else is temporary scaffolding you should periodically test and
-          delete.
+          Notice what <strong>did not</strong> go away, even with far stronger models. Everything outside these five
+          habits is temporary scaffolding you should periodically test and delete:
         </p>
+        <ol>
+          <li><strong>Human clarity of intent, taste, and non-goals:</strong> stronger models still cannot guess trade-offs you have not decided.</li>
+          <li><strong>Independent, artifact-based verification:</strong> even capable models rationalize passing tests or claim they inspected files they only glimpsed in search snippets.</li>
+          <li><strong>Lean context hygiene and resetting stuck loops:</strong> bigger windows still suffer from attention dilution and dead-end anchoring.</li>
+          <li><strong>Explicit hard boundaries:</strong> secrets, work and personal data isolation, and approval before irreversible external actions.</li>
+          <li><strong>Deterministic scripts before tokens:</strong> never pay a language model to do a check that a ten-line script handles repeatably for free.</li>
+        </ol>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left panel compares temporary agent scaffolding that is fading with durable habits that stay; right panel shows the four-step human iterative discovery loop at Layer 9">
@@ -2990,8 +2993,8 @@ dialog.fig-spotlight::backdrop {
             academic-style PDF packed with formal notation. Reading it live exposed that academic density fought my real
             goal as an IT teacher, so it was rewritten into plain English and the original PDF was deleted. Even ten
             revisions later, reading the live page sparked an 11-minute sequence of three rapid commits that finally
-            crystallized the Layer 9 opener, the user-error framing, and the compiler/lens metaphor. And this revision
-            cut nearly half the prompt library once the live page showed how much overlap had crept in.
+            crystallized the Layer 9 opener, the user-error framing, and the compiler/lens metaphor. A later pruning
+            pass cut nearly half the prompt library once the live page showed how much overlap had crept in.
           </li>
           <li>
             <strong>The local-GPU security write-up (<a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>):</strong>
@@ -3085,11 +3088,14 @@ dialog.fig-spotlight::backdrop {
           thought, planning, and tool learning) simply repurposed existing foraging visual and motor circuits for
           letters, math, and keyboards. Cognitive scientist Andy Clark calls us <em>natural-born cyborgs</em>: lab
           studies even show habitual mouse use stretches your brain&rsquo;s map of near-body space straight out to the
-          computer monitor. We are biological primates who adapted to hammering 1870s QWERTY keyboards in a blink of
-          evolutionary time. Some skills should die, but they should die into higher skills, not into helplessness.
-          Because a plastic brain does not automatically redirect freed capacity upward (it adapts to whatever you
-          actually practice), you have to think bigger and deliberately challenge yourself to operate at higher levels
-          of abstraction. You are not giving up value; you are relocating it.
+          computer monitor.
+        </p>
+        <p>
+          We are biological primates who adapted to hammering 1870s QWERTY keyboards in a blink of evolutionary time.
+          Some skills should die, but they should die into higher skills, not into helplessness. Because a plastic brain
+          does not automatically redirect freed capacity upward, it adapts to whatever you actually practice. You have
+          to think bigger and deliberately challenge yourself to operate at higher levels of abstraction. You are not
+          giving up value; you are relocating it.
         </p>
         <p>
           Even alongside very strong models today, humans bring three deep biological advantages that software does not
@@ -3196,20 +3202,26 @@ dialog.fig-spotlight::backdrop {
           neural signals directly) widen that pipe?
         </p>
         <p>
-          Physics and neuroscience offer a fascinating, grounded reality check. In a landmark <em>Neuron</em> paper
-          (2024/2025), Caltech researchers Jieyu Zheng and Markus Meister measured the human information hourglass: our
-          optic nerve ingests roughly <strong>10 million bits per second</strong>, yet conscious serial thought
-          bottlenecks at roughly <strong>10 bits per second</strong> (fluent typing carries roughly 6 to 15 bits per
-          second of real information; spoken language across 17 languages converges around 39 bits per second). Real
-          2025&ndash;2026 clinical implants (Neuralink&rsquo;s 11.3 bits-per-second cursor milestone, Synchron&rsquo;s
-          native iPad control, Stanford and UCSF speech neuroprostheses, and early imagined-speech decoding at 26% to
-          54% error rates) are genuine medical breakthroughs for paralysis, while non-invasive wrist <strong>surface
-          EMG</strong> (electromyography, wearable sensors reading motor nerve signals at the skin) bands already decode
-          around 21 words per minute of invisible handwriting. Yet even a surgical wire cannot turn a 10-bit-per-second
-          conscious mind into a gigabit thinker. The biggest bandwidth gain available right now is not faster fingers:
-          it is <strong>higher semantic compression per conscious bit</strong> (better abstractions, plain state files,
-          and reusable specs) paired with <strong>leaning on our 10-million-bit-per-second visual channel</strong>
-          (structured diffs, live previews, and clean diagrams instead of walls of linear prose).
+          Physics and neuroscience offer a grounded reality check. In a landmark <em>Neuron</em> paper published in late
+          2024, Caltech researchers Jieyu Zheng and Markus Meister measured the human information hourglass: our optic
+          nerve takes in roughly <strong>10 million bits per second</strong>, yet conscious serial thought bottlenecks
+          at roughly <strong>10 bits per second</strong>. Fluent typing carries about 6 to 15 bits per second of real
+          information, and spoken language across 17 languages converges around 39 bits per second.
+        </p>
+        <p>
+          Clinical implants from 2025 and 2026 are genuine medical breakthroughs for paralysis, from Neuralink&rsquo;s
+          11.3 bits-per-second cursor milestone and Synchron&rsquo;s native iPad control to speech neuroprostheses at
+          Stanford and the University of California, San Francisco, alongside early imagined-speech decoding that still
+          runs at 26% to 54% word error rates. On the non-invasive side, wrist <strong>surface EMG</strong>
+          (electromyography, wearable sensors reading motor nerve signals at the skin) bands already decode around 21
+          words per minute of invisible handwriting.
+        </p>
+        <p>
+          Even so, a surgical wire cannot turn a 10-bit-per-second conscious mind into a gigabit thinker. The biggest
+          bandwidth gain available right now is not faster fingers: it is <strong>higher semantic compression per
+          conscious bit</strong> through cleaner abstractions, plain state files, and reusable specs, paired with
+          <strong>leaning on our 10-million-bit-per-second visual channel</strong> through structured diffs, live
+          previews, and clear diagrams instead of walls of linear prose.
         </p>
         <p>
           And what about the harder question further down the road: <strong>what if AI gets better even at long-horizon
@@ -3218,9 +3230,10 @@ dialog.fig-spotlight::backdrop {
           already ran all three acts: Deep Blue beat Garry Kasparov (1997), human-plus-computer centaurs beat both
           (2005), and then AlphaZero and Stockfish crushed centaurs too. Yet human chess did not die; it exploded past
           200 million online users because people care about bounded human minds taking risks under pressure. In Go, a
-          71-year <em>PNAS</em> study of 5.8 million professional moves showed superhuman AI actually <em>lifted</em>
-          human decision quality and novelty by shattering centuries of dogma. Photography wiped out 19th-century
-          portrait miniaturists and pushed painting off literal documentation into Impressionism and pure abstraction.
+          71-year study in the <em>Proceedings of the National Academy of Sciences</em> (5.8 million professional moves)
+          showed superhuman AI actually <em>lifted</em> human decision quality and novelty by shattering centuries of
+          dogma. Photography wiped out 19th-century portrait miniaturists and pushed painting off literal documentation
+          into Impressionism and pure abstraction.
         </p>
         <p>
           Even in a world of far stronger agents, three contributions remain irreducibly human, <strong>provided we
@@ -3276,7 +3289,7 @@ dialog.fig-spotlight::backdrop {
           <li class="exercise-step">
             <span class="ex-num">Step 2 &middot; Minimal Plain-File State</span>
             <h4>Put project rules and goal in plain files (start light)</h4>
-            <p>Start with two tiny Git-tracked files at the repo root: <code>PROJECT.md</code> (the goal and boundaries) and <code>AGENTS.md</code> (the exact test command and your six hard limits). Add <code>STATE.yaml</code> (active task) and an append-only <code>LOG.md</code> (dated outcomes) once the work spans multiple sessions or agents. Tell the agent to read those files first instead of pasting paragraphs into chat.</p>
+            <p>Start with two tiny Git-tracked files at the repo root: <code>PROJECT.md</code> for the goal and boundaries, and <code>AGENTS.md</code> for the exact test command and your six hard limits. Once the work spans multiple sessions or parallel agents, add <code>STATE.yaml</code> for the active task and an append-only <code>LOG.md</code> for dated outcomes. Tell the agent to read those files first instead of pasting paragraphs into chat.</p>
             <details class="starter-templates">
               <summary><span class="screen-only">Show 5-line starter templates (2 core + 2 multi-session files)</span><span class="print-only">5-line starter templates (2 core + 2 multi-session files)</span></summary>
               <div class="tpl-grid">
