@@ -1930,25 +1930,27 @@ dialog.fig-spotlight::backdrop {
           still broke. We cut <strong>470 of those files</strong> down to a minimal core.
         </p>
         <p>
-          For a small or single-feature repo today, <strong><code>AGENTS.md</code> (rules and exact test commands) plus
-          a short <code>PROJECT.md</code> (goal and non-goals)</strong> already do most of the work, because modern
-          coding CLIs load <code>AGENTS.md</code> automatically and search the repo with fast built-in tools. Add
-          <code>STATE.yaml</code> (the current task, kept under 20 KB) and an append-only <code>LOG.md</code> (dated
-          evidence you search rather than read top to bottom) once a project spans many sessions or parallel agents.
-          If your CLI drops rules after compaction, add a small startup/post-compaction hook (&le;6 KB); in 3-rule,
-          30-turn controlled tests across two Claude models, that raised rule retention from <strong>0/3 to
-          3/3</strong>.
+          For a small repository, two tiny files usually do the job: <code>AGENTS.md</code> for your rules and exact
+          test commands, and <code>PROJECT.md</code> for the goal and what is out of scope. Modern coding CLIs
+          (command-line tools) load <code>AGENTS.md</code> automatically and search the codebase on their own. Once a
+          project spans many sessions or parallel agents, add two more plain files: <code>STATE.yaml</code> to hold the
+          current task under 20 KB, and an append-only <code>LOG.md</code> for dated notes you search rather than read
+          top to bottom. If your tool drops rules after chat compaction (when it summarizes older messages to save
+          space), add a small hook that re-injects a brief under 6 KB; in 30-turn tests across two Claude models, that
+          raised rule retention from <strong>0/3 to 3/3</strong>.
         </p>
         <p>
-          When you juggle dozens of repositories across Claude, Codex, and Gemini, three shared layers pay off without
-          rebuilding custom plumbing per repo:
+          Suppose you debug a problem with Claude today and open Codex or Gemini tomorrow across dozens of repositories.
+          Three shared habits keep every tool on the same page without custom per-repo plumbing:
         </p>
         <ul>
-          <li><strong>Shared repo conventions + fast search:</strong> Keep current status, rules, and closed decisions
-            in plain files so built-in search (or, at multi-repo scale, a single read-only local SQLite full-text search
-            index exposed over MCP) lets any fresh session see what you already rejected months ago.</li>
-          <li><strong>One short session brief (&lt;5 KB):</strong> Return disk space, live quota windows, open decisions,
-            and active repo status in one read-only call instead of telling every new chat to open ten files.</li>
+          <li><strong>Plain files and shared search:</strong> Keep rules, active status, and rejected ideas in plain
+            repository files so built-in search can find them. At multi-repo scale, one local SQLite full-text search
+            index exposed over MCP (Model Context Protocol, a standard way for coding tools to call local helper
+            programs) stops a fresh session from re-proposing ideas you already turned down months ago.</li>
+          <li><strong>One compact session brief:</strong> Instead of telling every new chat to open ten files, use one
+            read-only summary command (under 5 KB) that prints disk space, live quota windows, open decisions, and
+            active project status.</li>
           <li><strong>One shared skills folder:</strong> When a multi-step workflow works well, save the instructions
             (<code>SKILL.md</code>), helper script, and smoke test once in a shared folder and symlink it into each CLI.
             Fix a step once and every tool picks it up.</li>
