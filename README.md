@@ -3,7 +3,7 @@
 Lessons from four years of running AI coding agents daily: why smart automation stalls under its own red tape, how shared plain-file memory and independent checks beat blind trust, where OWASP/NIST hard trust boundaries live, and what stays uniquely human as the tools grow more capable.
 
 - **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/> (opens in executive-friendly **Overview** default with no engineering background required; switch on demand to [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) for daily workflows &amp; 38 prompts, or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) for Under the Hood technical notes)
-- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.0 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.3 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (28:15, 19.4 MiB, 10 embedded chapters with a full transcript on the web page)
 - **Prompt template index:** [38 curated copy-paste prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) (grouped by chapter, plus [4 end-to-end chained prompt workflows](https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows))
 

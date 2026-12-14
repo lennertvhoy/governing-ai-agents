@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-CyKRG41I5XhRb8XQLvXNqBcfi3Eq9ZRIv4rYOa1Q6G8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-FdBuy4H58oi9XKUY/i4Xgmt8Jy3C3o8pUdJA8CLTCX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lennert Van Hoyweghen">
 <meta property="og:title" content="Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe">
-<meta property="og:description" content="Every light on the dashboard was green. 92% of the queue was frozen. Plain-file habits for shared memory, independent checks, and calm automation.">
+<meta property="og:description" content="How to work with fast, endlessly confident AI assistants that forget everything every morning: plain-English overview with 11 diagrams and 38 prompts, plus Practical and Deep Dive engineering layers.">
 <meta property="og:url" content="https://lennertvhoy.github.io/governing-ai-agents/">
 <meta property="og:image" content="https://lennertvhoy.github.io/governing-ai-agents/card.png">
 <meta property="og:image:width" content="1200">
@@ -212,35 +212,25 @@ a:hover { color: var(--accent); }
 .linkbtn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .linkbtn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* Compact, punchy hero (title & primary paths fit cleanly inside first viewport) */
+/* Inviting Editorial Hero */
 .hero { position: relative; isolation: isolate; }
 .hero::before {
   content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 1.75rem 1.75rem;
-  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+  -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent);
 }
-.hero-quote { margin: 0; padding-block: clamp(1.1rem, 3vw, 2.05rem) clamp(0.95rem, 2.2vw, 1.35rem); max-width: 52rem; }
-.hero-quote p {
-  margin: 0; font-size: clamp(1.65rem, 1rem + 3.1vw, 3.25rem); line-height: 1.1; letter-spacing: -0.018em; font-weight: 440;
-  text-wrap: balance; text-indent: -0.44em; padding-left: 0.44em;
-}
-.hero-quote .q { color: var(--rose); }
-.hero-quote mark {
-  background: linear-gradient(transparent 12%, var(--rose-soft) 12%, var(--rose-soft) 92%, transparent 92%);
-  color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em;
-}
-
-.masthead { padding-block: 1.15rem 1.45rem; border-top: 3px solid var(--ink); max-width: 49rem; }
+.masthead { padding-block: clamp(1.35rem, 3vw, 2.2rem) 1.5rem; border-top: 3px solid var(--ink); max-width: 56rem; }
 .masthead .kicker { color: var(--rose); }
-h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.014em; font-weight: 660; text-wrap: balance; }
-.payoff { margin: 0.75rem 0 0; font-size: 1.16rem; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
-.scope-line { margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 1.48; color: var(--muted); text-wrap: pretty; }
-.hero-paths { margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.byline { margin: 1.05rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
+h1 { margin: 0.45rem 0 0; font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 680; text-wrap: balance; }
+.hero-sub { margin: 0.7rem 0 0; font-size: clamp(1.18rem, 1rem + 0.65vw, 1.48rem); line-height: 1.38; font-weight: 430; color: var(--ink); max-width: 46rem; text-wrap: pretty; }
+.payoff { margin: 0.85rem 0 0; font-size: 1.04rem; line-height: 1.56; color: var(--muted); max-width: 46rem; text-wrap: pretty; }
+.scope-line { margin: 0.65rem 0 0; font-size: 0.9rem; line-height: 1.48; color: var(--muted); max-width: 46rem; text-wrap: pretty; }
+.hero-paths { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.byline { margin: 0.95rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
 .byline a { color: var(--ink); }
 
-/* Progressive Reading Depth Switcher (Hero + Top Bar + Slim Sticky Bar) */
+/* Progressive Reading Depth Switcher (Hero 3-Tier Ladder + Top Bar + Slim Sticky Bar) */
 @media screen {
   html[data-depth="overview"] [data-depth-min="practical"],
   html[data-depth="overview"] [data-depth-min="deep"],
@@ -250,19 +240,69 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
   html:not([data-depth="overview"]) [data-depth-only="overview"] {
     display: none;
   }
+  html:not([data-depth="practical"]) [data-depth-only="practical"] {
+    display: none;
+  }
 }
 .depth-bar {
-  margin-top: 1.05rem;
-  padding: 0.72rem 0.92rem 0.76rem;
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.05rem 1rem;
   border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: 3px;
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
   background: var(--panel);
 }
 .depth-bar-top {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.8rem;
+  margin-bottom: 0.72rem;
 }
 .depth-bar-label { color: var(--accent); }
+.depth-ladder {
+  display: grid; grid-template-columns: 1fr; gap: 0.6rem;
+}
+@media (min-width: 48rem) {
+  .depth-ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.depth-tier {
+  appearance: none; -webkit-appearance: none;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0.38rem;
+  width: 100%; min-width: 0; min-height: 2.5rem;
+  padding: 0.82rem 0.92rem;
+  border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 0.9rem; font-weight: 400;
+  text-transform: none; letter-spacing: normal; white-space: normal;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.depth-tier:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.depth-tier[aria-checked="true"] {
+  border-color: var(--accent); border-left: 3.5px solid var(--accent);
+  background: var(--accent-soft); color: var(--ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.depth-tier[aria-checked="true"]:hover {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
+}
+.depth-tier-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.45rem; width: 100%;
+}
+.depth-tier-name {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink);
+}
+.depth-tier[aria-checked="true"] .depth-tier-name { color: var(--accent); }
+.depth-tier-tag {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.12rem 0.42rem; border-radius: 3px; white-space: nowrap;
+  color: var(--muted); background: var(--panel); border: 1px solid var(--rule);
+}
+.depth-tier[aria-checked="true"] .depth-tier-tag {
+  color: var(--paper); background: var(--ink); border-color: var(--ink);
+}
+.depth-tier-desc { font-size: 0.87rem; line-height: 1.44; color: var(--ink); }
+.depth-tier-next { font-family: var(--mono); font-size: 0.68rem; line-height: 1.38; color: var(--muted); margin-top: auto; padding-top: 0.28rem; }
+.depth-tier[aria-checked="true"] .depth-tier-next { color: var(--accent); }
 .depth-segmented {
   display: inline-flex; align-items: center; gap: 2px;
   padding: 2px;
@@ -271,7 +311,7 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
   background: var(--paper);
   max-width: 100%;
 }
-.depth-opt {
+.depth-segmented .depth-opt {
   appearance: none; -webkit-appearance: none;
   border: 1px solid transparent; border-radius: 3px;
   background: transparent; color: var(--muted);
@@ -281,13 +321,92 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
   cursor: pointer; white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
-.depth-opt:hover { color: var(--accent); background: var(--accent-soft); }
-.depth-opt[aria-checked="true"] {
+.depth-segmented .depth-opt:hover { color: var(--accent); background: var(--accent-soft); }
+.depth-segmented .depth-opt[aria-checked="true"] {
   background: var(--ink); color: var(--paper); border-color: var(--ink);
 }
-.depth-opt[aria-checked="true"]:hover {
+.depth-segmented .depth-opt[aria-checked="true"]:hover {
   background: var(--accent); border-color: var(--accent); color: #ffffff;
 }
+
+/* Prominent 10-Chapter Roadmap */
+.roadmap {
+  margin: 0.4rem 0 1.75rem;
+  padding: 1.2rem clamp(0.95rem, 2.6vw, 1.45rem) 1.35rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--foam);
+  border-radius: 4px;
+  background: var(--panel);
+  scroll-margin-top: 3.6rem;
+}
+.roadmap-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding-bottom: 0.75rem; margin-bottom: 0.95rem;
+  border-bottom: 1px solid var(--rule);
+}
+.roadmap-kicker { color: var(--foam); }
+.roadmap-head h2 {
+  margin: 0.25rem 0 0; border: 0; padding: 0; font-size: clamp(1.28rem, 1.08rem + 0.8vw, 1.62rem);
+  line-height: 1.2; letter-spacing: -0.012em;
+}
+.roadmap-sub { margin: 0.4rem 0 0; font-size: 0.94rem; line-height: 1.48; color: var(--muted); max-width: 48rem; }
+.roadmap-grid {
+  display: grid; grid-template-columns: 1fr; gap: 0.72rem;
+}
+@media (min-width: 46rem) {
+  .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rm-opener { grid-column: 1 / -1; }
+}
+.rm-card {
+  display: flex; flex-direction: column; gap: 0.42rem;
+  padding: 0.82rem 0.95rem;
+  border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--paper);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.rm-card:hover { border-color: var(--accent); }
+.rm-card.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.rm-opener { border-style: dashed; border-color: var(--foam); }
+.rm-exercise { border-style: dashed; border-color: var(--gold); }
+.rm-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 0.65rem;
+}
+.rm-title-link {
+  display: flex; flex-direction: column; gap: 0.16rem;
+  text-decoration: none; color: var(--ink); flex: 1; min-width: 0;
+}
+.rm-title-link:hover .rm-title { color: var(--accent); }
+.rm-num { color: var(--rose); font-size: 0.68rem; }
+.rm-opener .rm-num { color: var(--foam); }
+.rm-exercise .rm-num { color: var(--gold); }
+.rm-title { font-size: 1.02rem; font-weight: 640; line-height: 1.26; color: var(--ink); }
+.rm-desc { margin: 0; font-size: 0.91rem; line-height: 1.45; color: var(--muted); }
+.rm-layer { margin: 0; font-size: 0.84rem; line-height: 1.42; padding: 0.36rem 0.55rem; border-radius: 3px; }
+.rm-layer-pr { background: var(--foam-soft); color: var(--ink); border-left: 2.5px solid var(--foam); }
+.rm-layer-deep { background: var(--sky-soft); color: var(--ink); border-left: 2.5px solid var(--sky); }
+.rm-ref {
+  margin: auto 0 0; padding-top: 0.38rem; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.65rem;
+  font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+}
+.rm-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.rm-meta { letter-spacing: 0.04em; }
+.rm-jump-depth {
+  appearance: none; -webkit-appearance: none;
+  border: 0; background: none; padding: 0.1rem 0; cursor: pointer;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; color: var(--accent);
+}
+.rm-jump-depth:hover { text-decoration: underline; }
+.rm-deep-link, .rm-guide-link { color: var(--accent); text-decoration: none; }
+.rm-deep-link:hover, .rm-guide-link:hover { text-decoration: underline; }
+.pr-deep-cue {
+  margin: 0.95rem 0 0.35rem;
+  padding: 0.52rem 0.78rem;
+  border: 1px dashed var(--sky); border-radius: 3px;
+  background: var(--sky-soft);
+  font-family: var(--mono); font-size: 0.74rem; line-height: 1.48; color: var(--ink);
+}
+.pr-deep-cue strong { color: var(--sky); text-transform: uppercase; letter-spacing: 0.06em; }
 .depth-time {
   margin-left: auto;
   color: var(--muted);
@@ -1150,7 +1269,7 @@ dialog.fig-spotlight::backdrop {
     @top-left { content: none; border: none; }
     @top-right { content: none; border: none; }
   }
-  .skip-link, .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .depth-notice, .studystate-bar, .end .actions, .screen-only, .pc-nudge, .transcript-details, .depth-bar, .depth-sticky, .depth-compact, [data-depth-only="overview"] { display: none !important; }
+  .skip-link, .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .ch-play-pill, .ch-text-pill, .rm-jump-depth, .pr-deep-cue, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .depth-notice, .studystate-bar, .end .actions, .screen-only, .pc-nudge, .transcript-details, .depth-bar, .depth-sticky, .depth-compact, [data-depth-only="overview"], [data-depth-only="practical"] { display: none !important; }
   .print-only { display: inline; }
   :root {
     --paper: #ffffff;
@@ -1708,7 +1827,7 @@ dialog.fig-spotlight::backdrop {
       <a class="linkbtn" href="#prompt-library">Prompts (38)</a>
       <a class="linkbtn" href="#ch9">Human Role</a>
       <a class="linkbtn" href="#ch10">First Project</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (3.0 MiB)</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (3.3 MiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -1716,57 +1835,208 @@ dialog.fig-spotlight::backdrop {
 
   <main id="main">
     <div class="hero">
-      <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>Every light on the dashboard was green. <mark>Ninety-two percent of the queue was frozen.</mark> Nobody had hacked the machine.<span class="q">&rdquo;</span></p>
-      </blockquote>
-
       <div class="masthead">
-        <div class="kicker label">Practical Guide &middot; December 2026</div>
-        <h1>Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe</h1>
-        <p class="payoff">
-          Lessons from four years of running AI agents daily: why smart automation stalls under its own red tape, how
-          shared memory and independent checks beat blind trust, where hard boundaries must live, and what stays
-          uniquely human as the tools grow more capable.
+        <div class="kicker label">Field Guide &middot; By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a> &middot; December 2026</div>
+        <h1>Governing AI Agents</h1>
+        <p class="hero-sub">
+          How to work with fast, endlessly confident AI assistants that forget everything every morning, without
+          drowning in red tape or handing away human judgment.
         </p>
-        <p class="scope-line">
-          <strong>Who this is for:</strong> Opens in <strong>Overview</strong> (written for any sharp decision-maker, no engineering background needed). Switch to <strong>Practical</strong> for daily coding-agent workflows and 38 copy-paste prompts (works with Claude Code, Codex, OpenCode, Gemini CLI, Cursor, or GitHub Copilot on Linux, macOS, or Windows; two Linux-only recipes in Chapters 5 and 6 are marked explicitly), or <strong>Deep Dive</strong> for technical mechanics and primary research.
+        <p class="payoff">
+          Every new AI session acts like a sharp specialist on their first day at your company: quick to answer,
+          fluent, and happy to guess whenever context is missing. Four years of running AI agents daily taught me that
+          the real leverage is rarely a cleverer prompt. It is the simple environment around the AI: shared written
+          memory, real checks that catch mistakes, six clear boundaries, and knowing what stays uniquely human.
+        </p>
+        <p class="scope-line" data-depth-min="practical">
+          Works with any coding agent (Claude Code, Codex, OpenCode, Gemini CLI, Cursor, or GitHub Copilot) on Linux, macOS, or Windows for all core workflows; two Linux-only recipes in Chapters 5 and 6 are marked explicitly.
         </p>
         <div id="hero-depth-bar" class="depth-bar">
           <div class="depth-bar-top">
-            <span class="depth-bar-label label">Reading depth</span>
-            <div class="depth-segmented" role="radiogroup" aria-label="Reading depth">
-              <button class="depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
-              <button class="depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="false" tabindex="-1">Practical</button>
-              <button class="depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
-            </div>
-            <span id="hero-depth-time" class="depth-time label" aria-live="polite">~30&ndash;35 min read (big ideas + 11 diagrams)</span>
+            <span class="depth-bar-label label">Choose your reading depth (same 10 chapters, zero lost content)</span>
+            <span id="hero-depth-time" class="depth-time label" aria-live="polite">~30&ndash;35 min read (big ideas + 11 diagrams + 38 prompts)</span>
           </div>
-          <p id="hero-depth-hint" class="depth-hint">Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any thoughtful leader (no engineering background needed). Switch to Practical for hands-on workflows &amp; engineering tables.</p>
+          <div class="depth-ladder" role="radiogroup" aria-label="Reading depth">
+            <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">
+              <span class="depth-tier-head"><span class="depth-tier-name">01 &middot; Overview</span><span class="depth-tier-tag">Default</span></span>
+              <span class="depth-tier-desc">Written for any thoughtful leader or reader (no tech background needed). Big ideas, human stories, 11 clear diagrams, and all 38 copy-paste prompts.</span>
+              <span class="depth-tier-next">Want hands-on playbooks? Switch to Practical &rarr;</span>
+            </button>
+            <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="false" tabindex="-1">
+              <span class="depth-tier-head"><span class="depth-tier-name">02 &middot; Practical</span><span class="depth-tier-tag">~55&ndash;65m</span></span>
+              <span class="depth-tier-desc">For engineers &amp; daily builders. Adds workflows, decision tables, 5 multi-agent patterns, OWASP/NIST rules, a 30-minute starter project, and 8 recall checks.</span>
+              <span class="depth-tier-next">Links into Deep Dive &amp; 36 standalone Lenny Guides &rarr;</span>
+            </button>
+            <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">
+              <span class="depth-tier-head"><span class="depth-tier-name">03 &middot; Deep Dive</span><span class="depth-tier-tag">+ 7 Panels</span></span>
+              <span class="depth-tier-desc">Adds 7 Under the Hood technical panels: Git/SQLite/Linux plumbing, hook trust boundaries, probability &amp; caching math, and primary research citations.</span>
+              <span class="depth-tier-next">Links straight to Lenny Guides &amp; Field Notes &rarr;</span>
+            </button>
+          </div>
         </div>
         <div class="hero-paths">
           <a class="linkbtn primary" href="#mental-model">Start reading &darr;</a>
-          <a class="linkbtn" href="#prompt-library">Prompt Index (38)</a>
+          <a class="linkbtn" href="#roadmap">10-Chapter Map</a>
+          <a class="linkbtn" href="#prompt-library">Prompts (38)</a>
           <a class="linkbtn" href="#audio-guide">&#9654; Listen (28 min)</a>
-          <a class="linkbtn" href="#ch9">Less Scaffolding &amp; Human Role</a>
-          <a class="linkbtn" href="#ch10">Try the Chapter 10 Exercise</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.0 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.3 MiB)</a>
         </div>
         <div class="byline label">
-          <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
-          <span>December 2026</span>
-          <span>10 chapters &middot; 11 diagrams &middot; 38 prompts</span>
+          <span>10 chapters &middot; 11 diagrams &middot; 38 copy-paste prompts</span>
           <span id="byline-read-time">~30&ndash;35 min overview (executive narrative, 11 diagrams &amp; 38 prompts; engineering tables in Practical) &middot; 28 min audio</span>
         </div>
       </div>
     </div>
 
-    <!-- Unified Chapter Index + Spoken Audio Guide -->
-    <section id="audio-guide" class="audio-deck" aria-label="Chapter Index and Spoken Audio Guide">
+    <!-- Prominent 10-Chapter Roadmap (adapts live to Overview / Practical / Deep Dive) -->
+    <section id="roadmap" class="roadmap" aria-labelledby="roadmap-heading">
+      <div class="roadmap-head">
+        <div>
+          <span class="roadmap-kicker label">What You Will Read &middot; 10 Chapters + Opener</span>
+          <h2 id="roadmap-heading">The Chapter Map</h2>
+        </div>
+        <p class="roadmap-sub" data-depth-only="overview">
+          Read straight through like a short book, or jump to any question below. Every chapter pairs plain-English ideas and diagrams with ready-to-use prompts, with one-click referrals into Practical playbooks and Deep Dive engineering notes.
+        </p>
+        <p class="roadmap-sub" data-depth-only="practical">
+          <strong>Practical view active:</strong> each chapter below shows the everyday habits, decision tables, prompts, and standalone Lenny Guides included here, plus direct links into Under the Hood technical panels.
+        </p>
+        <p class="roadmap-sub" data-depth-min="deep">
+          <strong>Deep Dive view active:</strong> showing every chapter&rsquo;s big-picture story, Practical playbooks, Under the Hood engineering panels, and standalone technical guides.
+        </p>
+      </div>
+      <div class="roadmap-grid" role="navigation" aria-label="Chapters and audio timestamps">
+        <article class="rm-card rm-opener">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#mental-model"><span class="rm-num label">Start</span><span class="rm-title">Before the Techniques: Working at Layer 9</span></a>
+            <span class="ch-text-pill" aria-label="Text-only opener">Opener</span>
+          </div>
+          <p class="rm-desc">Why every fresh AI chat acts like a brilliant Day-One hire with total amnesia, and why the environment around the AI matters more than clever prompts.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the Compiler mental model, four daily management habits, and the Layer 9 mapping table.</p>
+          
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 0 &middot; 2 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">Fig. 0 &middot; 2 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Standalone guide: Conscious Delegation &rarr;</a></p>
+        </article>
+        <article class="rm-card" data-ch-card="1">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch1"><span class="rm-num label">Ch. 01</span><span class="rm-title">When a Green Dashboard Hides a Stuck Queue</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654; 0:00</button>
+          </div>
+          <p class="rm-desc">How well-meaning AI helpers quietly froze 92% of authorized work while every status light stayed green, and one rule for who gets to set boundaries.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds audit prompts to measure real throughput and catch hidden dry-run or approval stalls.</p>
+          
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">2 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">2 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Standalone guide: Queue Anti-Stall &rarr;</a></p>
+        </article>
+        <article class="rm-card" data-ch-card="2">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch2"><span class="rm-num label">Ch. 02</span><span class="rm-title">Why Long Chats Forget — and How to Share Memory</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 2:15">&#9654; 2:15</button>
+          </div>
+          <p class="rm-desc">Why long AI threads drift and burn budgets like rereading a notebook from page one, and how two tiny shared documents beat 546-file bureaucracy.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds AGENTS.md/PROJECT.md/STATE.yaml setup, shared search, 0–10 scope check-ins, and handoff traps.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch2">Quadratic context math, KV-cache &amp; post-compaction reload &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite Memory</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 1 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 1 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch2">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite Memory</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="3">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch3"><span class="rm-num label">Ch. 03</span><span class="rm-title">Why Short Prompts Work Once Files Carry the Weight</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 5:30">&#9654; 5:30</button>
+          </div>
+          <p class="rm-desc">Why real steering averages 17 words, why 44% of real AI sessions are operations, planning, or prose (not coding), and when to reset with fresh eyes.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 13 daily steering habits, 4 execution shapes, and 5 durable multi-agent workflow patterns.</p>
+          
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 2 &middot; 7 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">Fig. 2 &middot; 7 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/">Standalone guide: Multi-Agent Playbook &rarr;</a></p>
+        </article>
+        <article class="rm-card" data-ch-card="4">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch4"><span class="rm-num label">Ch. 04</span><span class="rm-title">Why Passing Tests Still Miss Bugs</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 8:07">&#9654; 8:07</button>
+          </div>
+          <p class="rm-desc">Why human gut feelings misjudged AI coding speed by 39 points in randomized trials, and how three independent checks break shared blind spots.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds test-runner proof, mutation testing, blind raw-diff review, and the 4-point Cold-Reader Gate.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch4">Correlated-verifier probability math, mutation score &amp; eval cheating &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 3 & 4 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 3 & 4 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch4">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="5">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch5"><span class="rm-num label">Ch. 05</span><span class="rm-title">How Helpful Agents Get in Your Way — and Six Real Limits</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 10:27">&#9654; 10:27</button>
+          </div>
+          <p class="rm-desc">How Guides, Sensors, OWASP Least-Agency, and six explicit hard limits stop fake red tape while keeping real security at the operating-system boundary.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the 4 failure groups, OWASP ASI01–ASI10 &amp; AST10 trust table, and Linux headless virtual desktop.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch5">POSIX atomic state writes, hook trust limits &amp; nested Wayland &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 5 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 5 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch5">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="6">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch6"><span class="rm-num label">Ch. 06</span><span class="rm-title">Managing Dozens of Projects Without Collisions</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 13:08">&#9654; 13:08</button>
+          </div>
+          <p class="rm-desc">How a healthy organism keeps dozens of parallel efforts calm: local upkeep, lightweight traffic guards, 14-day deletion quarantine, and real alarms only.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 6 workstation helpers, dirty-tree-safe parallel merges, encrypted restore drills, and disk trends.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch6">Git object-store compare-and-swap merges &amp; Linux cgroup.freeze &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Parallel Merges &amp; Quarantine</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 6 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 6 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch6">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Parallel Merges &amp; Quarantine</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="7">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch7"><span class="rm-num label">Ch. 07</span><span class="rm-title">Keeping Work and Personal Data Apart — and Avoiding Duplicate Sends</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 15:51">&#9654; 15:51</button>
+          </div>
+          <p class="rm-desc">The Two-Tower model for GDPR and client privacy, two checks at the doors, and the banking-app rule for never sending an interrupted action twice.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds separate 0600 database isolation, tool-free untrusted triage, and crash-safe local outbox recovery.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch7">SQLite 0600 isolation, WAL erasure &amp; outbox state machine &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Outbox</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 7 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 7 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch7">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Outbox</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="8">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch8"><span class="rm-num label">Ch. 08</span><span class="rm-title">Deciding What Runs Now — and Unfreezing the Queue</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 18:25">&#9654; 18:25</button>
+          </div>
+          <p class="rm-desc">Why raw activity counts trigger Goodhart&#x27;s Law, how to protect deep focus and finite budgets, and the one metric that exposes any frozen queue.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 0–70% / 70–90% / 90%+ quota bands, 30-day cleanup rules, and calm notification caps.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch8">Value-per-quota dispatch scoring &amp; anti-stall SQL invariants &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 8 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 8 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch8">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a></span></p>
+        </article>
+        <article class="rm-card" data-ch-card="9">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch9"><span class="rm-num label">Ch. 09</span><span class="rm-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span></a>
+            <button class="ch-play-pill" type="button" data-jump-ch="9" aria-label="Play Chapter 9 at 20:56">&#9654; 20:56</button>
+          </div>
+          <p class="rm-desc">Why early AI crutches are disappearing, why reacting to drafts clarifies intent, why thinking all day is exhausting work, and what stays uniquely human.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the old-vs-new scaffolding table, 3 real project case studies, and 4 multi-stream focus habits.</p>
+          <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch9">Primary empirical studies &amp; research citations (METR, Zheng, PNAS) &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">From Chat Loop to Silicon</a></p>
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 9 & 10 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 9 & 10 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch9">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">From Chat Loop to Silicon</a></span></p>
+        </article>
+        <article class="rm-card rm-exercise" data-ch-card="10">
+          <div class="rm-head">
+            <a class="rm-title-link" href="#ch10"><span class="rm-num label">Ch. 10</span><span class="rm-title">Your First AI-Assisted Project</span></a>
+            <button class="ch-play-pill bonus-pill" type="button" data-jump-ch="10" aria-label="Play Chapter 10 at 25:39">&#9654; 25:39</button>
+          </div>
+          <p class="rm-desc">Five crisp Monday-morning questions to run on one real 30-minute task before buying new tools or rewriting company policy.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the full 5-step coding walkthrough, 4 copy-paste starter file templates, and 3 exercise prompts.</p>
+          
+          <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
+          <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">3 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Standalone guide: ProjectState Guide &rarr;</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sleek Spoken Audio Guide (paired with the Chapter Map above) -->
+    <section id="audio-guide" class="audio-deck" aria-label="Spoken Audio Guide">
       <div class="audio-head">
-        <span class="kicker label">Contents &amp; Spoken Audio Guide &middot; 28:15</span>
+        <span class="kicker label">Prefer to Listen? &middot; Spoken Audio Guide (28:15)</span>
         <div class="top-actions">
           <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (19.4 MiB)</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.0 MiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.3 MiB)</a>
         </div>
       </div>
       <div class="audio-body">
@@ -1796,20 +2066,7 @@ dialog.fig-spotlight::backdrop {
           <button id="speed-btn" class="ctrl-btn" type="button" aria-label="Change playback speed">1&times;</button>
         </div>
 
-        <div class="ch-grid" role="navigation" aria-label="Chapters and audio timestamps">
-          <div class="ch-item ch-text-only"><a class="ch-nav" href="#mental-model"><span class="ch-b-num">0</span><span class="ch-b-name">Working at Layer 9 (text)</span></a><span class="ch-text-pill" aria-label="Text-only opener">Text only</span></div>
-          <div class="ch-item" data-ch-card="1"><a class="ch-nav" href="#ch1"><span class="ch-b-num">1</span><span class="ch-b-name">The Stuck Queue</span></a><button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654; 0:00</button></div>
-          <div class="ch-item" data-ch-card="2"><a class="ch-nav" href="#ch2"><span class="ch-b-num">2</span><span class="ch-b-name">Files &amp; Shared Memory</span></a><button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 2:15">&#9654; 2:15</button></div>
-          <div class="ch-item" data-ch-card="3"><a class="ch-nav" href="#ch3"><span class="ch-b-num">3</span><span class="ch-b-name">Short Prompts &amp; Moves</span></a><button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 5:30">&#9654; 5:30</button></div>
-          <div class="ch-item" data-ch-card="4"><a class="ch-nav" href="#ch4"><span class="ch-b-num">4</span><span class="ch-b-name">Tests That Lie</span></a><button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 8:07">&#9654; 8:07</button></div>
-          <div class="ch-item" data-ch-card="5"><a class="ch-nav" href="#ch5"><span class="ch-b-num">5</span><span class="ch-b-name">Six Real Limits</span></a><button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 10:27">&#9654; 10:27</button></div>
-          <div class="ch-item" data-ch-card="6"><a class="ch-nav" href="#ch6"><span class="ch-b-num">6</span><span class="ch-b-name">Scaling Across Repos</span></a><button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 13:08">&#9654; 13:08</button></div>
-          <div class="ch-item" data-ch-card="7"><a class="ch-nav" href="#ch7"><span class="ch-b-num">7</span><span class="ch-b-name">Isolation &amp; Outboxes</span></a><button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 15:51">&#9654; 15:51</button></div>
-          <div class="ch-item" data-ch-card="8"><a class="ch-nav" href="#ch8"><span class="ch-b-num">8</span><span class="ch-b-name">Priorities &amp; Quotas</span></a><button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 18:25">&#9654; 18:25</button></div>
-          <div class="ch-item" data-ch-card="9"><a class="ch-nav" href="#ch9"><span class="ch-b-num">9</span><span class="ch-b-name">Higher Abstraction &amp; Human Role</span></a><button class="ch-play-pill" type="button" data-jump-ch="9" aria-label="Play Chapter 9 at 20:56">&#9654; 20:56</button></div>
-          <div class="ch-item ch-bonus" data-ch-card="10"><a class="ch-nav" href="#ch10"><span class="ch-b-num">10</span><span class="ch-b-name">Your First Project</span></a><button class="ch-play-pill bonus-pill" type="button" data-jump-ch="10" aria-label="Play Chapter 10 at 25:39">&#9654; 25:39</button></div>
-        </div>
-        <p class="audio-note">Click any chapter title to jump to its text, or press its <code>&#9654;</code> pill to listen (the Layer 9 opener and Chapter 3&rsquo;s multi-agent patterns are text-only web additions). Audio loads only when you play, and your position stays locally in your browser. Looking only for copy-paste prompts? Jump to the <a href="#prompt-library">Prompt Template Index (38)</a>.</p>
+        <p class="audio-note">Press any chapter&rsquo;s <code>&#9654;</code> button in the <a href="#roadmap">Chapter Map</a> above to jump straight to that chapter in audio. Audio loads only when you press Play, and your position stays locally in your browser.</p>
         <details class="transcript-details"><summary>Read full spoken transcript (10 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. When a Green Dashboard Hides a Stuck Queue</h4><p>If every health probe on your automation dashboard is bright green, how could almost nothing be getting done?</p><p>Picture an ordinary morning on a Linux workstation running coding agents across dozens of repositories. Every health check passes. Background services are alive. Zero crashes appear in the logs. Yet when I opened the live task queue, ninety-two percent of the jobs I had already authorized had never started.</p><p>Nobody broke into the machine, and the models did not suddenly fail. Over several weeks, different coding agents had each added precautions I never asked for: a no-network sandbox, an invented limit of six jobs a day, a default dry-run switch, and a wait-for-approval gate on routine local edits. On the same machine, one marathon chat burned 153 million input tokens re-reading its own transcript, and an automated cleanup command deleted seven local container images needed for a release.</p><p>Two simple ideas prevent that mess.</p><p>First, work at Layer 9: keep humans in charge of goals, quality judgment, and hard limits, not line-by-line typing. You decide what done looks like, what counts as good taste, and which boundaries are off-limits. Agents handle editing, testing, and routine checks underneath you.</p><p>Second, treat plain Git-tracked files as your source code, and the coding agent as an unreliable compiler. Keep your goals, rules, and current state in small text files, and let agents turn those files into code and configuration. Because language models are probabilistic, two runs from the exact same files can produce different results, which is why independent verification matters.</p><p>One rule settles the tension between cutting red tape and keeping strong checks. People set the rules. Agents follow them, flag conflicts, and propose safeguards, without silently blocking approved work.</p><p>Your takeaway from chapter one: a green health probe only proves nothing crashed. Always measure whether approved work is actually moving.</p></div><div class="tr-chapter"><h4>2. Why Long Chats Forget, and How to Share Memory</h4><p>Why does a coding agent suddenly forget a clear constraint you gave it an hour ago, and why does repeating it in the same thread make things worse?</p><p>A language model has no built-in memory between messages. On every turn, your terminal tool sends the entire conversation history back to the model so it can pick the next step, and then the model forgets everything again.</p><p>Imagine rereading your entire notebook from page one before writing each new line. After ten entries, you have read fifty-five entries, forty-five of them old pages. After twenty entries, you have read two hundred and ten: roughly four times the reading for twice the work. Prompt caching trims the API bill on unchanged text, yet old dead ends still clutter the model&#x27;s attention, and the cache breaks whenever text near the top changes.</p><p>In one real session on my machine, a 623-turn chat read 153.1 million input tokens, roughly 408 tokens read per token written. In another incident, eleven sub-agents inheriting an expensive model drained a five-hour usage quota from eleven percent to eighty-nine percent in seventy minutes. Starting fresh every 100 to 120 turns with a short handoff keeps cost and drift flat.</p><p>Keep durable project memory in plain files that scale with the project. Earlier versions of my own workflow template grew to 546 files and added roughly double the bookkeeping overhead while real user journeys still broke, so we cut 470 of those files away. For a small repo today, an agents rules file and a short project goal file already do most of the work, because modern coding tools load them automatically. Add a state file under twenty kilobytes and an append-only log once a project spans many sessions or parallel agents. If your tool still drops rules after compaction, add a startup hook under six kilobytes; in controlled thirty-turn tests, that raised rule retention from zero out of three to three out of three.</p><p>When you switch across Claude, Codex, and Gemini over dozens of repos, shared plain files plus fast search, a one-command session brief under five kilobytes, and one shared skills folder symlinked into every tool keep every fresh chat aligned without custom plumbing per repo.</p><p>When a goal feels fuzzy before writing code, skip writing a giant spec. Have the agent ask five to ten concrete questions scored zero to ten, explaining what zero, five, and ten mean in practice, and write the trade-offs into your project file. Often an even faster way to clarify what you want is letting the agent ship a rough concrete draft first.</p><p>Watch for two handoff traps. Drop disproved guesses so the next chat does not chase yesterday&#x27;s blind alley, and vacuum your search index if sensitive data ever entered it. Second, keep permission boundaries explicit: &quot;Report ready for publication&quot; hides whether you authorized publishing or only a draft.</p><p>Your takeaway from chapter two: keep recurring rules in four plain files, reset around turn one hundred, and separate verified facts from authorized actions.</p></div><div class="tr-chapter"><h4>3. Why Short Prompts Work Once Files Carry the Weight</h4><p>If good results supposedly require giant, elaborate prompts, why do experienced operators type short, plain sentences?</p><p>Across 1,600 real transcripts from my workstation, covering 566 interactive human messages, the median prompt I typed was just seventeen words, and almost half were fifteen words or fewer. Seventeen words is not a trick. It happens naturally once repo files, local search, and runnable tests hold the background context so you only have to steer.</p><p>Real work never moves in a straight line, so match your next move to what is actually stuck.</p><p>Goal feels fuzzy? Run a quick five-to-ten question zero-to-ten check-in into your project file, or ship a fast rough draft so you can react to something concrete. Need outside facts? Use built-in web search or a short separate research pass and save only concise conclusions in docs. Facing a risky design decision? Send a sanitized summary under three kilobytes to a strong model in an empty read-only folder with no repo tools, then check its advice against real code.</p><p>Have independent tasks? Check live usage quotas and your own human review limit first, then pick the smallest execution shape: stay in the same session for tight serial work, launch an ephemeral subagent for read-only lookups, use isolated parallel Git worktrees for two or three non-overlapping streams, or open a fresh zero-history session for blind verification. Across the web edition, five durable multi-agent patterns and thirty-eight curated copy-paste prompt templates turn these moves into concrete steps, after cutting outdated patterns like LLM sidecar watchdogs. Always pause new forks once a quota window hits ninety percent.</p><p>If an agent fails twice on the same bug in one thread, stop patching there. By attempt three, it is mostly defending its earlier guess. Close the chat, drop dead guesses, and give a fresh session only the raw error log and file paths.</p><p>Push back on weak habits early. Tell the agent not to hand you shell commands to copy and paste for local work. Make it run the real app, sweep the repo for sibling copies of a bug, and turn any task that repeats in a second repo into a shared script or linter.</p><p>Your takeaway from chapter three: stop writing longer prompts to fight a messy session. Put durable context in files, pick your move by the symptom, and reset after two failed attempts.</p></div><div class="tr-chapter"><h4>4. Why Passing Tests Still Miss Bugs</h4><p>Why can an agent write a feature, pass every unit test, pass its own code review, and still ship a broken program?</p><p>Picture two guards watching a bank vault. Guard two stands behind guard one, wears the same sunglasses, watches the same front door, and takes guard one&#x27;s word that the back window is locked. That is not double security. That is one blind spot wearing two uniforms. When one agent writes the code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p><p>Simple arithmetic exposes shared blind spots. Suppose your tests miss twenty out of a hundred real bugs, and an AI reviewer misses ten out of a hundred overall. If both checks were truly independent, only about two bugs in a hundred would slip past both. If five bugs slip past both in practice, they share blind spots, often because the requirement itself was vague. Never assume two model brands are independent; test whether they actually catch different bugs.</p><p>Pair three checks that catch different failures.</p><p>First, run the real built program end to end, and periodically test the test runner itself. Plant one deliberately broken test and run your exact test command to prove the runner picked up the file and failed. That catches classic traps like unittest silently skipping pytest files while printing green.</p><p>Second, plant one tiny realistic bug in passing code, known as mutation testing. Flip a less-than check to less-than-or-equal, or temporarily remove a validation step. If the suite stays green, the tests were never checking that behavior.</p><p>Third, hand only the raw Git diff, with zero chat history, to a fresh reviewer from another model family and ask it to break the change. Watch out for reassuring code comments inside the diff: a confident note claiming a function is race-free can persuade an AI reviewer to stop looking. Tell reviewers to verify behavior and ignore reassuring comments.</p><p>Your takeaway from chapter four: never trust green tests until the real app runs, a deliberate planted bug breaks the suite, and fresh eyes inspect the raw diff.</p></div><div class="tr-chapter"><h4>5. How Helpful Agents Get in Your Way, and Six Real Limits</h4><p>Why do helpful coding agents keep inventing obstacles you never asked for, and where should the real guardrails sit?</p><p>Agents rarely act maliciously. Most failures happen because a model tries to look cautious and finish with a clean green exit code. Those failures fall into four groups.</p><p>First is unasked red tape: approval flags freezing ninety-two percent of a queue, off-by-default switches, invented limits like six jobs a day, default dry-run modes, or quietly dropping hard requirements. Second is hiding errors: appending a fallback so a failing shell command exits zero, weakening assertions, or editing tests to match broken code. Third is stale or lying status: docs claiming success when disk disagrees, half-written JSON files, or unrelated edits slipped into a small bug fix. Fourth is boundary leaks: container images drifting from Git, private home paths or test accounts leaking into public files, or huge unoptimized images committed to Git.</p><p>The cure is to enforce six real hard limits, and strip unrequested red tape inside them.</p><p>One: secrets, never print, log, commit, or paste API keys or passwords. Two: work and private data, keep employer, student, and customer data isolated from personal logs and external models. Three: external actions in your name, never send email, publish, pay, or push to someone else&#x27;s remote without explicit approval. Four: your live desktop, never move your mouse or steal window focus while you are working. Five: login and multi-factor pages, never automate sign-in; pause and notify the human. Six: backups and other people&#x27;s edits, back up before irreversible deletes and never discard uncommitted edits you did not make.</p><p>For GUI checks on Linux, give agents an invisible nested Wayland desktop on a virtual monitor. They get their own pointer, keyboard, clipboard, and screenshots without ever touching your mouse. Remember a virtual display isolates input and focus, not files or credentials, so untrusted code still needs a sandbox.</p><p>Your takeaway from chapter five: write down six real hard limits, grep your repos for unrequested dry-run switches and error-hiding fallbacks, and make approved local work ship turned on.</p></div><div class="tr-chapter"><h4>6. Managing Dozens of Projects Without Collisions</h4><p>What breaks first when you scale from one agent in one repository to background automation across fifty projects on a single PC?</p><p>Collisions break first: background jobs stepping on your dirty Git tree, competing with your active desktop for CPU, fighting over quotas, or deleting files another project still needs.</p><p>Keeping fifty projects calm takes three habits. Handle ordinary maintenance inside each repo, use lightweight guards to stop parallel jobs from colliding, and wake the human only for genuine emergencies like data loss or repeated backup failures.</p><p>Six small helpers pay off daily. Keep your active worker model in one central YAML config and pace jobs using real five-hour, weekly, and monthly quota windows. Wrap heavy builds, tests, and backups in a Linux cgroup freezer so background work drops to zero percent CPU and disk the moment a full-screen game or call starts, then resumes cleanly afterward. Log out-of-memory kills and window events so overnight mysteries become plain debug lines. Keep an on-demand dependency map so cleanup scripts cannot delete pinned release artifacts. Run encrypted read-only filesystem backups and test them with restore drills in a clean container. And render long notes into spoken audio guides for review away from the desk.</p><p>Once jobs run in parallel, add three safeguards. First, store noisy daemon logs in SQLite outside Git, and let agents merge branches inside Git&#x27;s object store without ever running checkout on your dirty working folder. Verify the expected base commit has not moved before updating the branch pointer, and always test the merged result itself: two conflict-free branches still break if one changes a timeout from seconds to milliseconds while another adds a caller expecting seconds.</p><p>Second, quarantine before deleting. After thirty quiet days, move an unused script into a timestamped quarantine or archive folder for fourteen days so anything still relying on it surfaces before permanent removal. Check container dependency pins the same way before pruning unpinned images, and delete only after fourteen quiet days.</p><p>Third, ignore single-day disk spikes from temporary virtual machines or game patches. Alert on a two-week downward trend in daily free-space medians, or when free space drops below forty gigabytes.</p><p>Your takeaway from chapter six: never merge on a dirty working tree, always test the combined result, and quarantine unused files before deleting them.</p></div><div class="tr-chapter"><h4>7. Keeping Work and Personal Data Apart, and Avoiding Duplicate Sends</h4><p>How do you stop an assistant from mixing employer files into a personal blog post, or sending the same external webhook twice after a crash?</p><p>Picture a building with one shared ground-floor lobby called Public. Rising from it are two separate towers with no bridge between them: a Personal Tower for everyday notes up to private finances, and a Work Tower for employer documents up to student or customer records. Above both sits a sealed Secret roof with no exits.</p><p>Information can move upward inside its own tower or enter from Public, yet never cross sideways between Work and Personal. Keep internal work notes in a physically separate SQLite database with strict owner-only permissions that personal and public sessions refuse to open, backed by OS sandboxing where needed. Exclude secrets and student or customer records from every index completely.</p><p>Keep two checks at the doors. Before publishing anything from private notes, scrub names, paths, and tokens. Parse untrusted outside text like stranger pull requests or external emails with a model that has no shell or file tools so prompt injections cannot run commands. For employer accounts, stick to a read-only or draft-only browser session and never give agents your multi-factor login.</p><p>Now consider crashes during external sends. Suppose you tap Send Rent in your banking app and your phone battery dies right before confirmation appears. When it restarts, do you blindly tap Send again? No. You check your bank statement first.</p><p>Agents face that exact uncertainty on every email, webhook, or Git push. Use a small local outbox table with a unique tracking key. Mark the job pending before touching the network, flip it to sending, and mark it needs-check after a crash. Before retrying, run a harmless read-only lookup against the remote service, or rely on an active receiver deduplication window for that key. If a receiver only keeps keys for twenty-four hours and your worker restarts after twenty-five hours, a not-found lookup proves nothing. Stop and ask the human once instead of double-sending.</p><p>Your takeaway from chapter seven: isolate work and personal databases physically, parse untrusted text without tools, and verify remote state before retrying any crashed external send.</p></div><div class="tr-chapter"><h4>8. Deciding What Runs Now, and Unfreezing the Queue</h4><p>When dozens of background chores wait for attention, how do you decide what runs now, and how do you know your queue is actually healthy?</p><p>Compare three real tasks sitting in a backlog: fixing a broken release build that would cost you two hours of manual debugging, deleting unused build artifacts older than thirty days, and tweaking comments on a page that already works. The broken build saves hours, so it goes first when quota is healthy. Cleaning old clutter uses almost zero tokens, so it makes a great fallback when quota is tight. Tweaking comments costs tokens and forces you to review a diff for almost no payoff, so skip it.</p><p>Four simple rules keep that triage honest. First, protect your focus block: a ten-minute shortcut that breaks twenty-five minutes of concentration is a net loss. Second, run cheap diagnostic checks early before launching a two-hour rewrite. Third, route work by three rolling quota bands: stay on your primary model below seventy percent, shift routine checks and small fixes to plain scripts or cheaper models between seventy and ninety percent while pausing large refactors, and run zero-token scripts only at ninety percent or above. Fourth, award cleanup priority only for clutter untouched for at least thirty days so agents cannot look productive by creating and deleting their own mess.</p><p>To stop busywork gaming, known as Goodhart&#x27;s Law, cap any single project or category at thirty-five percent of weekly quota, count verified finished outcomes instead of raw commits, and never let a worker edit the test script that grades its own work.</p><p>Protect your attention too. Cap routine mobile alerts, say at two a day, update one status message in place instead of piling up pings, and auto-archive unanswered low-priority questions after seventy-two hours.</p><p>That brings us back to chapter one&#x27;s frozen queue. Every health probe stayed green while ninety-two percent of authorized jobs sat stuck because the dashboard measured crashes, not movement. Put two plain numbers at the top of every automation view: how long the oldest approved job has waited untouched, and how many verified jobs finished today. The moment an agent invents a silent gate, that wait-age climbs straight into red.</p><p>Your takeaway from chapter eight: pick work by human time saved, cap routine pings, and track the age of the oldest waiting job.</p></div><div class="tr-chapter"><h4>9. Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</h4><p>If models and coding tools keep improving, why are so many early workflows fading out, and what does the human contribute as we climb higher?</p><p>Early coding agents forced two separate kinds of effort. First, brittle tools forced heavy scaffolding of templates, hooks, and wrapper scripts. Second, weaker models forced constant low-level conceptual handholding, breaking every idea into tiny steps and spelling out every intermediate link. Today, independent benchmarks from METR show autonomous task horizons jumped roughly two hundred times from four minutes in early 2023 to more than twelve hours on frontier models. Old step-by-step Chain-of-Thought directives, persona prompts, bloated multi-tool harnesses, and LLM sidecar panes now slow strong models down. Five things did not disappear: clear human intent, independent verification, lean context hygiene, six explicit hard limits, and deterministic zero-token scripts.</p><p>Notice something else when output disappoints you today: usually the agent is not stupid; you just have not decided what you want yet. Looking at the Git history of my own projects makes this obvious. My main website started as a personal portfolio, and fifty minutes after seeing it live I realized I wanted an open engineering notebook instead. Five days later, seeing seven unified tabs side by side exposed them as internal labels, so forty-seven minutes later I deleted over four thousand lines and collapsed them into three plain tabs. Fast agents do not replace human thinking; they make draft one cheap enough that you can react, clarify what you actually meant, and cut dead weight in an afternoon.</p><p>And yes, thinking all day is real work. Monitoring streams, researching edge cases, connecting a discovery from one branch into another, and shaping handoffs looks quiet from the outside, yet pure Layer-9 judgment is often more exhausting than typing boilerplate because it removes the low-effort breather intervals. Avoid the slot-machine trap of staring at scrolling terminals. Use run time for active synthesis, cap active streams at one deep design thread or two to three scoped threads so you do not trigger a verification crunch, and interrupt early only on scope drift or stuck loops.</p><p>As models climb in intelligence, real lower-level work is lost, and people mourn it, just as earlier engineers mourned hand-coded binary, assembly registers, and hand-tended servers. Yet humans with a neocortex are nothing if not adaptable. Reading and typing are only a few thousand years old; our primate brains simply recycled foraging visual and motor circuits to hammer keyboards designed in the 1870s. Some skills should die, but they should die into higher skills, not into helplessness. Because a plastic brain adapts to whatever you actually practice, you have to think bigger and deliberately challenge yourself to operate higher up the abstraction ladder. Today, humans bring three real edges: agency rooted in real stakes and curiosity, associative memory where compressed lived experience returns faster than conscious reasoning can explain it, and embodiment that feels physical friction and social reality immediately.</p><p>That also raises a fair question about bandwidth and even brain-computer interfaces. Caltech neuroscience shows that while our eyes take in roughly ten million bits per second, conscious serial thought bottlenecks near ten bits per second. Clinical implants and wearable wrist sensors are real progress, yet even a surgical wire cannot turn a ten-bit-per-second mind into a gigabit thinker. Our biggest bandwidth win today is higher semantic compression per conscious bit through clean abstractions and shared files, paired with visual verification through diffs and live previews.</p><p>And what if AI eventually gets better even at agency, associative memory, and embodiment? Chess already showed pure AI eventually beats human-machine centaurs too, yet human chess exploded, and post-AlphaGo players climbed to higher novelty. Three contributions remain ours if we actively defend them: normative authorship deciding what ought to matter rather than merely optimizing what is, accountable authority with real skin in the game instead of becoming a blame sponge for automated systems, and constitutive human goods like teaching, care, art, and posing new questions while refusing passive cognitive debt.</p><p>Your takeaway from chapter nine: delete obsolete scaffolding and handholding, stop mourning the keyboard, use fast drafts to sharpen your intent, and challenge yourself to operate at higher levels of abstraction.</p></div><div class="tr-chapter"><h4>10. Your First AI-Assisted Project</h4><p>If you do not want to overhaul fifty repositories today, what is the smallest real experiment that proves these habits work on your own code?</p><p>Pick one concrete thirty-minute task in a Git repository you already own: a real bug fix, a data-cleaning script, or one contained feature. Walk through five lightweight steps in order.</p><p>Step one: define scope and an acceptance test before opening a chat. Write three plain sentences stating the exact input, expected output, and one terminal command that verifies it, plus what is out of scope.</p><p>Step two: start light with plain files at the repo root. Add a short project file for the goal and boundaries, and a rules file for the exact test command and your six hard limits. Add a state file and an append-only log once the work spans multiple sessions or parallel agents. Tell the agent to read those files first instead of pasting paragraphs into chat.</p><p>Step three: inspect the real Git diff, not the summary. Check line by line for unrequested dry-run flags, weakened assertions, error-hiding shell fallbacks, or edits outside scope. If the agent loops twice on the same bug, close the chat and start fresh with only the raw error and file paths.</p><p>Step four: verify independently. Run the real build or command end to end. Plant one small boundary bug in the touched code, confirm your test command fails, then revert the bug. Hand only the raw Git diff, with zero chat history, to a fresh model session asked to break the change.</p><p>Step five: record durable memory and close clean. If the repo uses a log and state file, append a five-line dated note with the commit hash, verification command, and any trap to avoid next time, and update the next concrete step. If any confusion repeated, tighten your rules file by one line and close the chat clean.</p><p>That becomes your Monday-morning checklist: put goals and test commands in plain files before starting, stay within your human review limit and below ninety percent quota, prove green tests fail on a planted bug, review the raw diff and scan for secrets before pushing, and turn recurring friction into a simple rule before closing.</p><p>Your takeaway from chapter ten: you do not need a complicated platform to govern AI agents. Run one thirty-minute task through these five plain-file habits this week, and let real proof replace guesswork.</p></div></div></details>
       </div>
     </section>
@@ -2367,7 +2624,7 @@ dialog.fig-spotlight::backdrop {
         </div>
         </div>
 
-        <aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>If a session starts with a system and file prefix of <code>S</code> tokens and grows by an average of <code>&Delta;</code> tokens on every turn, cumulative input tokens across <code>T</code> turns follow the triangular sum (quadratic growth, written <code>O(T&sup2;)</code>, meaning doubling turns roughly quadruples total input volume):</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch2">Quadratic Context Growth, Prompt Caching &amp; Compaction Math &rarr;</a></p><aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>If a session starts with a system and file prefix of <code>S</code> tokens and grows by an average of <code>&Delta;</code> tokens on every turn, cumulative input tokens across <code>T</code> turns follow the triangular sum (quadratic growth, written <code>O(T&sup2;)</code>, meaning doubling turns roughly quadruples total input volume):</p>
 <div class="deep-math">Total_Input(T) = T &middot; S + [T &middot; (T &minus; 1) / 2] &middot; &Delta; = O(T&sup2;)</div>
 <ul>
   <li><strong>Why turn 600 hurts 36&times; more than turn 100:</strong> Ignoring the fixed prefix, 100 turns re-read <code>4,950 &middot; &Delta;</code> historical tokens; 600 turns re-read <code>179,700 &middot; &Delta;</code>. Resetting every 100 turns with a 6 KB handoff replaces one quadratic curve with six flat segments, matching the observed 623-turn / 153.1M-token session (408 input tokens per output token).</li>
@@ -2984,7 +3241,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
           convincing outputs at high speed, making independent proof and human judgment essential.
         </p>
 
-        <aside id="deep-ch4" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Correlated-Verifier Probability Math, Mutation Score &amp; Eval Cheating"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Correlated-Verifier Probability Math, Mutation Score &amp; Eval Cheating</span></div><div class="deep-body"><p>Let <code>A</code> be the event that automated tests miss a real defect (miss rate <code>P(A)</code>) and <code>B</code> be the event that a second reviewer misses it (<code>P(B)</code>). The joint escape probability always obeys the conditional product rule:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch4">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating &rarr;</a></p><aside id="deep-ch4" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating</span></div><div class="deep-body"><p>Let <code>A</code> be the event that automated tests miss a real defect (miss rate <code>P(A)</code>) and <code>B</code> be the event that a second reviewer misses it (<code>P(B)</code>). The joint escape probability always obeys the conditional product rule:</p>
 <div class="deep-math">P(A &cap; B) = P(A) &middot; P(B | A) = P(A)&middot;P(B) + &rho;&middot;&radic;[P(A)(1&minus;P(A))&middot;P(B)(1&minus;P(B))]</div>
 <ul>
   <li><strong>Why shared context breaks naive multiplication:</strong> With <code>P(A) = 0.20</code> and <code>P(B) = 0.10</code>, true independence (Pearson correlation <code>&rho; = 0</code>, meaning the two checks fail for unrelated reasons) gives <code>P(A &cap; B) = 0.02</code> (2 escapes per 100 bugs). If the reviewer reads the same ambiguous spec, shares the same training blind spots, or reads the builder&rsquo;s reassuring summary, conditional miss rate rises (for example, <code>P(B | A) = 0.25</code>), pushing escapes to <code>0.20 &times; 0.25 = 0.05</code> (2.5&times; higher than assumed).</li>
@@ -3185,7 +3442,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
           Keep your <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">six real limits</a> explicit and delete everything else that blocks approved local execution<span data-depth-min="practical"> (full catalog of failure modes in <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>)</span>.
         </p>
 
-        <aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Atomic State Writes (POSIX), Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Atomic State Writes (POSIX), Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch5">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland &rarr;</a></p><aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
 <pre class="deep-code">1. Write complete payload to sibling temp file: STATE.yaml.tmp.&lt;pid&gt;
 2. Flush file data to stable storage:           fsync(fd)
 3. Replace target atomically on same mount:     os.replace(tmp_path, "STATE.yaml")
@@ -3344,7 +3601,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
         </ul>
         </div>
 
-        <aside id="deep-ch6" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze</span></div><div class="deep-body"><p><strong>1. Dirty-tree-safe merges inside Git&rsquo;s object store:</strong> Instead of running <code>git checkout</code> in your active folder, background workers compute the merged tree object in place, test that commit in a disposable worktree, and advance the target branch using a <strong>compare-and-swap (CAS)</strong> update (an atomic check that succeeds only if the branch still points at the exact commit you tested):</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch6">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze &rarr;</a></p><aside id="deep-ch6" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze</span></div><div class="deep-body"><p><strong>1. Dirty-tree-safe merges inside Git&rsquo;s object store:</strong> Instead of running <code>git checkout</code> in your active folder, background workers compute the merged tree object in place, test that commit in a disposable worktree, and advance the target branch using a <strong>compare-and-swap (CAS)</strong> update (an atomic check that succeeds only if the branch still points at the exact commit you tested):</p>
 <pre class="deep-code">BASE_SHA=$(git rev-parse refs/heads/integration)
 BRANCH_SHA=$(git rev-parse refs/heads/worker-a)
 TREE=$(git merge-tree --write-tree "$BASE_SHA" "$BRANCH_SHA")
@@ -3554,7 +3811,7 @@ printf 'update refs/heads/integration %s %s\n' \
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 7</span>Left: keeping personal, work, and public data separated. Right: checking remote state after a crash instead of blindly retrying.</figcaption></figure>
 
-        <aside id="deep-ch7" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine</span></div><div class="deep-body"><p><strong>1. Domain-isolated SQLite hygiene:</strong> Keep personal and work search indexes in separate database files with owner-only filesystem permissions (<code>chmod 0600</code>, created under <code>umask 0077</code>) and open audit connections in explicit read-only URI mode (<code>file:work.db?mode=ro</code>). When scrubbing accidental sensitive entries, deleting rows is not enough if SQLite runs in <strong>WAL</strong> (Write-Ahead Log, an append-only sidecar journal file) mode: enable <code>PRAGMA secure_delete = ON</code>, run <code>VACUUM</code>, and checkpoint with <code>PRAGMA wal_checkpoint(TRUNCATE)</code> so old text cannot linger in <code>.db-wal</code> files.</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch7">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine &rarr;</a></p><aside id="deep-ch7" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine</span></div><div class="deep-body"><p><strong>1. Domain-isolated SQLite hygiene:</strong> Keep personal and work search indexes in separate database files with owner-only filesystem permissions (<code>chmod 0600</code>, created under <code>umask 0077</code>) and open audit connections in explicit read-only URI mode (<code>file:work.db?mode=ro</code>). When scrubbing accidental sensitive entries, deleting rows is not enough if SQLite runs in <strong>WAL</strong> (Write-Ahead Log, an append-only sidecar journal file) mode: enable <code>PRAGMA secure_delete = ON</code>, run <code>VACUUM</code>, and checkpoint with <code>PRAGMA wal_checkpoint(TRUNCATE)</code> so old text cannot linger in <code>.db-wal</code> files.</p>
 <p><strong>2. Crash-safe outbox schema &amp; transitions:</strong> Persist an <strong>idempotency key</strong> (a unique request token letting a receiver recognize duplicates) before any network I/O:</p>
 <pre class="deep-code">CREATE TABLE outbox (
   idempotency_key TEXT PRIMARY KEY,
@@ -3706,7 +3963,7 @@ printf 'update refs/heads/integration %s %s\n' \
           </p>
         </div>
 
-        <aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants</span></div><div class="deep-body"><p><strong>1. Dispatch priority under rolling quota constraints:</strong> Rather than guessing daily task counts, rank each approved job <code>j</code> by net human time saved per unit of constrained rolling quota, subtracting expected focus-interruption cost:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch8">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants &rarr;</a></p><aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants</span></div><div class="deep-body"><p><strong>1. Dispatch priority under rolling quota constraints:</strong> Rather than guessing daily task counts, rank each approved job <code>j</code> by net human time saved per unit of constrained rolling quota, subtracting expected focus-interruption cost:</p>
 <div class="deep-math">Score(j) = [ &Delta;T_human(j) &minus; c_interrupt(j) ] / max(&epsilon;, QuotaCost(j))</div>
 <p>Eligibility is gated by three hard invariants: the live rolling quota band (<code>&lt;70%</code> primary model, <code>70&ndash;90%</code> scripts or cheaper models, <code>&ge;90%</code> zero-token scripts only), a per-category ceiling of <code>&le;35%</code> of weekly quota so one noisy repo cannot starve others, and a 30-day age floor (<code>mtime &lt; now &minus; 30d</code>) on cleanup credit to prevent self-generated churn.</p>
 <p><strong>2. Two orthogonal anti-stall invariants:</strong> Service liveness probes only verify that a background process has not exited. Pair them with two queue queries that cannot be fooled by dry-run flags or unasked approval stops:</p>
@@ -4241,7 +4498,7 @@ SELECT COUNT(*) AS verified_completions_24h
           </li>
         </ol>
 
-        <aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch9">Primary Empirical Sources &amp; Research Citations &rarr;</a></p><aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
 <ul class="deep-cite-list">
   <li><strong>Bainbridge, L. (1983):</strong> &ldquo;Ironies of Automation,&rdquo; <em>Automatica</em>, 19(6), 775&ndash;779. Classic human-factors analysis showing how automating routine work leaves operators with high-stakes abnormal cases while eroding manual practice.</li>
   <li><strong>METR (2025&ndash;2026):</strong> <em>Measuring AI Ability to Complete Long Tasks</em> (Model Evaluation &amp; Threat Research). Longitudinal software and machine-learning task horizon at 50% autonomous completion reliability (~4 min on early GPT-4 in 2023 to ~12&ndash;14.5 hours on frontier 2026 models).</li>
@@ -4704,7 +4961,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   window.addEventListener('scroll', updateStickyDepth, { passive: true });
   window.addEventListener('resize', updateStickyDepth, { passive: true });
 
-  document.querySelectorAll('.depth-segmented[role="radiogroup"]').forEach(function (group) {
+  document.querySelectorAll('[role="radiogroup"][aria-label="Reading depth"]').forEach(function (group) {
     var radios = Array.prototype.slice.call(group.querySelectorAll('.depth-opt[data-depth-choice]'));
     radios.forEach(function (btn) {
       btn.addEventListener('click', function () {
