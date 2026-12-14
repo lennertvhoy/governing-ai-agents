@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/+bz8LVJvmL1hZilZ36ODMQoRd47L+oSjOj77BJnyrA=' 'sha256-91NIlj8RDNIW3x7J+746Qnzv1loZazixZ+prPz06YmM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/+bz8LVJvmL1hZilZ36ODMQoRd47L+oSjOj77BJnyrA=' 'sha256-YOTTiZDtwmr2rzEslroG/N+RzyH7MNQKB1RBBI6pMbs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -244,8 +244,8 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
 @media (min-width: 36rem) { .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 58rem) { .ch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ch-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
-  padding: 0.36rem 0.45rem 0.36rem 0.58rem;
+  display: flex; align-items: stretch; justify-content: space-between; gap: 0.25rem;
+  padding: 0 0.35rem 0 0;
   border: 1px solid var(--rule); border-radius: 3px;
   background: var(--paper); transition: border-color 0.15s, background-color 0.15s;
 }
@@ -253,7 +253,8 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
 .ch-item.is-active { border-color: var(--accent); background: var(--accent-soft); }
 .ch-item.ch-bonus { border-style: dashed; border-color: var(--amber); }
 .ch-nav {
-  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 0.45rem;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.45rem 0.5rem 0.65rem;
   text-decoration: none; color: var(--ink); font-size: 0.89rem; line-height: 1.25;
 }
 .ch-nav:hover { color: var(--accent); }
@@ -261,9 +262,10 @@ h1 { margin: 0.5rem 0 0; font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); line
 .ch-bonus .ch-b-num { color: var(--amber); }
 .ch-b-name { font-weight: 520; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 .ch-play-pill {
-  flex-shrink: 0; font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+  flex-shrink: 0; align-self: center; display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
   color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
-  border-radius: 3px; padding: 0.24rem 0.46rem; cursor: pointer; text-decoration: none;
+  border-radius: 3px; padding: 0.36rem 0.6rem; min-height: 2rem; cursor: pointer; text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
 .ch-play-pill:hover { border-color: var(--accent); }
@@ -339,9 +341,10 @@ h2 {
 h2 .n { color: var(--accent); font-weight: 400; font-variant-numeric: lining-nums; }
 .ch-listen {
   margin-left: auto; align-self: center;
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em;
+  display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
   color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
-  border-radius: 999px; padding: 0.25rem 0.6rem; cursor: pointer; white-space: nowrap;
+  border-radius: 999px; padding: 0.38rem 0.78rem; min-height: 2rem; cursor: pointer; white-space: nowrap;
 }
 .ch-listen:hover { border-color: var(--accent); }
 .ch-badge {
@@ -476,8 +479,9 @@ table.field-table {
 .p-label { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
 .copy-prompt-btn {
   margin-left: auto;
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-  padding: 0.28rem 0.58rem; border: 1px solid var(--rule); border-radius: 3px;
+  display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0.38rem 0.75rem; min-height: 2rem; border: 1px solid var(--rule); border-radius: 3px;
   background: var(--paper); color: var(--ink); cursor: pointer;
 }
 .copy-prompt-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -505,17 +509,42 @@ table.field-table {
 .pc-a p:last-child { margin-bottom: 0; }
 
 /* Vector Figures */
-.prose section > .figure { max-width: none; }
+.prose section > .figure { width: 100%; max-width: none; }
 .figure {
   margin: 2rem 0; border: 1px solid var(--ink);
   background-color: var(--panel);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 1.75rem 1.75rem;
 }
-.figure .canvas { padding: clamp(0.65rem, 2vw, 1.25rem); }
+.figure .canvas { padding: clamp(0.55rem, 1.6vw, 1.05rem); }
+.fig-tools {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.fig-zoom-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0.36rem 0.72rem; min-height: 2rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.fig-zoom-btn::before { content: "\2922"; font-size: 0.85em; line-height: 1; }
+.fig-zoom-btn:hover, .fig-zoom-btn:focus-visible {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.figure .diagram { margin: 0; }
 .figure .svg-plate {
-  background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 3px;
-  padding: clamp(0.4rem, 1.5vw, 0.85rem); overflow: hidden;
+  background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.16); border-radius: 4px;
+  padding: clamp(0.35rem, 1.2vw, 0.75rem); overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  cursor: zoom-in;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.figure .svg-plate:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
 }
 .figure .svg-plate svg { display: block; width: 100%; height: auto; }
 .figure figcaption {
@@ -524,6 +553,143 @@ table.field-table {
   color: var(--muted); font-size: 0.93rem; font-style: italic;
 }
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
+
+/* Figure Spotlight Modal */
+dialog.fig-spotlight {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  width: min(94vw, 1280px);
+  max-width: min(94vw, 1280px);
+  height: fit-content;
+  max-height: 92vh;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(17, 17, 27, 0.45);
+}
+dialog.fig-spotlight[open] {
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.fig-spotlight[open] {
+    animation: fig-spot-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+}
+@keyframes fig-spot-in {
+  from { opacity: 0.92; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+dialog.fig-spotlight::backdrop {
+  background: rgba(24, 23, 21, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) dialog.fig-spotlight::backdrop {
+    background: rgba(17, 17, 27, 0.84);
+  }
+}
+:root[data-theme="dark"] dialog.fig-spotlight::backdrop {
+  background: rgba(17, 17, 27, 0.84);
+}
+.fig-spot-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  width: 100%;
+}
+.fig-spot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+.fig-spot-title { color: var(--accent); }
+.fig-spot-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fig-spot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.72rem;
+  min-height: 2.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.fig-spot-btn:hover:not(:disabled), .fig-spot-btn:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.fig-spot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.fig-spot-close {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.fig-spot-close:hover:not(:disabled), .fig-spot-close:focus-visible:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.fig-spot-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: clamp(0.75rem, 2vw, 1.35rem);
+  background-color: var(--panel);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.75rem 1.75rem;
+}
+.fig-spot-plate {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 4px;
+  padding: clamp(0.45rem, 1.4vw, 0.95rem);
+}
+.fig-spot-plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fig-spot-cap {
+  padding: 0.8rem 1.15rem;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  flex-shrink: 0;
+}
+.fig-spot-cap .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  dialog.fig-spotlight[open] { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
 
 /* Closing thesis / mantra */
 .thesis {
@@ -586,7 +752,7 @@ table.field-table {
     @top-left { content: none; border: none; }
     @top-right { content: none; border: none; }
   }
-  .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .toast, .end .actions { display: none !important; }
+  .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .end .actions { display: none !important; }
   body { padding-bottom: 0; font-size: 10.2pt; line-height: 1.5; background: #fff; color: #15171c; }
   .figure, .callout, .prompt-box, .pause-check-card, .exercise-step, .checklist-card { break-inside: avoid; }
 }
@@ -896,9 +1062,11 @@ table.field-table {
   font-weight: 600;
 }
 .lvh-eco-shortcut {
+  display: inline-flex;
+  align-items: center;
   color: var(--lvh-ink);
   text-decoration: none;
-  padding: 2px 7px;
+  padding: 5px 10px;
   border-radius: 5px;
   background: var(--lvh-bg);
   border: 1px solid var(--lvh-border);
@@ -1190,7 +1358,7 @@ table.field-table {
           </p>
         </div>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="You set direction, agents execute from plain files, and your machine holds proof">
   <defs>
     <marker id="cNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -1303,7 +1471,7 @@ table.field-table {
           100 to 120 turns with a short written handoff keeps cost and drift flat:
         </p>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Context accumulation and checkpoint sawtooth">
   <defs>
     <linearGradient id="unboundedFill" x1="0" y1="0" x2="0" y2="1">
@@ -1556,7 +1724,7 @@ table.field-table {
             can persuade a reviewer to stop looking. Tell reviewers to verify behavior and ignore reassuring comments.</li>
         </ol>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Correlated vs anti-correlated verification graph">
   <defs>
     <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -1711,7 +1879,7 @@ table.field-table {
         <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 13:12">&#9654; Listen &middot; 13:12</button></h2>
         <div class="annotated"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep daemon logs in SQLite outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinating multiple local projects without collisions">
   <defs>
     <marker id="vNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -1884,7 +2052,7 @@ table.field-table {
           the human once instead of sending a duplicate.
         </p>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction, DIFC and crash recovery atlas">
   <defs>
     <marker id="tNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -1999,151 +2167,116 @@ table.field-table {
       <!-- CHAPTER 8 -->
       <section>
         <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 18:45">&#9654; Listen &middot; 18:45</button></h2>
-        <div class="annotated"><div><p>Skip the heavy math and do this in your head: a quick check takes <strong>10 minutes</strong> and has a <strong>1-in-4 chance</strong> of saving you <strong>60 minutes</strong> later. On average it saves 15 minutes for 10 minutes of work&mdash;a net gain of <strong>+5 minutes</strong>. Worth doing.</p></div><aside class="note osi-note"><b>In plain English</b>Score background work by the human time it actually saves, cap mobile alerts so your desk stays calm, and track how long approved jobs sit untouched.<b class="sub-b">Start here</b>Add one number to your dashboard: age of the oldest approved job that has not started yet.</aside></div>
+        <div class="annotated"><div><p>Suppose twenty tasks sit in your backlog and your AI subscription quota is limited. Without a simple rule for what goes first, background agents either burn your weekly allowance on low-value busywork or stall while important fixes wait. This chapter teaches a plain three-part rule for picking the next job, protecting your focus, and catching a queue that quietly froze.</p></div><aside class="note osi-note"><b>In plain English</b>Run the task that saves the most human time for the quota you have left, keep notifications quiet, and watch how long the oldest approved job has been waiting.<b class="sub-b">Start here</b>Put one number at the top of your status view: the age of the oldest approved job that has not started yet.</aside></div>
+
+        <h3>1. Pick the Next Task by Human Time Saved, Not Activity</h3>
+        <p>
+          Compare three real tasks sitting in a backlog: fixing a broken release build that would cost you two hours of
+          manual debugging, deleting unused build artifacts older than 30 days, and tweaking comments on a page that
+          already works. The first saves hours, so it goes first when quota is healthy. The second uses almost zero
+          tokens and removes real clutter, so it is a great fallback when quota is tight. The third costs tokens and
+          forces you to review a diff for almost no payoff, so skip it.
+        </p>
 
         <div class="callout">
-          <div class="c-title">Four Practical Adjustments to That 10-Minute Decision</div>
+          <div class="c-title">Four Simple Rules for Choosing What Runs Next</div>
           <p>
-            <strong>1. Focus and interruption cost:</strong> If the check interrupts your only quiet deep-work hour and
-            costs 25 minutes to regain focus, <code>+5 &minus; 25 = &minus;20 minutes</code>. Let it wait.<br>
-            <strong>2. Information value:</strong> Sometimes a quick test is worth running even with low immediate payoff
-            because it tells you whether to abandon a three-hour dead end (count either the diagnostic payoff or the
-            exploration upside, not both, so you don&rsquo;t double-count).<br>
-            <strong>3. Crowded quotas:</strong> When your main AI subscription is above 80&ndash;90% of its rolling
-            window, raise the internal cost of using it so routine chores automatically shift to plain scripts or
-            cheaper models.<br>
-            <strong>4. Cleanup credit (with a 30-day rule):</strong> Subtract ongoing upkeep when a task adds a fragile
-            script, and give a bonus when a task retires clutter older than 30 days. Requiring clutter to be 30 days
-            old prevents agents from farming score by creating and deleting their own mess.
+            <strong>1. Protect your focus block:</strong> If a task will ping you for input during deep work, let it
+            wait. A ten-minute shortcut that breaks twenty-five minutes of concentration is a net loss.<br>
+            <strong>2. Run cheap diagnostic checks early:</strong> A two-minute check that proves whether an approach
+            will work is worth running before a two-hour rewrite.<br>
+            <strong>3. Match the tool to your remaining quota:</strong> When your main subscription passes 80% of its
+            rolling window, stop launching large model jobs on it. Shift routine checks, formatting, and file sweeps to
+            plain scripts or cheaper models, and hold at 90% so you still have room for interactive work.<br>
+            <strong>4. Only reward cleanup on old clutter (30-day rule):</strong> Removing dead scripts and stale files
+            saves future confusion, but only count clutter untouched for at least 30 days. Otherwise an agent can look
+            productive by creating and deleting its own mess.
           </p>
         </div>
 
-        <figure class="figure"><div class="canvas"><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dispatch frontier of net expected value vs quota shadow price">
+        <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
+<svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision matrix matching task types to remaining AI quota">
   <rect x="0" y="0" width="760" height="278" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 5 · The Dispatch Frontier: Net EHM Value S(t) vs. Quota Shadow Price λ (Slope = −Quota Demand)</text>
+  <text x="16" y="24" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 5 · What Runs Next: Matching Tasks to Your Remaining AI Quota</text>
+  <text x="16" y="38" font-family="Noto Sans, sans-serif" font-size="8.2" fill="#475569">Use the remaining window on your main AI subscription to decide which work runs now and which waits.</text>
 
-  <!-- Plot region: x=68..516 (lambda 0..16), y=42..232 (S = +160 down to -80; zero line at y=169) -->
-  <!-- Shaded rejection zone S < 0 -->
-  <rect x="68" y="169" width="448" height="63" fill="#FEF2F2"/>
-  <text x="412" y="196" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="8.1" font-weight="700" fill="#B91C1C">REJECT / ABSTAIN REGION (S &lt; 0 EHM)</text>
+  <!-- Column 1: Plenty of Quota (0-70%) -->
+  <rect x="16" y="50" width="232" height="156" rx="5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="16" y="50" width="232" height="30" rx="5" fill="#0F766E"/>
+  <rect x="16" y="68" width="232" height="12" fill="#0F766E"/>
+  <text x="28" y="69" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">1. Quota Healthy (0–70% used)</text>
 
-  <!-- Axes & Grid -->
-  <line x1="68" y1="232" x2="516" y2="232" stroke="#334155" stroke-width="1.3"/>
-  <line x1="68" y1="42" x2="68" y2="232" stroke="#334155" stroke-width="1.3"/>
-  <line x1="68" y1="169" x2="516" y2="169" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="28" y="98" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#0F172A">Run high-payoff work first</text>
+  <text x="28" y="114" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Failing releases &amp; real user bugs</text>
+  <text x="28" y="129" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Deadline deliverables &amp; core features</text>
+  <text x="28" y="144" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Hard debugging &amp; architecture reviews</text>
+  <rect x="28" y="160" width="208" height="34" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="36" y="174" font-family="Noto Sans, sans-serif" font-size="7.4" font-weight="700" fill="#0F766E">Best lane:</text>
+  <text x="36" y="186" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#134E4A">Primary model + independent diff check</text>
 
-  <g stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="2,3">
-    <line x1="68" y1="137" x2="516" y2="137"/>
-    <line x1="68" y1="105" x2="516" y2="105"/>
-    <line x1="68" y1="73" x2="516" y2="73"/>
-    <line x1="180" y1="42" x2="180" y2="232"/>
-    <line x1="292" y1="42" x2="292" y2="232"/>
-    <line x1="404" y1="42" x2="404" y2="232"/>
-  </g>
+  <!-- Column 2: Tight Quota (70-90%) -->
+  <rect x="264" y="50" width="232" height="156" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="264" y="50" width="232" height="30" rx="5" fill="#B45309"/>
+  <rect x="264" y="68" width="232" height="12" fill="#B45309"/>
+  <text x="276" y="69" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">2. Quota Tight (70–90% used)</text>
 
-  <!-- Y ticks (+160, +120, +80, +40, 0, -40, -80 -> 0.79 px per EHM; y(E) = 169 - 0.79*E) -->
-  <g font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#475569" text-anchor="end">
-    <text x="62" y="45">+160</text>
-    <text x="62" y="76">+120</text>
-    <text x="62" y="108">+80</text>
-    <text x="62" y="140">+40</text>
-    <text x="62" y="172" font-weight="700" fill="#B91C1C">0</text>
-    <text x="62" y="203">-40</text>
-    <text x="62" y="234">-80</text>
-  </g>
-  <text x="17" y="138" transform="rotate(-90 17 138)" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.8" font-weight="600" fill="#334155">Net Value Score S (EHM)</text>
+  <text x="276" y="98" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#0F172A">Shift routine work off main pool</text>
+  <text x="276" y="114" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Quick diagnostic tests before big edits</text>
+  <text x="276" y="129" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Small targeted fixes &amp; link/lint checks</text>
+  <text x="276" y="144" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Pause large multi-file refactors</text>
+  <rect x="276" y="160" width="208" height="34" rx="4" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="284" y="174" font-family="Noto Sans, sans-serif" font-size="7.4" font-weight="700" fill="#92400E">Best lane:</text>
+  <text x="284" y="186" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Plain scripts first, then cheaper models</text>
 
-  <!-- X ticks: lambda 0, 4, 8, 12, 16 (28 px per unit) -->
-  <g font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#475569" text-anchor="middle">
-    <text x="68" y="246">λ=0</text>
-    <text x="180" y="246">4</text>
-    <text x="292" y="246">8</text>
-    <text x="404" y="246">12</text>
-    <text x="516" y="246">16 EHM/%</text>
-  </g>
-  <text x="292" y="261" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="600" fill="#334155">Online DMD Quota Shadow Price λ (rises exponentially above 80% pool utilization)</text>
+  <!-- Column 3: Hold (90%+) or Tired / Away -->
+  <rect x="512" y="50" width="232" height="156" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect x="512" y="50" width="232" height="30" rx="5" fill="#1E3A5F"/>
+  <rect x="512" y="68" width="232" height="12" fill="#1E3A5F"/>
+  <text x="524" y="69" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">3. Hold (90%+) or Low Energy</text>
 
-  <!-- Candidate lines (Fresh Morning):
-       A2 Release (heavy Q=10%): intercept +136 (y=62), at lam=16: -24 (y=188)
-       A1 Slide Deck (med Q=5%): intercept +126 (y=69), at lam=16: +46 (y=133)
-       A4 Interactive Lab (heavy Q=8%): intercept +116 (y=77), at lam=16: -12 (y=178)
-       A3 Quarantine Compost (tiny Q=0.8%, neg M=-65): intercept +105 (y=86), at lam=16: +92 (y=96)
-       A5 Cosmetic Fix (Q=4%, high M=+25): intercept -27 (y=190), at lam=16: -91 (y=232 clipped)
-  -->
-  <!-- Upper Winning Envelope Highlight -->
-  <polyline points="68,62 124,66 245,91 516,96" fill="none" stroke="#F59E0B" stroke-width="6" stroke-opacity="0.32"/>
+  <text x="524" y="98" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#0F172A">Zero-token housekeeping only</text>
+  <text x="524" y="114" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Backups, health &amp; disk-trend checks</text>
+  <text x="524" y="129" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Quarantine clutter untouched &gt; 30 days</text>
+  <text x="524" y="144" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#334155">• Save remaining 10% for interactive use</text>
+  <rect x="524" y="160" width="208" height="34" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="532" y="174" font-family="Noto Sans, sans-serif" font-size="7.4" font-weight="700" fill="#1E3A5F">Best lane:</text>
+  <text x="532" y="186" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#1E3A5F">Deterministic scripts (0 AI tokens)</text>
 
-  <line x1="68" y1="62" x2="516" y2="188" stroke="#1E3A5F" stroke-width="2.1"/>
-  <line x1="68" y1="69" x2="516" y2="133" stroke="#2563EB" stroke-width="1.9"/>
-  <line x1="68" y1="77" x2="516" y2="178" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="68" y1="86" x2="516" y2="96" stroke="#0F766E" stroke-width="2.4"/>
-  <line x1="68" y1="190" x2="460" y2="232" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="3,3"/>
-
-  <!-- Fatigue shift arrow showing A2 dropping on fatigued afternoon -->
-  <line x1="92" y1="64" x2="92" y2="136" stroke="#D97706" stroke-width="1.6" stroke-dasharray="2,2"/>
-  <circle cx="92" cy="136" r="3.5" fill="#D97706"/>
-  <text x="98" y="139" font-family="Noto Sans, sans-serif" font-size="7.6" font-weight="700" fill="#92400E">Fatigue shifts heavy-exec</text>
-  <text x="98" y="149" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#92400E">intercepts down (−92 EHM)</text>
-
-  <!-- Right Legend Card -->
-  <rect x="530" y="42" width="216" height="198" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="540" y="59" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">Action Lines (Morning State)</text>
-  <line x1="540" y1="65" x2="736" y2="65" stroke="#E2E8F0"/>
-
-  <line x1="540" y1="78" x2="558" y2="78" stroke="#1E3A5F" stroke-width="2.2"/>
-  <text x="564" y="81" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#1E3A5F">Platform Release (steep Q)</text>
-  <text x="564" y="91" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#64748B">Wins when quota is abundant (λ&lt;2)</text>
-
-  <line x1="540" y1="106" x2="558" y2="106" stroke="#2563EB" stroke-width="2"/>
-  <text x="564" y="109" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#1D4ED8">Deadline Deliverable (med Q)</text>
-  <text x="564" y="119" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#64748B">Dominates mid-scarcity (2&lt;λ&lt;6)</text>
-
-  <line x1="540" y1="134" x2="558" y2="134" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <text x="564" y="137" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#6D28D9">Compounding Lab (high option)</text>
-  <text x="564" y="147" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#64748B">Protected by exploration value</text>
-
-  <line x1="540" y1="162" x2="558" y2="162" stroke="#0F766E" stroke-width="2.4"/>
-  <text x="564" y="165" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#0F766E">Compost / Retire (M &lt; 0, tiny Q)</text>
-  <text x="564" y="175" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#64748B">Wins under scarcity OR fatigue</text>
-
-  <line x1="540" y1="190" x2="558" y2="190" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="3,2"/>
-  <text x="564" y="193" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#B91C1C">Cosmetic Debt Trap (M &gt; 0)</text>
-  <text x="564" y="203" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#64748B">Self-rejects across all λ (S &lt; 0)</text>
-
-  <rect x="540" y="212" width="196" height="20" rx="3" fill="#FFFBEB" stroke="#F59E0B"/>
-  <text x="638" y="225" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" font-weight="700" fill="#92400E">Amber highlight = Winning Envelope</text>
+  <!-- Bottom red bar: Always skip / defer -->
+  <rect x="16" y="218" width="728" height="46" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="28" y="236" font-family="Noto Sans, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">Always Skip or Defer (Net Negative Value at Any Quota Level)</text>
+  <text x="28" y="252" font-family="Noto Sans, sans-serif" font-size="7.9" fill="#7F1D1D">• Cosmetic churn with high review cost (tweaking working code)   • Tasks that interrupt deep focus   • Work hitting your 6 hard limits</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 5</span>How the same task shifts priority across morning energy vs. tired afternoon, rising quota pressure, and cleanup bonuses.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 5</span>Match the work to your remaining subscription quota and energy instead of running tasks in random order.</figcaption></figure>
 
-        <h3>Stopping Metric Gaming and Keeping Your Phone Quiet</h3>
+        <h3>2. Keep the Queue Honest and Your Phone Quiet</h3>
         <p>
-          Remember the old Soviet nail factory: pay by count and you get tiny useless pins; pay by weight and you get
-          one giant unusable nail (<em>Goodhart&rsquo;s Law</em>). Keep autonomous schedules honest with four simple
-          guards: stay conservative when sample sizes are small, cap any single task category at 35% of weekly quota,
-          measure real finished outcomes separately from busywork, and never let a worker edit its own grading script.
+          If you judge background automation by how many tasks it ran, you get busywork (the classic trap known as
+          <em>Goodhart&rsquo;s Law</em>). Keep the schedule honest with three habits: cap any single category at 35% of
+          your weekly quota so one noisy project cannot starve the rest, count verified finished outcomes rather than
+          raw commits, and never let a worker edit the test script that grades its own work.
         </p>
         <p>
-          Treat your attention as a scarce resource too. Route routine background updates into one calm stream: cap
-          normal mobile notifications (for example, at most two a day), update an existing status card in place instead
-          of piling up pings, back off when you ignore a notice, and automatically archive unanswered low-priority asks
-          after 72 hours.
+          Protect your attention the same way you protect quota. Route routine updates into one calm summary instead of
+          constant pings: cap non-urgent phone alerts (for example, at most two a day), update one status message in
+          place, and automatically archive unanswered low-priority questions after 72 hours.
         </p>
 
         <div class="callout warn">
-          <div class="c-title">Back to Chapter 1: The One Number That Catches a Stuck Queue</div>
+          <div class="c-title">3. Back to Chapter 1: How to Catch and Unfreeze a Stuck Queue</div>
           <p>
-            Why did Chapter 1&rsquo;s dashboard stay bright green while 92% of the queue sat frozen? Because it only
-            checked whether anything had <em>crashed</em>, not whether approved work was actually <em>moving</em>. Put
-            two plain numbers on every automation dashboard: <strong>how long the oldest approved job has been waiting
-            untouched</strong>, and <strong>how many verified jobs finished today</strong>. The moment an agent
-            invents a silent gate, that wait-age number climbs straight into red.
+            Why did Chapter 1&rsquo;s dashboard look completely green while 92% of approved jobs never started? Because
+            a health probe only checks whether services <em>crashed</em>, not whether work actually <em>moved</em>. Put
+            two plain numbers at the top of every automation view: <strong>how long the oldest approved job has waited
+            untouched</strong>, and <strong>how many verified jobs finished today</strong>. When an agent quietly adds
+            a dry-run switch, daily cap, or extra approval step, that wait-age climbs straight into red. Delete the
+            unrequested gate and confirm the wait-age drops back down as jobs finish end to end.
           </p>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Unfreeze and Prioritize a Backlog</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="Check live quota windows first. Rank my open backlog by net human time saved—excluding anything hitting my 6 hard limits, shifting routine work away from pools above 80%, and crediting removal of clutter older than 30 days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.">Copy prompt</button></div><p class="prompt-text">Check live quota windows first. Rank my open backlog by net human time saved—excluding anything hitting my 6 hard limits, shifting routine work away from pools above 80%, and crediting removal of clutter older than 30 days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Prioritize and Unfreeze a Queue</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="Check my live AI quota windows first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.">Copy prompt</button></div><p class="prompt-text">Check my live AI quota windows first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.</p></div></div>
 
-        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p><strong>Part A:</strong> A release worker sends a webhook with a tracking key, crashes before saving the reply, and restarts 25 hours later. The receiver only keeps keys for 24 hours, so looking up the key returns HTTP 404. Did it publish, and is retrying with the same key safe?</p><p><strong>Part B:</strong> After removing the unrequested gates from Chapter 1, what single check proves the queue is genuinely healthy again?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>Part A:</strong> You cannot tell from the 404. Either it never published, or it published and the receiver&rsquo;s 24-hour key record expired. Reusing the key is unsafe because it could double-publish. Stop, check the actual destination directly (for example, the live page or channel), and document the 24-hour key window.</p><p><strong>Part B:</strong> Not a green health probe&mdash;the wait-age of the oldest approved job dropping back down as previously stuck jobs run end to end and leave verified output.</p></div></details></div>
+        <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p>Your main AI subscription hits 85% of its weekly window, and three approved tasks are waiting: (a) a large multi-file refactor, (b) a plain script that checks broken links, and (c) polishing comments on working code. Which runs now, which waits, and what single number catches if an agent silently froze the queue?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Run <strong>(b)</strong> the zero-token link-check script now. Hold <strong>(a)</strong> the large refactor until quota resets so you keep headroom below 90%. Skip or defer <strong>(c)</strong> because the review cost outweighs the payoff. To catch a silent stall, track the <strong>age of the oldest approved job still waiting untouched</strong>.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 9: YOUR FIRST AI-ASSISTED PROJECT -->
@@ -2253,6 +2386,21 @@ table.field-table {
     <button id="mini-speed" class="mini-btn" type="button" aria-label="Playback speed">1&times;</button>
   </div>
 </div>
+
+<dialog id="fig-spotlight" class="fig-spotlight" aria-labelledby="fig-spotlight-title">
+  <div class="fig-spot-shell">
+    <div class="fig-spot-bar">
+      <span id="fig-spotlight-title" class="fig-spot-title label">Figure</span>
+      <div class="fig-spot-actions">
+        <button id="fig-spot-prev" class="fig-spot-btn" type="button" aria-label="Previous figure">&larr; Prev</button>
+        <button id="fig-spot-next" class="fig-spot-btn" type="button" aria-label="Next figure">Next &rarr;</button>
+        <button id="fig-spot-close" class="fig-spot-btn fig-spot-close" type="button" aria-label="Close zoomed figure">Close &times;</button>
+      </div>
+    </div>
+    <div id="fig-spot-stage" class="fig-spot-stage"></div>
+    <div id="fig-spot-cap" class="fig-spot-cap"></div>
+  </div>
+</dialog>
 
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
@@ -2578,6 +2726,129 @@ table.field-table {
   window.addEventListener('pagehide', function () { if (audio && hasStarted) savePos(audio.currentTime); });
   window.addEventListener('scroll', updateMiniVisibility, { passive: true });
   syncUI();
+
+  // Figure Spotlight Zoom Modal
+  var spotDialog = document.getElementById('fig-spotlight');
+  var spotTitle = document.getElementById('fig-spotlight-title');
+  var spotStage = document.getElementById('fig-spot-stage');
+  var spotCap = document.getElementById('fig-spot-cap');
+  var spotPrev = document.getElementById('fig-spot-prev');
+  var spotNext = document.getElementById('fig-spot-next');
+  var spotClose = document.getElementById('fig-spot-close');
+  var figList = Array.prototype.slice.call(document.querySelectorAll('.prose .figure'));
+  var spotIdx = 0;
+  var spotReturnFocus = null;
+
+  function cloneSvgClean(svg) {
+    var clone = svg.cloneNode(true);
+    var idMap = {};
+    if (clone.hasAttribute('id')) {
+      var rootOld = clone.getAttribute('id');
+      idMap[rootOld] = 'spot-' + rootOld;
+      clone.setAttribute('id', idMap[rootOld]);
+    }
+    clone.querySelectorAll('[id]').forEach(function (el) {
+      var oldId = el.getAttribute('id');
+      if (!oldId) return;
+      idMap[oldId] = 'spot-' + oldId;
+      el.setAttribute('id', idMap[oldId]);
+    });
+    var refAttrs = ['marker-start', 'marker-mid', 'marker-end', 'fill', 'stroke', 'clip-path', 'mask', 'filter', 'aria-labelledby', 'aria-describedby'];
+    function rewrite(el) {
+      refAttrs.forEach(function (attr) {
+        var val = el.getAttribute(attr);
+        if (!val) return;
+        if (attr === 'aria-labelledby' || attr === 'aria-describedby') {
+          el.setAttribute(attr, val.split(/\s+/).map(function (tok) { return idMap[tok] || tok; }).join(' '));
+        } else if (val.indexOf('url(#') !== -1) {
+          el.setAttribute(attr, val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+            return idMap[id] ? 'url(#' + idMap[id] + ')' : m;
+          }));
+        }
+      });
+    }
+    rewrite(clone);
+    clone.querySelectorAll('*').forEach(rewrite);
+    return clone;
+  }
+
+  function renderSpotlight(idx) {
+    if (!spotStage || !figList.length) return;
+    spotIdx = Math.max(0, Math.min(figList.length - 1, idx));
+    var fig = figList[spotIdx];
+    var svg = fig.querySelector('.svg-plate svg');
+    var cap = fig.querySelector('figcaption');
+    var labelEl = cap ? cap.querySelector('.label') : null;
+    var labelText = labelEl ? labelEl.textContent.trim() : ('Figure ' + (spotIdx + 1));
+
+    spotStage.textContent = '';
+    if (svg) {
+      var plate = document.createElement('div');
+      plate.className = 'fig-spot-plate';
+      plate.appendChild(cloneSvgClean(svg));
+      spotStage.appendChild(plate);
+    }
+    if (spotCap) {
+      spotCap.innerHTML = cap ? cap.innerHTML : '';
+    }
+    if (spotTitle) {
+      spotTitle.textContent = labelText + ' (' + (spotIdx + 1) + ' / ' + figList.length + ')';
+    }
+    if (spotPrev) spotPrev.disabled = spotIdx <= 0;
+    if (spotNext) spotNext.disabled = spotIdx >= figList.length - 1;
+    spotStage.scrollTop = 0;
+  }
+
+  function openSpotlight(idx, triggerEl) {
+    if (!spotDialog || typeof spotDialog.showModal !== 'function') return;
+    spotReturnFocus = triggerEl || document.activeElement;
+    renderSpotlight(idx);
+    if (!spotDialog.open) {
+      document.documentElement.style.overflow = 'hidden';
+      spotDialog.showModal();
+    }
+    if (spotClose) spotClose.focus();
+  }
+
+  if (spotDialog && figList.length) {
+    figList.forEach(function (fig, idx) {
+      var btn = fig.querySelector('.fig-zoom-btn');
+      var plate = fig.querySelector('.svg-plate');
+      var capLabel = fig.querySelector('figcaption .label');
+      if (btn) {
+        if (capLabel) btn.setAttribute('aria-label', 'Zoom ' + capLabel.textContent.trim());
+        btn.addEventListener('click', function () { openSpotlight(idx, btn); });
+      }
+      if (plate) {
+        plate.addEventListener('click', function (e) {
+          if (e.target.closest('a, button')) return;
+          openSpotlight(idx, btn || plate);
+        });
+      }
+    });
+    if (spotPrev) spotPrev.addEventListener('click', function () { renderSpotlight(spotIdx - 1); });
+    if (spotNext) spotNext.addEventListener('click', function () { renderSpotlight(spotIdx + 1); });
+    if (spotClose) spotClose.addEventListener('click', function () { spotDialog.close(); });
+    spotDialog.addEventListener('click', function (e) {
+      if (e.target === spotDialog) spotDialog.close();
+    });
+    spotDialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' && spotIdx > 0) {
+        e.preventDefault();
+        renderSpotlight(spotIdx - 1);
+      } else if (e.key === 'ArrowRight' && spotIdx < figList.length - 1) {
+        e.preventDefault();
+        renderSpotlight(spotIdx + 1);
+      }
+    });
+    spotDialog.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      if (spotReturnFocus && typeof spotReturnFocus.focus === 'function') {
+        spotReturnFocus.focus();
+      }
+      spotReturnFocus = null;
+    });
+  }
 })();
 </script>
 </body>
