@@ -3,8 +3,9 @@
 Practical notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching passing tests that still miss bugs, separating work from personal data, and keeping background automation from quietly stalling.
 
 - **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/>
-- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (1.6 MiB)
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (2.0 MiB)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (23:55, 16.4 MiB, 9 embedded chapters with a full transcript on the web page)
+- **Prompt template index:** [55 copy-paste prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) (grouped by chapter, ready for any coding agent)
 
 ## Chapters
 
@@ -18,6 +19,7 @@ Practical notes from running coding agents daily on a Linux workstation: keeping
 - [7. Keeping Work and Personal Data Apart, and Avoiding Duplicate Sends](https://lennertvhoy.github.io/governing-ai-agents/#ch7) (`16:04`)
 - [8. Deciding What Runs Now, and Unfreezing the Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch8) (`18:45`)
 - [9. Your First AI-Assisted Project](https://lennertvhoy.github.io/governing-ai-agents/#ch9) (`21:22`)
+- [Prompt Template Index (55 templates)](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library)
 
 ## Self-contained build and licenses
 
