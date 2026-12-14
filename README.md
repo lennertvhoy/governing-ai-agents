@@ -2,8 +2,8 @@
 
 Practical notes from running coding agents daily on a Linux workstation: keeping project memory in plain files, catching passing tests that still miss bugs, separating work from personal data, and keeping background automation from quietly stalling.
 
-- **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/>
-- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (2.4 MiB)
+- **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/> (switchable reading depth: [Overview](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview), Practical default, or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) with Under the Hood technical notes)
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (2.7 MiB, includes Practical guide + all 7 Under the Hood panels)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (28:15, 19.4 MiB, 10 embedded chapters with a full transcript on the web page)
 - **Prompt template index:** [38 curated copy-paste prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) (grouped by chapter, plus [4 end-to-end chained prompt workflows](https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows))
 
