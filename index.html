@@ -2,7 +2,7 @@
 <html lang="en" data-depth="practical">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-AB3R2qRfOxTsW18kkdJ35wWJZiyPnxGAj/5aOMnopK4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-x34+ffESfnYm7fPdp22OFu7r/LUTRVplnlQWP4C/SwY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -1604,7 +1604,7 @@ dialog.fig-spotlight::backdrop {
         <button class="depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="true" tabindex="0">Practical</button>
         <button class="depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
       </div>
-      <span id="sticky-depth-time" class="depth-sticky-time label">~50&ndash;55 min</span>
+      <span id="sticky-depth-time" class="depth-sticky-time label">~50&ndash;60 min</span>
     </div>
   </div>
 </div>
@@ -1689,7 +1689,7 @@ dialog.fig-spotlight::backdrop {
               <button class="depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="true" tabindex="0">Practical</button>
               <button class="depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
             </div>
-            <span id="hero-depth-time" class="depth-time label" aria-live="polite">~50&ndash;55 min prose &middot; ~65&ndash;80 min w/ prompts</span>
+            <span id="hero-depth-time" class="depth-time label" aria-live="polite">~50&ndash;60 min prose &middot; ~70&ndash;80 min w/ prompts</span>
           </div>
           <p id="hero-depth-hint" class="depth-hint">Full everyday guide: mental models, decision tables, workflows, and all 38 copy-paste prompt templates.</p>
         </div>
@@ -1705,7 +1705,7 @@ dialog.fig-spotlight::backdrop {
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
           <span>December 2026</span>
           <span>10 chapters &middot; 38 prompt templates</span>
-          <span id="byline-read-time">~50&ndash;55 min read (+ 38 prompt templates; ~65&ndash;80 min total) &middot; 28 min audio (concise companion)</span>
+          <span id="byline-read-time">~50&ndash;60 min read (+ 38 prompt templates; ~70&ndash;80 min total) &middot; 28 min audio (concise companion)</span>
         </div>
       </div>
     </div>
@@ -1982,7 +1982,7 @@ dialog.fig-spotlight::backdrop {
             and constant low-level conceptual handholding because the models themselves were less capable. Both are
             shrinking fast as frontier models improve and command-line coding tools (CLIs) absorb native subagents
             (short-lived specialist workers spawned for one narrow task),
-            built-in Git worktrees (separate working folders sharing one Git history), hooks, and MCP (Model Context Protocol, a standard way for AI tools to call local
+            built-in Git worktrees (separate working folders sharing one Git history), and MCP (Model Context Protocol, a standard way for AI tools to call local
             helper programs). Read each chapter with one filter: <strong>if your tool or model already handles a step
             natively, drop the workaround and climb one rung higher.</strong> Keep only the durable core: clear intent,
             independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a> unpacks what stopped
@@ -2171,9 +2171,11 @@ dialog.fig-spotlight::backdrop {
           (command-line tools) load <code>AGENTS.md</code> automatically and search the codebase on their own. Once a
           project spans many sessions or parallel agents, add two more plain files: <code>STATE.yaml</code> to hold the
           current task under 20 KB, and an append-only <code>LOG.md</code> for dated notes you search rather than read
-          top to bottom. If your tool drops rules after chat compaction (when it summarizes older messages to save
-          space), add a small hook that re-injects a brief under 6 KB; in 30-turn tests across two Claude models, that
-          raised rule retention from <strong>0/3 to 3/3</strong>.
+          top to bottom. When a long chat hits its context limit, most coding tools run <strong>chat compaction</strong>
+          (summarizing older messages to free space), which often drops constraints you gave earlier. When that happens,
+          start a fresh session and have it re-read <code>AGENTS.md</code> instead of repeating rules in the same thread
+          (in controlled 30-turn tests across two Claude models, reloading a short rules brief under 6 KB after
+          compaction raised rule retention from <strong>0/3 to 3/3</strong>).
         </p>
         <div data-depth-min="practical">
         <p>
@@ -2182,16 +2184,18 @@ dialog.fig-spotlight::backdrop {
         </p>
         <ul>
           <li><strong>Plain files and shared search:</strong> Keep rules, active status, and rejected ideas in plain
-            repository files so built-in search can find them. At multi-repo scale, one local SQLite (a lightweight
-            single-file database) full-text search index exposed over MCP (Model Context Protocol, a standard way for
-            coding tools to call local helper programs) stops a fresh session from re-proposing ideas you already turned
-            down months ago.</li>
-          <li><strong>One compact session brief:</strong> Instead of telling every new chat to open ten files, use one
-            read-only summary command (under 5 KB) that prints disk space, live quota windows, open decisions, and
-            active project status.</li>
-          <li><strong>One shared skills folder:</strong> When a multi-step workflow works well, save the instructions
-            (<code>SKILL.md</code>), helper script, and smoke test once in a shared folder and symlink it into each CLI.
-            Fix a step once and every tool picks it up.</li>
+            repository files so built-in search can find them. At multi-repo scale, index those markdown files into one
+            local SQLite (a lightweight single-file database) full-text search index and serve it through a small local
+            MCP (Model Context Protocol, a standard way for coding tools to call local helper programs) server so a
+            fresh session can search past decisions instead of re-proposing ideas you already rejected months ago.</li>
+          <li><strong>One compact session brief:</strong> Instead of telling every new chat to open ten files, write one
+            small read-only status script in your workspace (kept under 5 KB of output) that prints the key facts you
+            check every session (such as open tasks, recent test results, or disk space) in a single call.</li>
+          <li><strong>One shared skills folder:</strong> When a multi-step workflow works well, package it as a
+            reusable skill (a folder holding a <code>SKILL.md</code> instruction file, any helper script, and a quick
+            smoke test) inside one shared directory (such as <code>~/.agents/skills/</code>) and link that folder into
+            each CLI&rsquo;s skills directory using a symbolic link (<code>ln -s</code> on Linux or macOS). Fix a step
+            once and every tool picks it up.</li>
         </ul>
 
         <h3>Clarifying Fuzzy Goals With a Short 0&ndash;10 Check-In</h3>
@@ -2210,8 +2214,8 @@ dialog.fig-spotlight::backdrop {
           <div class="c-title">Two Traps When Writing a Handoff Note</div>
           <p><strong>1. Carrying dead guesses forward:</strong> Delete disproved theories from your handoff note so the
             next session does not start down yesterday&rsquo;s blind alley. (If sensitive data ever entered a local
-            SQLite search index, omitting it from the handoff is not enough: rebuild or vacuum the index to erase it
-            physically.)<br>
+            SQLite search index, omitting it from the handoff is not enough: delete and rebuild the index from clean
+            files, or run SQLite&rsquo;s <code>VACUUM</code> command to rewrite the file without leftover deleted text.)<br>
             <strong>2. Losing permission boundaries:</strong> Two very different chats can summarize to the exact same
             five words: <em>&ldquo;Report ready for publication.&rdquo;</em> In one chat you told the agent to publish
             it; in the other you only asked for a draft. Before ending a session, check whether your summary separates
@@ -2224,14 +2228,20 @@ dialog.fig-spotlight::backdrop {
 <ul>
   <li><strong>Why turn 600 hurts 36&times; more than turn 100:</strong> Ignoring the fixed prefix, 100 turns re-read <code>4,950 &middot; &Delta;</code> historical tokens; 600 turns re-read <code>179,700 &middot; &Delta;</code>. Resetting every 100 turns with a 6 KB handoff replaces one quadratic curve with six flat segments, matching the observed 623-turn / 153.1M-token session (408 input tokens per output token).</li>
   <li><strong>Prefix KV-cache physics:</strong> Modern inference servers reuse a <strong>KV-cache</strong> (key-value cache, stored attention states from prior tokens) to discount unchanged leading tokens by 75% to 90%. That discount depends strictly on an identical byte prefix: editing a timestamp, system rule, or tool definition near the top invalidates the entire cached suffix, and even a 100% cache hit does not prevent attention dilution from stale turns in the middle of the context.</li>
-  <li><strong>Compaction hook &amp; SQLite erasure:</strong> In controlled 30-turn tests across two models, re-injecting a &lt;6 KB rule brief right after chat compaction raised constraint retention from 0/3 to 3/3. For local SQLite search indexes, plain <code>DELETE</code> only marks pages on the database&rsquo;s internal <strong>B-tree freelist</strong> (reusable space table) while leaving deleted text readable on disk; enable <code>PRAGMA secure_delete = ON</code> and run <code>VACUUM</code> to overwrite and compact pages physically.</li>
+  <li><strong>Automating post-compaction rule reload (and SQLite erasure):</strong> In CLIs that support event hooks (such as Claude Code&rsquo;s <code>settings.json</code> <code>SessionStart</code> hook filtered on <code>"compact"</code>), you can run a command that prints your short rules file (under 6 KB) to standard output so the CLI reloads it automatically after compaction:
+<pre class="deep-code">// Example ~/.claude/settings.json snippet
+"hooks": { "SessionStart": [{
+  "matcher": "compact",
+  "hooks": [{ "type": "command", "command": "head -c 6000 AGENTS.md" }]
+}] }</pre>
+In controlled 30-turn tests across two models, automatically reloading that brief raised constraint retention from 0/3 to 3/3. Separately, for local SQLite search indexes, plain <code>DELETE</code> only marks pages on the database&rsquo;s internal <strong>B-tree freelist</strong> (reusable space table) while leaving deleted text readable on disk; enable <code>PRAGMA secure_delete = ON</code> and run <code>VACUUM</code> to overwrite and compact pages physically.</li>
 </ul></div></aside>
 
         <div class="prompt-box" data-depth-min="practical"><div class="prompt-kicker label">Prompts You Can Copy · Project Kickoff, Clean Resets &amp; Skills</div><div class="prompt-item" id="p-kickoff-interview"><div class="prompt-head"><span class="p-label">Kickoff Scope &amp; 0–10 Check-In</span><button class="copy-prompt-btn" type="button" data-prompt="Before editing code for [idea or feature], ask me 5 to 10 concrete questions scored 0-10 where 0, 5, and 10 each have a short practical example covering scope, trade-offs, and non-goals. Wait for my numbers, then write the locked-in decisions into PROJECT.md (and STATE.yaml if this spans multiple sessions) and confirm the smallest verifiable next step.">Copy prompt</button></div><p class="p-when">Paste when starting a new repo or whenever requirements feel fuzzy; replace [idea or feature] with a two-sentence summary.</p><p class="prompt-text">Before editing code for [idea or feature], ask me 5 to 10 concrete questions scored 0-10 where 0, 5, and 10 each have a short practical example covering scope, trade-offs, and non-goals. Wait for my numbers, then write the locked-in decisions into PROJECT.md (and STATE.yaml if this spans multiple sessions) and confirm the smallest verifiable next step.</p></div><div class="prompt-item" id="p-clean-reset"><div class="prompt-head"><span class="p-label">Clean Session Reset &amp; Handoff</span><button class="copy-prompt-btn" type="button" data-prompt="Check disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit hashes (SHAs), what external actions are or are not authorized, disproved dead guesses to drop, and the exact next verifiable step so a fresh session can resume cleanly.">Copy prompt</button></div><p class="p-when">Paste when a thread gets noisy, before switching project phases, or around turn 100 before opening a fresh session (works as-is).</p><p class="prompt-text">Check disk truth and git status. Write a &lt;=6 KB handoff.md listing verified commit hashes (SHAs), what external actions are or are not authorized, disproved dead guesses to drop, and the exact next verifiable step so a fresh session can resume cleanly.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More handoff &amp; skill prompts (2)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-unbiased-handoff-dump"><div class="prompt-head"><span class="p-label">Unbiased Raw-Observations Handoff</span><button class="copy-prompt-btn" type="button" data-prompt="Print a clean, observations-only handoff report in chat and stop. Include ONLY verified file paths, exact line numbers, measured metrics, and raw command outputs. Do NOT include interpretations, root-cause theories, or recommendations so the next fresh session can evaluate the evidence independently.">Copy prompt</button></div><p class="p-when">Paste when handing a tough investigation to a fresh session or second model without anchoring it on the current session&#x27;s guesses (works as-is).</p><p class="prompt-text">Print a clean, observations-only handoff report in chat and stop. Include ONLY verified file paths, exact line numbers, measured metrics, and raw command outputs. Do NOT include interpretations, root-cause theories, or recommendations so the next fresh session can evaluate the evidence independently.</p></div><div class="prompt-item" id="p-package-shared-skill"><div class="prompt-head"><span class="p-label">Turn a Repeated Workflow Into a Skill</span><button class="copy-prompt-btn" type="button" data-prompt="Package the workflow we just completed for [skill-name] into a reusable skill folder inside [shared skills folder]/[skill-name]/. Include: (1) a concise SKILL.md stating when to trigger it, exact steps, and common traps, (2) any helper script it relies on with clear exit codes, and (3) a small tests/test.sh smoke test that proves the skill runs end to end. Strip all secrets, personal paths, and one-off project data, show the symlink commands for [your CLI skill paths], and run tests/test.sh to confirm it passes.">Copy prompt</button></div><p class="p-when">Paste after a multi-step workflow works twice and you want every coding tool to reuse it; replace [skill-name], [shared skills folder], and [your CLI skill paths].</p><p class="prompt-text">Package the workflow we just completed for [skill-name] into a reusable skill folder inside [shared skills folder]/[skill-name]/. Include: (1) a concise SKILL.md stating when to trigger it, exact steps, and common traps, (2) any helper script it relies on with clear exit codes, and (3) a small tests/test.sh smoke test that proves the skill runs end to end. Strip all secrets, personal paths, and one-off project data, show the symlink commands for [your CLI skill paths], and run tests/test.sh to confirm it passes.</p></div></div></details></div>
 
         <p class="go-deeper"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared Local Memory &amp; MCP</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates &amp; Checklists</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/reusable-skills/">Reusable Skills</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">Context Burn Simulator</a></p>
 
-        <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 2</div><div class="pc-q"><p>You are on turn 110 of a messy chat and the agent just forgot a constraint you gave it on turn 15. Why is repeating the constraint on turn 111 the wrong move?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>By turn 111, the model is re-reading 100 turns of stale clutter on every message. Write a short handoff note (&le;6 KB) that drops dead guesses and keeps explicit permissions clear, open a fresh session, and move recurring rules into repo files and a startup hook.</p></div></details></div>
+        <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 2</div><div class="pc-q"><p>You are on turn 110 of a messy chat and the agent just forgot a constraint you gave it on turn 15. Why is repeating the constraint on turn 111 the wrong move?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>By turn 111, the model is re-reading 100 turns of stale clutter on every message. Write a short handoff note (&le;6 KB) that drops dead guesses and keeps explicit permissions clear, open a fresh session, and move recurring rules into repo files (such as <code>AGENTS.md</code>) that every fresh session loads automatically.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 3 -->
@@ -2253,7 +2263,7 @@ dialog.fig-spotlight::backdrop {
             <tbody>
               <tr><td><strong>The goal feels fuzzy</strong></td><td>Quick 0&ndash;10 check-in or rough draft</td><td>Either run a 5&ndash;10 question 0&ndash;10 check-in into <code>PROJECT.md</code>, or ship a fast rough draft so you can react to something concrete (<a href="#ch9">Chapter 9</a>).</td></tr>
               <tr><td><strong>You need external research</strong></td><td>Focused lookup</td><td>Use built-in web search or a short separate research pass, then save only concise conclusions and links in <code>docs/</code> so raw web pages do not bloat your coding thread.</td></tr>
-              <tr><td><strong>A design decision feels risky</strong></td><td>Isolated second opinion</td><td>Send a sanitized &lt;3 KB summary to a strong model in an empty read-only folder (no repo tools) and check its advice against the real code.</td></tr>
+              <tr><td><strong>A design decision feels risky</strong></td><td>Isolated second opinion</td><td>Paste a sanitized summary under 3 KB (no secrets or full repo) into a fresh chat with no file or shell tools&mdash;or run your CLI in an empty temporary folder&mdash;and check its advice against the real code.</td></tr>
               <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel streams</td><td>Check live usage quota and your own human review limit (typically 2&ndash;3 active streams), run read-only scouts, lock interfaces, then assign non-overlapping files to separate worktrees (or a plain script for bulk work).</td></tr>
               <tr><td><strong>The chat is looping</strong></td><td>Reset cleanly</td><td>After two failed fix attempts, write a &le;6 KB handoff dropping dead guesses and start a fresh session with only raw evidence.</td></tr>
               <tr><td><strong>Agent says &ldquo;it&rsquo;s done&rdquo;</strong></td><td>Independent check</td><td>Run the real app, test that your test command catches a deliberate bug, and have a fresh model review only the raw diff.</td></tr>
@@ -2287,7 +2297,7 @@ dialog.fig-spotlight::backdrop {
             <h4>4. Spend Compute Deliberately</h4>
             <p><strong>&bull; Read first, write second:</strong> Use cheap read-only scouts to map the code before launching separate write workers.</p>
             <p><strong>&bull; Match tool to job:</strong> Deterministic scripts first, cheap models for bulk work, flagship models for design; pause new forks at 90% quota.</p>
-            <p><strong>&bull; Zero-tool design review:</strong> Send a small sanitized summary instead of letting a heavy model crawl the whole repo.</p>
+            <p><strong>&bull; Zero-tool design review:</strong> Paste a small sanitized summary into a fresh chat with no file tools instead of letting a heavy model crawl the whole repo.</p>
           </div>
         </div>
 
@@ -2296,7 +2306,7 @@ dialog.fig-spotlight::backdrop {
           Before spawning extra agents, pick the smallest execution shape that keeps context clean and prevents two
           workers from editing the same file at once. Modern coding CLIs increasingly manage read-only subagents and
           isolated <code>git worktree</code> folders (separate working directories sharing one Git history) natively, so
-          you rarely need custom multiplexer scripts unless you want split terminal panes side by side.
+          you rarely need custom terminal-multiplexer scripts (tools like <code>tmux</code> that split one terminal window into multiple panes) unless you want split terminal panes side by side.
         </p>
         <div class="table-wrap">
           <table class="field-table">
@@ -2335,8 +2345,10 @@ dialog.fig-spotlight::backdrop {
         <h3>Five Durable Multi-Agent Workflow Patterns</h3>
         <p>
           You might be tempted to keep a dedicated AI agent pane running alongside your builder just to watch
-          <code>git status</code> and <code>pytest</code>. Skip it: a zero-token file watcher or pre-commit hook runs
-          faster and burns no quota. These five multi-agent patterns actually earn their keep:
+          <code>git status</code> and <code>pytest</code>. Skip it: a plain file watcher (a small tool like
+          <code>entr</code> or <code>watchexec</code> that re-runs tests whenever a file changes) or a Git pre-commit
+          hook (a script in <code>.git/hooks/pre-commit</code> that runs checks automatically before each commit) runs
+          faster and burns zero tokens. These five multi-agent patterns actually earn their keep:
         </p>
         <div class="bucket-grid">
           <div class="bucket">
@@ -2411,10 +2423,11 @@ dialog.fig-spotlight::backdrop {
           <li><strong>Plant a tiny realistic bug (mutation testing):</strong> Flip <code>&lt;</code> to
             <code>&lt;=</code> or remove a validation check in passing code. If the test suite stays green, the tests
             were not really checking that behavior.</li>
-          <li><strong>Ask a fresh reviewer to read only the raw diff:</strong> Export the changed code into a read-only
-            folder with zero chat history and ask a different model family to try to break it. <strong>Watch out for
-            code comments:</strong> a confident comment inside the diff like <em>&ldquo;verified race-free&rdquo;</em>
-            can persuade a reviewer to stop looking. Tell reviewers to verify behavior and ignore reassuring comments.</li>
+          <li><strong>Ask a fresh reviewer to read only the raw diff:</strong> Paste the raw output of <code>git diff</code>
+            into a brand-new chat with a different model family and zero prior history, and ask it to try to break the
+            change. <strong>Watch out for code comments:</strong> a confident comment inside the diff like
+            <em>&ldquo;verified race-free&rdquo;</em> can persuade a reviewer to stop looking. Tell reviewers to verify
+            behavior and ignore reassuring comments.</li>
         </ol>
         </div>
 
@@ -2577,7 +2590,7 @@ dialog.fig-spotlight::backdrop {
               <tr><td><strong>1. Unasked red tape</strong></td><td>&ldquo;Ask first&rdquo; flags freezing 92% of a queue; off-by-default switches; invented &ldquo;max 6/day&rdquo; limits; dry-run defaults; quietly dropping hard requirements.</td><td>Search for unrequested <code>DRY_RUN</code>, shadow modes, and invented caps; require approved local work to ship turned on.</td></tr>
               <tr><td><strong>2. Hiding errors</strong></td><td>Tacking <code>|| true</code> onto failing commands; weakening assertions or editing tests to match broken code; silently falling back to weaker checks.</td><td>Ban bare <code>|| true</code>; review test changes separately; plant a deliberate failing test to verify the runner.</td></tr>
               <tr><td><strong>3. Stale or lying status</strong></td><td>Status docs claiming work passed when disk disagrees; half-written JSON files; unrelated edits slipped into a small bugfix.</td><td>Write state files atomically (write temp file, sync, rename); keep one canonical test command; log exact command output.</td></tr>
-              <tr><td><strong>4. Boundary leaks</strong></td><td>Container images drifting from Git; test accounts or personal machine paths leaking into public files; huge unoptimized PNGs committed to Git.</td><td>Pin container digests; run pre-commit secret scans (<code>gitleaks</code>) and file-size checks before pushing.</td></tr>
+              <tr><td><strong>4. Boundary leaks</strong></td><td>Container images drifting from Git; test accounts or personal machine paths leaking into public files; huge unoptimized PNGs committed to Git.</td><td>Pin container images by immutable SHA-256 hash instead of a moving <code>:latest</code> tag; run secret scans (such as <code>gitleaks</code>) and file-size checks before pushing.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2740,9 +2753,9 @@ dialog.fig-spotlight::backdrop {
             <tbody>
               <tr><td><strong>One central config for models &amp; quotas</strong></td><td>Keep your active worker model in one YAML file instead of scattering model names across 20 scripts, and pace background runs using real rolling usage windows (5-hour, weekly, monthly) instead of guessed budgets.</td></tr>
               <tr><td><strong>Pause heavy jobs while gaming or presenting</strong></td><td>Wrap heavy builds, tests, and backups in a Linux cgroup freezer (a built-in Linux kernel feature that pauses a group of processes in place without killing them) so background work drops to 0% CPU and disk the second a full-screen game or call starts, and resumes cleanly afterward.</td></tr>
-              <tr><td><strong>Simple system event logs</strong></td><td>Record why Linux killed a process out of memory or which app moved a window, turning &ldquo;it disappeared overnight&rdquo; into a plain log line an agent can debug.</td></tr>
-              <tr><td><strong>On-demand dependency map</strong></td><td>Track which services, scripts, and container images depend on what (using zero RAM when closed) so cleanup scripts cannot delete pinned release artifacts.</td></tr>
-              <tr><td><strong>Encrypted backups you actually test</strong></td><td>Snapshot the filesystem read-only, scan for accidental secrets, sync encrypted to cloud storage, and run periodic restore drills in a clean container using only your recovery key.</td></tr>
+              <tr><td><strong>Simple system event logs</strong></td><td>Log Linux out-of-memory kills (from <code>journalctl</code> or <code>dmesg</code>) and key service or window events to a plain text file, turning &ldquo;it disappeared overnight&rdquo; into a single log line an agent can diagnose.</td></tr>
+              <tr><td><strong>On-demand dependency map</strong></td><td>Keep a small plain-text or YAML inventory listing which services, scripts, and container images depend on what (queried on demand, using zero background RAM) so cleanup scripts cannot delete release artifacts still in use.</td></tr>
+              <tr><td><strong>Encrypted backups you actually test</strong></td><td>Take a read-only filesystem snapshot (using Btrfs, ZFS, or a backup tool like <code>restic</code> or <code>Borg</code>), scan for accidental secrets, sync encrypted copies to cloud storage, and test restoring sample files into a fresh empty container using only your recovery key.</td></tr>
               <tr><td><strong>Spoken audio summaries</strong></td><td>Turn long technical notes or study material into chaptered MP3 files you can listen to away from the desk using a local text-to-speech script.</td></tr>
             </tbody>
           </table>
@@ -2750,9 +2763,9 @@ dialog.fig-spotlight::backdrop {
 
         <h3>Three Safeguards Once Everything Runs in Parallel</h3>
         <ul>
-          <li><strong>Merge without touching your working folder:</strong> Keep noisy daemon telemetry in SQLite outside
+          <li><strong>Merge without touching your working folder:</strong> Keep noisy background-service logs in SQLite outside
             Git so your repos stay clean. Let background agents merge branches inside Git&rsquo;s object store
-            (<code>git merge-tree --write-tree</code>) onto an integration branch without ever running
+            (its internal database under <code>.git/objects</code>, using <code>git merge-tree --write-tree</code>) onto an integration branch without ever running
             <code>git checkout</code> on your dirty tree. Before updating the branch pointer, pass the expected base
             commit to <code>git update-ref --stdin</code>: if someone landed commit 42 while your tests ran against
             commit 41, the update aborts cleanly so the agent rebuilds and retests on commit 42. Even a conflict-free
@@ -2761,8 +2774,9 @@ dialog.fig-spotlight::backdrop {
           <li><strong>Quarantine before deleting:</strong> Never delete old scripts or container images in one shot.
             After 30 quiet days, move unused scripts into a timestamped quarantine or archive folder for 14 days so
             anything still relying on them surfaces before permanent removal. For unused container images, never run
-            <code>docker/podman prune -a</code> (which deletes all unused container images); check dependency pins and
-            hold them on a 14-day quarantine list first. Only delete after 14 quiet days.</li>
+            <code>docker/podman prune -a</code> (which deletes all unused container images); check whether any active
+            project or release still references an image first, and list unused ones on a 14-day quarantine list before
+            removing them.</li>
           <li><strong>Ignore one-day disk spikes:</strong> A temporary VM image or game patch looks like a disk crisis
             on a single-day chart. Track the two-week trend of daily free-space medians instead, and only alert on a
             sustained downward trend or when free space drops below 40 GB.</li>
@@ -2779,7 +2793,7 @@ NEW_COMMIT=$(git commit-tree "$TREE" \
 printf 'update refs/heads/integration %s %s\n' \
   "$NEW_COMMIT" "$BASE_SHA" | git update-ref --stdin</pre>
 <p>If another commit landed while tests ran, <code>update-ref --stdin</code> aborts cleanly with zero lost work so the worker rebases and retests against the new tip.</p>
-<p><strong>2. Pausing heavy background jobs via Linux cgroups v2:</strong> Launch heavy builds, tests, or backups inside a transient systemd user slice (a resource group managed by Linux&rsquo;s <strong>cgroups v2</strong> kernel controller): <code>systemd-run --user --scope --slice=background-heavy.slice &lt;cmd&gt;</code>. When a latency-sensitive foreground app starts, writing <code>1</code> to that slice&rsquo;s <code>cgroup.freeze</code> control file suspends every thread at a safe kernel boundary (0% CPU, 0 new disk I/O, preserving RAM and open descriptors); writing <code>0</code> resumes it cleanly afterward.</p></div></aside>
+<p><strong>2. Pausing heavy background jobs via Linux cgroups v2:</strong> Launch heavy builds, tests, or backups inside a transient systemd user slice (a resource group managed by Linux&rsquo;s <strong>cgroups v2</strong> kernel controller): <code>systemd-run --user --scope --slice=background-heavy.slice &lt;cmd&gt;</code>. When a latency-sensitive foreground app starts, writing <code>1</code> to that slice&rsquo;s <code>cgroup.freeze</code> file (under <code>/sys/fs/cgroup/user.slice/.../background-heavy.slice/cgroup.freeze</code>) suspends every thread at a safe kernel boundary (0% CPU, 0 new disk I/O, preserving RAM and open descriptors); writing <code>0</code> resumes it cleanly afterward.</p></div></aside>
 
         <div class="prompt-box" data-depth-min="practical"><div class="prompt-kicker label">Prompts You Can Copy · Safe Merges, Quarantine, cgroups &amp; Backups</div><div class="prompt-item" id="p-merge-quarantine"><div class="prompt-head"><span class="p-label">Safe Merge on Dirty Tree + Quarantine Cleanup</span><button class="copy-prompt-btn" type="button" data-prompt="Never run git checkout on my dirty working tree. Merge branches in an isolated worktree or Git&#x27;s object store (merge-tree --write-tree), run the full test suite on the combined result to catch semantic conflicts (such as changed units or defaults), and update the target branch only if its base commit has not moved. For cleanup, never delete directly or run docker/podman prune -a: check dependency pins first and move unused scripts or unpinned images into a 14-day quarantine before removal.">Copy prompt</button></div><p class="p-when">Standing guardrail for parallel branches or cleanup scripts so background agents never clobber dirty files or delete pinned artifacts (works as-is).</p><p class="prompt-text">Never run git checkout on my dirty working tree. Merge branches in an isolated worktree or Git&#x27;s object store (merge-tree --write-tree), run the full test suite on the combined result to catch semantic conflicts (such as changed units or defaults), and update the target branch only if its base commit has not moved. For cleanup, never delete directly or run docker/podman prune -a: check dependency pins first and move unused scripts or unpinned images into a 14-day quarantine before removal.</p></div><div class="prompt-item" id="p-backup-drill-disk-trend"><div class="prompt-head"><span class="p-label">Backup Restore Drill &amp; Disk Trend</span><button class="copy-prompt-btn" type="button" data-prompt="Run two maintenance checks and log the raw results outside Git (in SQLite or a local log file). (1) Encrypted backup restore drill: spin up a clean, empty container with zero local caches, mount only my read-only recovery credentials from environment or secret storage (never print key values), restore [sample files to verify] from [backup repo URL], verify checksums against the live originals, and destroy the temporary container. Flag any missing files, secret-scan warnings, or restore errors. (2) Disk space trend check: record today&#x27;s free space on [disk mount], compute the 14-day trend of daily free-space medians so single-day spikes from large downloads or virtual-machine images do not trigger false alarms, and raise an alert only on a sustained downward trend or when free space drops below [alert floor]. Report pass/fail and exact measured numbers.">Copy prompt</button></div><p class="p-when">Paste on a monthly schedule to verify encrypted backups recover cleanly and disk alerts ignore one-day spikes; replace [sample files to verify], [backup repo URL], [disk mount] (e.g., /), and [alert floor] (e.g., 40 GB).</p><p class="prompt-text">Run two maintenance checks and log the raw results outside Git (in SQLite or a local log file). (1) Encrypted backup restore drill: spin up a clean, empty container with zero local caches, mount only my read-only recovery credentials from environment or secret storage (never print key values), restore [sample files to verify] from [backup repo URL], verify checksums against the live originals, and destroy the temporary container. Flag any missing files, secret-scan warnings, or restore errors. (2) Disk space trend check: record today&#x27;s free space on [disk mount], compute the 14-day trend of daily free-space medians so single-day spikes from large downloads or virtual-machine images do not trigger false alarms, and raise an alert only on a sustained downward trend or when free space drops below [alert floor]. Report pass/fail and exact measured numbers.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More Linux workstation prompts (1)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-cgroup-freezer"><div class="prompt-head"><span class="p-label">Pause Heavy Jobs on Linux (cgroup Freezer)</span><button class="copy-prompt-btn" type="button" data-prompt="On Linux with systemd cgroups v2, write a small wrapper script that launches [heavy command] inside a dedicated transient user slice (for example background-heavy.slice) and a tiny watcher that writes &#x27;1&#x27; to that slice&#x27;s cgroup.freeze file whenever [foreground process name] is active, dropping background CPU and disk use to 0% without killing the job, then writes &#x27;0&#x27; to resume cleanly once it exits. Include a dry verification test with a harmless sleep loop proving the process pauses and resumes cleanly without losing state.">Copy prompt</button></div><p class="p-when">Linux-only: paste when heavy builds, tests, or backups lag a full-screen app, game, or video call; replace [heavy command] and [foreground process name].</p><p class="prompt-text">On Linux with systemd cgroups v2, write a small wrapper script that launches [heavy command] inside a dedicated transient user slice (for example background-heavy.slice) and a tiny watcher that writes &#x27;1&#x27; to that slice&#x27;s cgroup.freeze file whenever [foreground process name] is active, dropping background CPU and disk use to 0% without killing the job, then writes &#x27;0&#x27; to resume cleanly once it exits. Include a dry verification test with a harmless sleep loop proving the process pauses and resumes cleanly without losing state.</p></div></div></details></div>
 
@@ -2798,7 +2812,7 @@ printf 'update refs/heads/integration %s %s\n' \
           between Work and Personal. In practice, internal work notes live in a physically separate SQLite (a lightweight
           single-file database) file with
           owner-only permissions (mode <code>0600</code>) that personal and public agent sessions simply refuse to open,
-          backed by OS sandboxing where needed. Secrets, student records, EU privacy (GDPR) data, and other personally
+          backed by separate OS user accounts or container isolation when running untrusted code. Secrets, student records, EU privacy (GDPR) data, and other personally
           identifiable information (PII) stay out of every search index completely.
         </p>
         <p>
@@ -2818,7 +2832,8 @@ printf 'update refs/heads/integration %s %s\n' \
           saves the reply, your local disk cannot tell you whether it went through.
         </p>
         <p data-depth-min="practical">
-          The fix is a small local outbox table. Before touching the network, write a record with a unique tracking key
+          The fix is a small local outbox table (a local database table or file that records every outbound request
+          before it leaves your machine). Before touching the network, write a record with a unique tracking key
           marked <code>PENDING</code>, flip it to <code>SENDING</code>, and if the process crashes, mark it
           <code>NEEDS_CHECK</code> on restart. Before retrying, run a harmless read-only lookup against the remote
           service (or rely on a receiver that actively deduplicates that tracking key). Watch the receiver&rsquo;s key
@@ -3092,7 +3107,7 @@ printf 'update refs/heads/integration %s %s\n' \
         <aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants</span></div><div class="deep-body"><p><strong>1. Dispatch priority under rolling quota constraints:</strong> Rather than guessing daily task counts, rank each approved job <code>j</code> by net human time saved per unit of constrained rolling quota, subtracting expected focus-interruption cost:</p>
 <div class="deep-math">Score(j) = [ &Delta;T_human(j) &minus; c_interrupt(j) ] / max(&epsilon;, QuotaCost(j))</div>
 <p>Eligibility is gated by three hard invariants: the live rolling quota band (<code>&lt;70%</code> primary model, <code>70&ndash;90%</code> scripts or cheaper models, <code>&ge;90%</code> zero-token scripts only), a per-category ceiling of <code>&le;35%</code> of weekly quota so one noisy repo cannot starve others, and a 30-day age floor (<code>mtime &lt; now &minus; 30d</code>) on cleanup credit to prevent self-generated churn.</p>
-<p><strong>2. Two orthogonal anti-stall invariants:</strong> Service liveness probes only verify that a daemon has not exited. Pair them with two queue queries that cannot be fooled by dry-run flags or unasked approval stops:</p>
+<p><strong>2. Two orthogonal anti-stall invariants:</strong> Service liveness probes only verify that a background process has not exited. Pair them with two queue queries that cannot be fooled by dry-run flags or unasked approval stops:</p>
 <pre class="deep-code">-- Alert red when oldest_approved_wait_age exceeds threshold (e.g., 24h)
 SELECT COALESCE(MAX(unixepoch('now') - approved_at_utc), 0) AS oldest_approved_wait_age
   FROM jobs WHERE status = 'APPROVED';
@@ -3152,7 +3167,7 @@ SELECT COUNT(*) AS verified_completions_24h
               <tr>
                 <td><strong>Constant session drift &amp; lost rules</strong></td>
                 <td>Huge multi-file repo templates (546 files across profiles), manual read-order lists, and bookkeeping ceremonies that added 1.7&times;&ndash;2.4&times; overhead.</td>
-                <td>We trimmed 470 files away. Modern CLIs auto-load <code>AGENTS.md</code> and run lightweight startup hooks; small repos start with <code>AGENTS.md</code> and runnable tests.</td>
+                <td>We trimmed 470 files away. Modern CLIs auto-load <code>AGENTS.md</code> on startup; small repos start with <code>AGENTS.md</code> and runnable tests.</td>
               </tr>
               <tr>
                 <td><strong>Manual context copying &amp; branch juggling</strong></td>
@@ -3161,13 +3176,13 @@ SELECT COUNT(*) AS verified_completions_24h
               </tr>
               <tr>
                 <td><strong>Fragile model tiers &amp; custom memory proxies</strong></td>
-                <td>Multi-account fallback scripts, bloated 20-tool harnesses, local loopback memory shims, and bespoke plugins that broke every release.</td>
+                <td>Multi-account fallback scripts, bloated 20-tool harnesses, custom localhost memory proxy servers, and bespoke plugins that broke every release.</td>
                 <td>One central model config, real quota windows, minimal shell primitives, plain Git-tracked state, and standard MCP servers shared across CLIs.</td>
               </tr>
               <tr>
                 <td><strong>Always-on LLM watchdogs &amp; cron loops</strong></td>
-                <td>Dedicated sidecar agent panes watching <code>pytest</code> or LLM cron jobs burning hundreds of thousands of tokens to read logs.</td>
-                <td>Zero-token deterministic scripts, file watchers, and CI checks that only wake a model when a real anomaly appears.</td>
+                <td>Dedicated background agent panes watching <code>pytest</code> or LLM cron jobs burning hundreds of thousands of tokens to read logs.</td>
+                <td>Zero-token deterministic scripts, file watchers, and CI (continuous integration, automated checks on push) that only wake a model when a real anomaly appears.</td>
               </tr>
               <tr>
                 <td><strong>Defensive cages &amp; blocking every step</strong></td>
@@ -3582,7 +3597,7 @@ SELECT COUNT(*) AS verified_completions_24h
   <li><strong>Microsoft Research <em>Freehand</em> (2026) &amp; Vercel engineering field report:</strong> Evidence of harness inversion, where bloated custom tool wrappers degrade capable frontier agents compared with lean shell primitives (Vercel reported cutting 80% of custom tools with accuracy rising from 80% to 100% at 3.5&times; speed).</li>
   <li><strong>Dehaene, S. (2009) &amp; Clark, A. (2003):</strong> <em>Reading in the Brain</em> (neuronal recycling hypothesis for cortical repurposing) and <em>Natural-Born Cyborgs</em> (tool-extended body schema and human-tool coupling).</li>
   <li><strong>Wagner, U., Gais, S., Haider, H., Verleger, R., &amp; Born, J. (2004):</strong> &ldquo;Sleep inspires insight,&rdquo; <em>Nature</em>, 427, 352&ndash;355. Controlled finding that offline sleep consolidation more than doubled hidden-rule discovery.</li>
-  <li><strong>Zheng, J., &amp; Meister, M. (2024):</strong> &ldquo;The unbearable slowness of being: Why do we live at 10 bits/s?&rdquo; <em>Neuron</em>. Quantitative comparison of ~10&sup7; bits/s sensory intake against ~10 bits/s conscious serial throughput.</li>
+  <li><strong>Zheng, J., &amp; Meister, M. (2024):</strong> &ldquo;The unbearable slowness of being: Why do we live at 10 bits/s?&rdquo; <em>Neuron</em>. Quantitative comparison of ~10<sup>7</sup> bits/s sensory intake against ~10 bits/s conscious serial throughput.</li>
   <li><strong>Shin, M., Kim, J., van Opheusden, B., &amp; Griffiths, T. L. (2023):</strong> &ldquo;Superhuman artificial intelligence can improve human decision-making by increasing novelty,&rdquo; <em>Proceedings of the National Academy of Sciences (PNAS)</em> (5.8 million professional Go moves across 71 years).</li>
   <li><strong>Elish, M. C. (2019), Harvard Business School (2023), &amp; MIT Media Lab (2025):</strong> &ldquo;Moral Crumple Zones&rdquo; (<em>Engaging Science, Technology, and Society</em>), field evidence on over-reliance (&ldquo;falling asleep at the wheel&rdquo;), and <strong>EEG</strong> (electroencephalography, scalp brain-wave recording) measurements of cognitive debt under passive AI drafting.</li>
 </ul></div></aside>
@@ -3831,7 +3846,7 @@ next: "Run blind diff review in a fresh session"</pre>
   // URL param (?depth=), localStorage persistence (lvh-depth), and smart anchor fallback
   var DEPTH_ORDER = ['overview', 'practical', 'deep'];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~25–30 min read (mental models + 8 diagrams)", "stickyTime": "~25–30 min", "bylineTime": "~25–30 min overview (mental models & 8 diagrams; prompts tucked away) · 28 min audio (concise companion)", "hint": "Mental models, real stories, all 8 diagrams, and core takeaways. Copy-paste prompts and implementation details stay tucked away."}, "practical": {"label": "Practical", "heroTime": "~50–55 min prose · ~65–80 min w/ prompts", "stickyTime": "~50–55 min", "bylineTime": "~50–55 min read (+ 38 prompt templates; ~65–80 min total) · 28 min audio (concise companion)", "hint": "Full everyday guide: mental models, decision tables, workflows, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~55–65 min prose · ~75–90 min total", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~75–90 min total) · 28 min audio (concise companion)", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, math, and primary paper citations."}};
+  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~25–30 min read (mental models + 8 diagrams)", "stickyTime": "~25–30 min", "bylineTime": "~25–30 min overview (mental models & 8 diagrams; prompts tucked away) · 28 min audio (concise companion)", "hint": "Mental models, real stories, all 8 diagrams, and core takeaways. Copy-paste prompts and implementation details stay tucked away."}, "practical": {"label": "Practical", "heroTime": "~50–60 min prose · ~70–80 min w/ prompts", "stickyTime": "~50–60 min", "bylineTime": "~50–60 min read (+ 38 prompt templates; ~70–80 min total) · 28 min audio (concise companion)", "hint": "Full everyday guide: mental models, decision tables, workflows, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~55–65 min prose · ~75–90 min total", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~75–90 min total) · 28 min audio (concise companion)", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, math, and primary paper citations."}};
   var heroDepthBar = document.getElementById('hero-depth-bar');
   var stickyDepth = document.getElementById('depth-sticky');
   var heroDepthTime = document.getElementById('hero-depth-time');
