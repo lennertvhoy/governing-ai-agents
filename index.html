@@ -1372,10 +1372,12 @@ dialog.fig-spotlight::backdrop {
         <p>
           With AI workers, there is one sharp twist: <strong>every fresh session is a fast, capable new hire on their
           first day.</strong> They arrive with zero institutional memory, high confidence, and a habit of smoothly
-          guessing whenever information is missing. Most people spend their energy hunting for a slightly smarter model
-          or clever prompt tricks. The real leverage is <strong>everything around the model</strong>: putting your
-          workers into an optimal environment where the right context arrives right when needed, the right tools sit one
-          command away, and real checks catch mistakes before they compound.
+          guessing whenever information is missing. In practice, <strong>a large share of &ldquo;agent mistakes&rdquo;
+          are actually user errors</strong>: unclear goals, missing constraints, or a cluttered thread that buries the
+          signal. Most people spend their energy hunting for a slightly smarter model or clever prompt tricks. The real
+          leverage is <strong>everything around the model</strong>: building systems and frameworks that deliver the
+          exact context a worker needs right when it needs it, while keeping context size small at all times so
+          reasoning stays sharp.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -1462,23 +1464,33 @@ dialog.fig-spotlight::backdrop {
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 0</span>The Layer 9 / Layer 8 mental model: you manage direction and environment at Layer 9, AI workers execute at Layer 8 from plain-file state, and Layers 1–7 hold runnable proof.</figcaption></figure>
 
-        <h3>Four Habits That Keep the Mental Model Working</h3>
+        <h3>Five Habits That Keep the Mental Model Working</h3>
         <ul>
           <li>
-            <strong>Fix the environment, not just the output.</strong> A human teammate absorbs your taste over months;
-            an AI worker resets tomorrow morning. Whenever a worker slips up, do not only patch the file or scold the
-            chat. Ask: <em>what missing rule, script, check, or example would have stopped a Day-One worker from making
-            this mistake?</em> Write that fix into the repo (<code>AGENTS.md</code>, a linter, a test, or a reusable
-            skill) so every future session inherits it.
+            <strong>Treat recurring agent mistakes as environment bugs first.</strong> A human teammate absorbs your
+            taste over months; an AI worker resets tomorrow morning. Whenever a worker slips up, do not only patch the
+            file or blame the model. Check whether your instructions were ambiguous, and ask: <em>what missing rule,
+            script, check, or example would have stopped a Day-One worker from making this mistake?</em> Write that fix
+            into the repo (<code>AGENTS.md</code>, a linter, a test, or a reusable skill) so every future session
+            inherits it.
+          </li>
+          <li>
+            <strong>Guard context size at all times, and use subagents to keep every worker sharp.</strong> Models lose
+            accuracy and burn quota as unrelated files and dead ends pile up inside one long thread. Your best tool for
+            keeping context lean is <strong>subagents</strong> (short-lived specialist workers spawned for one narrow
+            task, such as researching a subsystem, auditing one surface, or fixing one isolated module). Each subagent
+            gets only the exact files and question it needs, runs at peak clarity, and hands back a concise result without
+            polluting your main thread.
           </li>
           <li>
             <strong>Manage the two choke points, and keep your own map sharp.</strong> Staring at six scrolling
             terminals burns you out, and rubber-stamping fluent summaries lets subtle bugs slip through. Focus your
-            attention on two narrow edges: the <strong>brief going in</strong> (goal, exact scope, hard limits) and the
-            <strong>independent proof coming out</strong> (real runs, raw diffs, cold-reader checks). As automation
-            researcher Lisanne Bainbridge warned in her classic <em>Ironies of Automation</em>, offloading routine
-            execution leaves you with only the hard judgment calls. Keep your own understanding of the system sharp, or
-            you will lose the ability to build a good environment and spot when a confident worker is bluffing.
+            attention on two narrow edges: the <strong>brief going in</strong> (clear goal, exact scope, hard limits)
+            and the <strong>independent proof coming out</strong> (real runs, raw diffs, cold-reader checks). As
+            automation researcher Lisanne Bainbridge warned in her classic <em>Ironies of Automation</em>, offloading
+            routine execution leaves you with only the hard judgment calls. Keep your own understanding of the system
+            sharp, or you will lose the ability to build a good environment and spot when a confident worker is
+            bluffing.
           </li>
           <li>
             <strong>Match the worker to the job.</strong> A good manager does not assign a principal architect to
@@ -1505,8 +1517,8 @@ dialog.fig-spotlight::backdrop {
             </thead>
             <tbody>
               <tr>
-                <td><strong>Just-in-time context</strong></td>
-                <td>Four small plain-text state files, a local search index, and short fresh sessions instead of bloated chats.</td>
+                <td><strong>Just-in-time, lean context</strong></td>
+                <td>Four small plain-text state files, a local search index, short fresh sessions, and focused subagents that keep context size small.</td>
                 <td><a href="#ch2">Chapters 2 &amp; 3</a></td>
               </tr>
               <tr>
