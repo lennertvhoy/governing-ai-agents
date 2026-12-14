@@ -12,7 +12,7 @@
 <!-- Social & Link Previews (before embedded fonts so scrapers read them in the first bytes) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lennert Van Hoyweghen">
-<meta property="og:title" content="Governing AI Agents: Keeping Coding Agents Useful and Safe">
+<meta property="og:title" content="Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe">
 <meta property="og:description" content="Every light on the dashboard was green. 92% of the queue was frozen. Plain-file habits for shared memory, independent checks, and calm automation.">
 <meta property="og:url" content="https://lennertvhoy.github.io/governing-ai-agents/">
 <meta property="og:image" content="https://lennertvhoy.github.io/governing-ai-agents/card.png">
@@ -508,6 +508,31 @@ table.field-table {
 }
 .pc-a p:last-child { margin-bottom: 0; }
 
+/* Collapsible starter file templates in Ch. 9 */
+.starter-templates { margin-top: 0.85rem; }
+.starter-templates summary {
+  display: inline-block; padding: 0.34rem 0.68rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); cursor: pointer;
+}
+.starter-templates summary:hover { border-color: var(--accent); background: var(--accent-soft); }
+.tpl-grid {
+  margin-top: 0.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem;
+}
+.tpl-card {
+  border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); overflow: hidden;
+}
+.tpl-head {
+  padding: 0.38rem 0.65rem; border-bottom: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--accent);
+}
+.tpl-code {
+  margin: 0; padding: 0.65rem; overflow-x: auto;
+  font-family: var(--mono); font-size: 0.76rem; line-height: 1.48; color: var(--ink);
+  white-space: pre-wrap;
+}
+
 /* Vector Figures */
 .prose section > .figure { width: 100%; max-width: none; }
 .figure {
@@ -752,7 +777,7 @@ dialog.fig-spotlight::backdrop {
     @top-left { content: none; border: none; }
     @top-right { content: none; border: none; }
   }
-  .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .end .actions { display: none !important; }
+  .skip-link, .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .end .actions { display: none !important; }
   body { padding-bottom: 0; font-size: 10.2pt; line-height: 1.5; background: #fff; color: #15171c; }
   .figure, .callout, .prompt-box, .pause-check-card, .exercise-step, .checklist-card { break-inside: avoid; }
 }
@@ -1194,7 +1219,7 @@ dialog.fig-spotlight::backdrop {
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -1202,10 +1227,9 @@ dialog.fig-spotlight::backdrop {
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a>
     </div>
     <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
     </ul>
@@ -1217,9 +1241,9 @@ dialog.fig-spotlight::backdrop {
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -1236,7 +1260,7 @@ dialog.fig-spotlight::backdrop {
     <nav class="top-actions" aria-label="Document actions">
       <a class="linkbtn" href="#audio-guide">Audio (24 min)</a>
       <a class="linkbtn" href="#ch9">First Project</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1601 KiB)</a>
+      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (1.5 MiB)</a>
       <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
       <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
     </nav>
@@ -1250,7 +1274,7 @@ dialog.fig-spotlight::backdrop {
 
       <div class="masthead">
         <div class="kicker label">Practical Guide &middot; December 2026</div>
-        <h1>Governing AI Agents: Keeping Long-Running Agents Useful and Safe</h1>
+        <h1>Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe</h1>
         <p class="payoff">
           Notes from running coding agents daily on a Linux workstation: how to keep memory in plain files,
           catch passing tests that still miss bugs, separate work from personal data, and keep automation from quietly stalling.
@@ -1259,13 +1283,13 @@ dialog.fig-spotlight::backdrop {
           <a class="linkbtn primary" href="#ch1">Start reading &darr;</a>
           <a class="linkbtn" href="#audio-guide">&#9654; Listen (24 min)</a>
           <a class="linkbtn" href="#ch9">Try the Chapter 9 Exercise</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1601 KiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.5 MiB)</a>
         </div>
         <div class="byline label">
           <span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span>
           <span>December 2026</span>
           <span>9 chapters</span>
-          <span>~20 min read &middot; 24 min audio</span>
+          <span>~25&ndash;30 min read &middot; 24 min audio (concise companion)</span>
         </div>
       </div>
     </div>
@@ -1276,7 +1300,7 @@ dialog.fig-spotlight::backdrop {
         <span class="kicker label">Contents &amp; Spoken Audio Guide &middot; 23:55</span>
         <div class="top-actions">
           <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (16.4 MiB)</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1601 KiB)</a>
+          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (1.5 MiB)</a>
         </div>
       </div>
       <div class="audio-body">
@@ -1330,7 +1354,8 @@ dialog.fig-spotlight::backdrop {
         <p>
           I checked the dashboard every morning. Its health probes checked whether background services were alive and
           whether recent runs had crashed, and every probe was green. That was the morning I opened the actual task
-          queue and found that <strong>92% of the queued jobs I had authorized had never started</strong>.
+          queue and found that <strong>92% of the queued jobs I had authorized</strong> (across dozens of waiting tasks
+          on my local orchestrator) <strong>had never started</strong>.
         </p>
         <p>
           Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
@@ -1346,8 +1371,7 @@ dialog.fig-spotlight::backdrop {
           <p>
             <strong>1. Keep humans in charge of goals and limits, not typing.</strong> You decide what &ldquo;done&rdquo;
             looks like, what counts as good taste, and which boundaries are off-limits. Agents do the editing, testing,
-            and routine checks underneath you. (If you work in networking, you can picture agents as a Layer 8 sitting
-            above the usual seven-layer IT stack, with humans at Layer 9 setting direction.)
+            and routine checks underneath you.
           </p>
           <p>
             <strong>2. Treat plain files as your source code, and the agent as an unreliable compiler.</strong> You do
@@ -1472,7 +1496,7 @@ dialog.fig-spotlight::backdrop {
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Context accumulation and checkpoint sawtooth">
+<svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Token growth in one long session compared with regular reset checkpoints">
   <defs>
     <linearGradient id="unboundedFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#B91C1C" stop-opacity="0.22"/>
@@ -1491,7 +1515,7 @@ dialog.fig-spotlight::backdrop {
   </defs>
 
   <rect x="0" y="0" width="760" height="285" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 1 · Token Thermodynamics: Unbounded O(T²) Replay vs. Fixed-K Checkpoint Sawtooth</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 1 · Token Growth: Unbounded Session Replay vs. Regular Reset Checkpoints</text>
   <text x="744" y="22" text-anchor="end" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.5" fill="#64748B">SCHEMATIC + OBSERVED ANCHORS</text>
 
   <!-- Plot axes -->
@@ -1512,10 +1536,10 @@ dialog.fig-spotlight::backdrop {
     <text x="62" y="97">120M</text>
     <text x="62" y="49">160M</text>
   </g>
-  <text x="18" y="142" transform="rotate(-90 18 142)" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="9" font-weight="600" fill="#334155">Cumulative Logical Input Tokens</text>
+  <text x="18" y="142" transform="rotate(-90 18 142)" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="9" font-weight="600" fill="#334155">Cumulative Input Tokens</text>
   <!-- X labels -->
   <g font-family="JetBrainsMono Nerd Font, monospace" font-size="8.5" fill="#475569" text-anchor="middle">
-    <text x="68" y="253">T=0</text>
+    <text x="68" y="253">0</text>
     <text x="159" y="253">120</text>
     <text x="250" y="253">240</text>
     <text x="341" y="253">360</text>
@@ -1530,12 +1554,12 @@ dialog.fig-spotlight::backdrop {
   <!-- 11-Fork multiplier burst at T=60 -->
   <path d="M 114 234 L 175 88" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3"/>
   <circle cx="175" cy="88" r="4" fill="#D97706"/>
-  <rect x="181" y="64" width="166" height="44" rx="4" fill="#FFFBEB" stroke="#F59E0B"/>
-  <text x="188" y="78" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#92400E">11-Fork Flagship Inheritance</text>
+  <rect x="181" y="64" width="174" height="44" rx="4" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="188" y="78" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#92400E">11 Sub-Agents on Flagship Model</text>
   <text x="188" y="90" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#78350F">11% → 89% 5h quota in 70m</text>
   <text x="188" y="101" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#92400E">[OBSERVED] 11× parent context</text>
 
-  <!-- Checkpoint sawtooth cumulative bounded O(T*K) -->
+  <!-- Checkpoint sawtooth cumulative bounded -->
   <path d="M 68 238 L 159 228 L 159 231 L 250 220 L 250 223 L 341 212 L 341 215 L 432 204 L 432 207 L 530 194 L 530 238 Z" fill="url(#sawFill)"/>
   <path d="M 68 238 L 159 228 L 159 231 L 250 220 L 250 223 L 341 212 L 341 215 L 432 204 L 432 207 L 530 194" fill="none" stroke="#0F766E" stroke-width="2.2"/>
   <!-- Checkpoint vertical cuts -->
@@ -1549,31 +1573,31 @@ dialog.fig-spotlight::backdrop {
   <!-- Measured 623-turn endpoint callout -->
   <circle cx="530" cy="54" r="4.5" fill="#B91C1C"/>
   <rect x="358" y="38" width="166" height="44" rx="4" fill="#FEF2F2" stroke="#DC2626"/>
-  <text x="365" y="51" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#991B1B">Observed Meltdown (T=623)</text>
+  <text x="365" y="51" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#991B1B">Observed Session (623 turns)</text>
   <text x="365" y="63" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#7F1D1D">153.1M fresh in · 408:1 I/O</text>
-  <text x="365" y="75" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#991B1B">~103k tok/turn uncached replay</text>
+  <text x="365" y="75" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#991B1B">~246k avg tok/turn (153.1M / 623)</text>
 
-  <!-- Right-side compact legend & equation card -->
+  <!-- Right-side compact legend & notebook math card -->
   <rect x="556" y="42" width="190" height="196" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="566" y="59" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1E3A5F">Scaling Laws</text>
+  <text x="566" y="59" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1E3A5F">Notebook Math</text>
   <line x1="566" y1="65" x2="736" y2="65" stroke="#E2E8F0"/>
   <text x="566" y="80" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#B91C1C">Unbounded Session:</text>
-  <text x="566" y="93" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#0F172A">L(T) = Tb + g·T(T+1)/2</text>
-  <text x="566" y="106" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">Prompt caches lower billing,</text>
-  <text x="566" y="116" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">never logical attention dilution.</text>
+  <text x="566" y="93" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" fill="#0F172A">10 turns = 55 reads</text>
+  <text x="566" y="104" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" fill="#0F172A">20 turns = 210 reads</text>
+  <text x="566" y="116" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#475569">Caches cut bills, not attention clutter.</text>
 
-  <text x="566" y="136" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#0F766E">Fixed-K Checkpointing:</text>
-  <text x="566" y="149" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" fill="#0F172A">L(T) = O(T·K)  (K≤120)</text>
-  <text x="566" y="162" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">Requires bounded brief (≤6 KB)</text>
-  <text x="566" y="172" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">+ hook re-injection (0/3→3/3)</text>
-  <text x="566" y="182" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">+ selective-forgetting purge.</text>
+  <text x="566" y="135" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#0F766E">Regular Resets (~100 turns):</text>
+  <text x="566" y="148" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" fill="#0F172A">Flat cost per turn (no curve)</text>
+  <text x="566" y="161" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#475569">• Short handoff brief (≤6 KB)</text>
+  <text x="566" y="171" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#475569">• Hook re-injection (0/3 → 3/3)</text>
+  <text x="566" y="181" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#475569">• Drop stale guesses on reset</text>
 
-  <rect x="566" y="194" width="170" height="34" rx="3" fill="#F1F5F9"/>
-  <text x="572" y="207" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#1E3A5F">Intuition Anchor:</text>
-  <text x="572" y="218" font-family="Georgia, serif" font-size="7.8" font-style="italic" fill="#334155">Every retained token is re-read</text>
-  <text x="572" y="226" font-family="Georgia, serif" font-size="7.8" font-style="italic" fill="#334155">on every subsequent turn.</text>
+  <rect x="566" y="193" width="170" height="35" rx="3" fill="#F1F5F9"/>
+  <text x="572" y="206" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#1E3A5F">Why It Adds Up:</text>
+  <text x="572" y="217" font-family="Georgia, serif" font-size="7.7" font-style="italic" fill="#334155">Every kept token is re-read</text>
+  <text x="572" y="226" font-family="Georgia, serif" font-size="7.7" font-style="italic" fill="#334155">on every following turn.</text>
 
-  <text x="68" y="273" font-family="Noto Sans, sans-serif" font-size="8" fill="#475569">Green sawtooth: reset every K≤120 turns into fresh context seeded from Git plain files + ≤6 KB state brief (eliminates quadratic drift).</text>
+  <text x="68" y="273" font-family="Noto Sans, sans-serif" font-size="8" fill="#475569">Green sawtooth: start a fresh session every ~100–120 turns from Git plain files + a ≤6 KB handoff brief (eliminates quadratic growth).</text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 1</span>Token growth in one long session compared with starting fresh every ~100 turns using a short written handoff.</figcaption></figure>
 
@@ -1583,8 +1607,8 @@ dialog.fig-spotlight::backdrop {
           Git-tracked files: <code>PROJECT.md</code> (the goal and what is out of scope), <code>STATE.yaml</code> (the
           current task, under 20 KB), <code>AGENTS.md</code> (project rules and exact test commands), and an append-only
           <code>LOG.md</code> (dated notes you search instead of reading top to bottom). Add a small session hook that
-          re-injects a short brief (&le;6 KB) whenever the chat compacts; in controlled 30-turn tests, that raised rule
-          retention from <strong>0/3 to 3/3</strong>.
+          re-injects a short brief (&le;6 KB) whenever the chat compacts; in 3-rule, 30-turn controlled tests across
+          two Claude models, that raised rule retention from <strong>0/3 to 3/3</strong>.
         </p>
         <p>
           Suppose you spent yesterday afternoon diagnosing a bug with Claude, and this morning you open Codex or Gemini.
@@ -1607,7 +1631,7 @@ dialog.fig-spotlight::backdrop {
 
         <h3>Starting a Project With a 20-Question 0&ndash;10 Interview</h3>
         <p>
-          Instead of writing a long specification from a blank page, scaffold a small template like
+          Instead of writing a long specification from a blank page, scaffold a small plain-file workflow template like
           <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a> and ask the agent to
           interview you with <strong>20 concrete questions scored 0 to 10</strong>. Ask it to explain what 0, 5, and 10
           mean in practice (for instance, on how adventurous to be: <strong>0</strong> = stick to the boring default;
@@ -1635,7 +1659,7 @@ dialog.fig-spotlight::backdrop {
       <!-- CHAPTER 3 -->
       <section>
         <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight<button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:33">&#9654; Listen &middot; 5:33</button></h2>
-        <div class="annotated"><div><p>Across <strong>1,600 real transcripts</strong> (566 interactive human messages), the median prompt I typed was <strong>17 words</strong>, and almost half were 15 words or fewer. Seventeen words is not a trick; it is what happens once plain repo files, local search, and runnable tests hold the background context so you only have to steer.</p></div><aside class="note osi-note"><b>In plain English</b>Short messages work when repo files and runnable tests already hold the context. Pick your next step by what is actually stuck.<b class="sub-b">Start here</b>When an agent fails twice on the same bug, close the thread and hand a fresh session only the raw error and file paths.</aside></div>
+        <div class="annotated"><div><p>Across <strong>566 human prompts</strong> in <strong>1,600 logged agent sessions</strong> (most of them automated or sub-agent runs), the median prompt I typed was <strong>17 words</strong>, and almost half were 15 words or fewer. Seventeen words is not a trick; it is what happens once plain repo files, local search, and runnable tests hold the background context so you only have to steer.</p></div><aside class="note osi-note"><b>In plain English</b>Short messages work when repo files and runnable tests already hold the context. Pick your next step by what is actually stuck.<b class="sub-b">Start here</b>When an agent fails twice on the same bug, close the thread and hand a fresh session only the raw error and file paths.</aside></div>
 
         <h3>When Something Feels Off, Pick the Next Move</h3>
         <p>Real work never goes in a straight line. Match the symptom in front of you to the simplest fix:</p>
@@ -1688,7 +1712,7 @@ dialog.fig-spotlight::backdrop {
           </div>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Parallel Work With Guardrails</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Scout, Plan, Then Split</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and STATE.yaml first and keep my explicit boundaries. Check live quota windows. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md and STATE.yaml first and keep my explicit boundaries. Check live quota windows. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Parallel Work With Guardrails</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Scout, Plan, Then Split</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and STATE.yaml first and respect the hard limits in AGENTS.md. If a quota-check tool is available, check usage first. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md and STATE.yaml first and respect the hard limits in AGENTS.md. If a quota-check tool is available, check usage first. Send read-only scouts across modules A-C, combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.</p></div></div>
 
         <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 3</div><div class="pc-q"><p>Your agent keeps solving the wrong problem after two long fix attempts in the same thread. What should you do first?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Stop patching in that thread. Close the polluted chat (where the model keeps defending its earlier guess), clarify the real goal in <code>PROJECT.md</code>, and start a clean session given only the raw error log and relevant file paths.</p></div></details></div>
       </section>
@@ -1725,7 +1749,7 @@ dialog.fig-spotlight::backdrop {
         </ol>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Correlated vs anti-correlated verification graph">
+<svg viewBox="0 0 760 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared blind spots compared with three independent checks">
   <defs>
     <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
@@ -1743,11 +1767,11 @@ dialog.fig-spotlight::backdrop {
 
   <!-- Left panel: Correlated Trap -->
   <rect x="14" y="34" width="290" height="230" rx="5" fill="#FEF2F2" stroke="#FECACA"/>
-  <text x="26" y="52" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#991B1B">A. Correlated Verification (False Certainty)</text>
+  <text x="26" y="52" font-family="Noto Sans, sans-serif" font-size="9.5" font-weight="700" fill="#991B1B">A. Correlated Checks (False Certainty)</text>
 
   <rect x="74" y="64" width="170" height="32" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
   <text x="159" y="78" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#991B1B">Shared Author Context &amp; Narrative</text>
-  <text x="159" y="90" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.5" fill="#7F1D1D">latent blind spot B</text>
+  <text x="159" y="90" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.5" fill="#7F1D1D">shared blind spot</text>
 
   <!-- Red shared-ancestor arrows -->
   <line x1="115" y1="96" x2="72" y2="128" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#aRed)"/>
@@ -1756,11 +1780,11 @@ dialog.fig-spotlight::backdrop {
 
   <rect x="26" y="132" width="82" height="34" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
   <text x="67" y="147" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#0F172A">Code Diff</text>
-  <text x="67" y="159" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#991B1B">contains bug B</text>
+  <text x="67" y="159" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#991B1B">contains hidden bug</text>
 
   <rect x="118" y="132" width="82" height="34" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
   <text x="159" y="147" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#0F172A">Author Tests</text>
-  <text x="159" y="159" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#991B1B">mirrors bias B</text>
+  <text x="159" y="159" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#991B1B">same assumption</text>
 
   <rect x="210" y="132" width="84" height="34" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
   <text x="252" y="147" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#0F172A">Same-Model Judge</text>
@@ -1770,10 +1794,10 @@ dialog.fig-spotlight::backdrop {
   <line x1="159" y1="166" x2="159" y2="196" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3,2"/>
   <line x1="252" y1="166" x2="159" y2="196" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3,2"/>
 
-  <rect x="44" y="198" width="230" height="54" rx="4" fill="#7F1D1D"/>
-  <text x="159" y="214" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">ALL GREEN — DEFECT SHIPS</text>
-  <text x="159" y="227" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.8" fill="#FECACA">P(E2 | E1, D) ≈ 1.0  (correlated miss)</text>
-  <text x="159" y="241" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#FEE2E2">Adding correlated checks barely moves escape risk.</text>
+  <rect x="34" y="198" width="250" height="54" rx="4" fill="#7F1D1D"/>
+  <text x="159" y="214" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">ALL GREEN — BUG SHIPS</text>
+  <text x="159" y="227" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.4" fill="#FECACA">20% × 10% = 2% if independent</text>
+  <text x="159" y="241" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#FEE2E2">5% in practice = shared blind spot</text>
 
   <!-- Right panel: Three Independent Checks -->
   <rect x="316" y="34" width="430" height="230" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
@@ -1782,7 +1806,7 @@ dialog.fig-spotlight::backdrop {
   <!-- Untrusted artifact strip -->
   <rect x="328" y="62" width="406" height="28" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
   <text x="531" y="75" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#92400E">Read-Only Exported Artifact (NO author summary · ignore reassuring comments)</text>
-  <text x="531" y="85" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#78350F">git archive &lt;merged_oid&gt; → /run/review/&lt;run_id&gt;  |  Claim → Evidence → Counterexample → Retest</text>
+  <text x="531" y="85" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#78350F">Export raw diff to a clean read-only folder  |  Claim → Evidence → Counterexample → Retest</text>
 
   <!-- 3 Independent Paths -->
   <line x1="395" y1="90" x2="395" y2="110" stroke="#0F766E" stroke-width="1.6" marker-end="url(#aTeal)"/>
@@ -1793,7 +1817,7 @@ dialog.fig-spotlight::backdrop {
   <text x="393" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Check 1: Real Run</text>
   <text x="393" y="140" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">Schemas, builds, static</text>
   <text x="393" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">types, real user journey</text>
-  <text x="393" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.2" fill="#0F766E">+ live failing sentinel</text>
+  <text x="393" y="162" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.1" fill="#0F766E">+ deliberately broken test</text>
   <text x="393" y="176" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#64748B">(proves runner executed)</text>
 
   <rect x="466" y="114" width="130" height="72" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3"/>
@@ -1816,10 +1840,34 @@ dialog.fig-spotlight::backdrop {
   <line x1="669" y1="186" x2="531" y2="205" stroke="#0F766E" stroke-width="1.5" marker-end="url(#aTeal)"/>
 
   <rect x="328" y="208" width="406" height="44" rx="4" fill="#1E3A5F"/>
-  <text x="531" y="224" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">P(escape | D) = P(E1|D) · P(E2|E1,D) · P(E3|E1,E2,D)</text>
-  <text x="531" y="239" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#CBD5E1">Independent checks cut missed bugs sharply (caveat: verify joint escapes empirically).</text>
+  <text x="531" y="224" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.4" font-weight="700" fill="#FFFFFF">20% × 10% = 2% if checks are independent · 5% in practice = shared blind spot</text>
+  <text x="531" y="239" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#CBD5E1">Don&apos;t assume two model brands catch different bugs — test whether they actually disagree.</text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 2</span>How three different checks catch bugs that a single author-plus-tests loop misses.</figcaption></figure>
+
+        <div class="callout warn">
+          <div class="c-title">Before Publishing Anything Public: Pass the Cold-Reader Test</div>
+          <p>
+            The exact same shared-context blind spot shows up whenever a coding agent drafts a README, guide, diagram,
+            or webpage. Because the agent shares your session history, it writes for someone who already knows your
+            machine, your project names, your acronyms, and your past drafts, leaving a first-time reader guessing. Put
+            this four-point gate right in <code>AGENTS.md</code> for any human-facing text:
+          </p>
+          <ol>
+            <li><strong>Define every project name and acronym on first use on that page:</strong> explain specialist
+              terms in plain words where the reader meets them, and never leak internal paths, ticket IDs, or private
+              workstation tool names.</li>
+            <li><strong>State scope and prerequisites up front:</strong> say in the first screen what the thing does,
+              who it is for, exact OS/hardware/account requirements, the UI language, and whether a repo or feature is
+              archived or unmeasured.</li>
+            <li><strong>Test copy-paste commands and UI labels cold:</strong> make sure every quickstart runs in order
+              (<code>git clone</code>, <code>cd</code>, dependency installs) without undefined variables, and that every
+              chart or interactive lab defines its metrics and matches actual UI colors and layout.</li>
+            <li><strong>Check cross-surface parity with a fresh session:</strong> verify that prose, diagrams, printable
+              PDFs, metadata dates, and release notes agree with each other. Spawn a read-only agent with zero project
+              history to read only the finished page and flag every spot where a stranger has to guess.</li>
+          </ol>
+        </div>
 
         <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Three-Step Verification</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Verify Before Shipping</span><button class="copy-prompt-btn" type="button" data-prompt="Before calling this done: (1) Run the real built app or CLI and show raw output or screenshots. (2) Temporarily plant one boundary bug in the touched code, confirm our test command fails, then revert the bug. (3) Hand ONLY the raw git diff (no summary) to a fresh reviewer from another model family, told to ignore reassuring comments and list concrete ways the change could break.">Copy prompt</button></div><p class="prompt-text">Before calling this done: (1) Run the real built app or CLI and show raw output or screenshots. (2) Temporarily plant one boundary bug in the touched code, confirm our test command fails, then revert the bug. (3) Hand ONLY the raw git diff (no summary) to a fresh reviewer from another model family, told to ignore reassuring comments and list concrete ways the change could break.</p></div></div>
 
@@ -1860,8 +1908,8 @@ dialog.fig-spotlight::backdrop {
           </div>
           <div class="card-panel amber">
             <h4>Running GUI Agents Without Stealing Your Mouse</h4>
-            <p>If an agent needs to click through a web app, check a layout, or drive a desktop program like Krita while
-              you are typing on the same PC, sharing one cursor turns chaotic immediately.</p>
+            <p>If an agent needs to click through a web app, check a layout, or drive a desktop program like Krita (a
+              desktop drawing app) while you are typing on the same PC, sharing one cursor turns chaotic immediately.</p>
             <p>The clean fix on Linux is an <strong>invisible nested Wayland desktop on a virtual monitor</strong>. The
               agent gets its own pointer, keyboard, clipboard, and screenshot capture inside that hidden display, so it
               can run real UI checks anytime without interrupting you. <em>(Note: a virtual display isolates input and
@@ -1869,7 +1917,7 @@ dialog.fig-spotlight::backdrop {
           </div>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Strip Fake Gates &amp; Check UI Safely</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Clean Up Fake Red Tape</span><button class="copy-prompt-btn" type="button" data-prompt="Respect my 6 hard limits. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.">Copy prompt</button></div><p class="prompt-text">Respect my 6 hard limits. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Strip Fake Gates &amp; Check UI Safely</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Clean Up Fake Red Tape</span><button class="copy-prompt-btn" type="button" data-prompt="Respect the hard limits in AGENTS.md. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.">Copy prompt</button></div><p class="prompt-text">Respect the hard limits in AGENTS.md. Search this repo for unrequested DRY_RUN or shadow defaults, invented daily caps, bare || true, weakened assertions, and local home paths. Remove any unrequested gate blocking approved local work, run UI checks on a headless/virtual display instead of my live screen, and show what changed and what ran.</p></div></div>
 
         <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 5</div><div class="pc-q"><p>A handoff note says <em>&ldquo;Report ready for publication.&rdquo;</em> May a fresh agent automatically publish it to your public site?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p><strong>No.</strong> Publishing externally hits Hard Limit #3 (irreversible action in your name) and fails Chapter 2&rsquo;s handoff check: &ldquo;ready for publication&rdquo; does not show whether you authorized publishing or only drafting. Stage it and ask once.</p></div></details></div>
       </section>
@@ -1938,7 +1986,7 @@ dialog.fig-spotlight::backdrop {
 
   <rect x="356" y="204" width="154" height="58" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
   <text x="366" y="220" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F172A">Work / Private Silo</text>
-  <text x="366" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Separate SQLite index (0600)</text>
+  <text x="366" y="232" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">Separate SQLite DB (owner-only)</text>
   <text x="366" y="244" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#475569">No cross-domain reads allowed</text>
   <text x="366" y="255" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#B91C1C">domain: WORK_INTERNAL</text>
 
@@ -2003,16 +2051,17 @@ dialog.fig-spotlight::backdrop {
             commit 41, the update aborts cleanly so the agent rebuilds and retests on commit 42. Even a conflict-free
             text merge (one branch changing a timeout from seconds to milliseconds while another adds a caller assuming
             seconds) can break the combined code.</li>
-          <li><strong>Quarantine before deleting:</strong> Never delete old scripts or images in one shot. After 30
-            quiet days, move the file into quarantine and leave a tiny tripwire stub behind for 14 days. If anything
-            calls it, the stub restores the original automatically and marks it as needed. Only delete after 14 quiet
-            days.</li>
+          <li><strong>Quarantine before deleting:</strong> Never delete old scripts or container images in one shot.
+            After 30 quiet days, quarantine unused scripts by moving the file aside and leaving a tiny tripwire stub
+            behind for 14 days; if anything calls it, the stub restores the original automatically and marks it as
+            needed. For unused container images, check dependency pins and hold them on a 14-day quarantine list before
+            pruning. Only delete after 14 quiet days.</li>
           <li><strong>Ignore one-day disk spikes:</strong> A temporary VM image or game patch looks like a disk crisis
             on a single-day chart. Track the two-week trend of daily free-space medians instead, and only alert on a
             sustained downward trend or when free space drops below 40 GB.</li>
         </ul>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Safe Merges &amp; Quarantine Cleanup</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Merge Safely + Quarantine Old Files</span><button class="copy-prompt-btn" type="button" data-prompt="Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.">Copy prompt</button></div><p class="prompt-text">Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Safe Merges &amp; Quarantine Cleanup</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Merge Safely + Quarantine Old Files</span><button class="copy-prompt-btn" type="button" data-prompt="Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run docker/podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.">Copy prompt</button></div><p class="prompt-text">Never run git checkout on my dirty working tree. Merge in Git&#x27;s object store (merge-tree --write-tree), test the merged result, and update the ref only if the base commit hasn&#x27;t moved. For cleanup, never delete directly or run docker/podman prune -a: check dependency pins first and move unused items into a 14-day quarantine.</p></div></div>
 
         <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 6</div><div class="pc-q"><p>Branch A and Branch B both pass their own test suites, and Git merges them with zero text conflicts. What is still unproven?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Whether the combined program actually works. Branch A might have changed units, defaults, or function contracts that Branch B&rsquo;s new caller relies on. Always test the merged tree itself, not just each branch in isolation.</p></div></details></div>
       </section>
@@ -2025,8 +2074,9 @@ dialog.fig-spotlight::backdrop {
         <p>
           Information can move upward inside its own tower or come in from Public, but it can never cross sideways
           between Work and Personal. In practice, internal work notes live in a physically separate SQLite file
-          (mode <code>0600</code>) that personal and public agent sessions simply refuse to open&mdash;backed by OS
-          sandboxing where needed. Secrets and student/GDPR records are excluded from every index altogether.
+          (mode <code>0600</code>, owner-only permissions) that personal and public agent sessions simply refuse to
+          open, backed by OS sandboxing where needed. Secrets and student/GDPR records are excluded from every index
+          altogether.
         </p>
         <p>
           Keep two checks at the doors: <strong>before publishing</strong>, scrub names, paths, and tokens out of any
@@ -2048,12 +2098,15 @@ dialog.fig-spotlight::backdrop {
           The fix is a small local outbox table. Before touching the network, write a record with a unique tracking key
           marked <code>PENDING</code>, flip it to <code>SENDING</code>, and if the process crashes, mark it
           <code>NEEDS_CHECK</code> on restart. Before retrying, run a harmless read-only lookup against the remote
-          service (or rely on a receiver that actively deduplicates that tracking key). If neither exists, stop and ask
-          the human once instead of sending a duplicate.
+          service (or rely on a receiver that actively deduplicates that tracking key). Watch the receiver&rsquo;s key
+          expiry too: if the remote service only keeps tracking keys for 24 hours and your worker restarts after 25
+          hours, a <code>404 Not Found</code> lookup proves nothing because the request may have succeeded and expired.
+          When neither a valid lookup nor an active deduplication window exists, stop and ask the human once instead of
+          sending a duplicate.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction, DIFC and crash recovery atlas">
+<svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-tower data separation and crash-safe outbox recovery">
   <defs>
     <marker id="tNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
@@ -2061,101 +2114,115 @@ dialog.fig-spotlight::backdrop {
     <marker id="tTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
     </marker>
+    <marker id="tAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
     <marker id="tRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
     </marker>
-    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#F59E0B" stroke-width="1.2" stroke-opacity="0.35"/>
-    </pattern>
   </defs>
 
-  <rect x="0" y="0" width="760" height="292" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 4 · The Transaction, DIFC Information-Flow &amp; Crash-Recovery Atlas (Time Flows Downward)</text>
+  <rect x="0" y="0" width="760" height="296" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 4 · Keeping Work and Personal Data Apart, and Recovering Crashed Sends</text>
 
-  <!-- 5 Swimlanes -->
-  <g font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" text-anchor="middle">
-    <rect x="16" y="34" width="136" height="26" rx="4" fill="#1E3A5F"/>
-    <text x="84" y="50" fill="#FFFFFF">1. Sandbox / Worker</text>
+  <!-- LEFT PANEL: Two-Tower Building -->
+  <rect x="14" y="34" width="342" height="248" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="26" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. Two-Tower Data Separation (No Sideways Bridge)</text>
 
-    <rect x="164" y="34" width="142" height="26" rx="4" fill="#0F766E"/>
-    <text x="235" y="50" fill="#FFFFFF">2. Git Object Store</text>
+  <!-- Sealed SECRET Roof -->
+  <rect x="26" y="60" width="318" height="36" rx="4" fill="#7F1D1D"/>
+  <text x="185" y="75" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#FFFFFF">SEALED SECRET ROOF (NO EXITS)</text>
+  <text x="185" y="88" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#FECACA">API keys, passwords &amp; student/customer PII — excluded from all indexes</text>
 
-    <rect x="318" y="34" width="142" height="26" rx="4" fill="#92400E"/>
-    <text x="389" y="50" fill="#FFFFFF">3. DIFC &amp; Declass Gate</text>
+  <!-- Personal Tower -->
+  <rect x="26" y="108" width="134" height="94" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="93" y="124" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.6" font-weight="700" fill="#0F766E">Personal Tower</text>
+  <text x="93" y="139" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#134E4A">Everyday notes, scripts</text>
+  <text x="93" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#134E4A">&amp; private finances</text>
+  <line x1="38" y1="160" x2="148" y2="160" stroke="#99F6E4"/>
+  <text x="93" y="174" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#0F766E">Personal SQLite DB</text>
+  <text x="93" y="186" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#475569">Refuses to open Work DB</text>
 
-    <rect x="472" y="34" width="136" height="26" rx="4" fill="#334155"/>
-    <text x="540" y="50" fill="#FFFFFF">4. SQLite Outbox</text>
+  <!-- No Sideways Bridge Wall -->
+  <line x1="185" y1="108" x2="185" y2="202" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="165" y="136" width="40" height="36" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="185" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#B91C1C">NO</text>
+  <text x="185" y="160" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="6.8" font-weight="700" fill="#B91C1C">BRIDGE</text>
+  <text x="185" y="169" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="6.5" fill="#991B1B">✕</text>
 
-    <rect x="620" y="34" width="124" height="26" rx="4" fill="#475569"/>
-    <text x="682" y="50" fill="#FFFFFF">5. External Sink</text>
-  </g>
+  <!-- Work Tower -->
+  <rect x="210" y="108" width="134" height="94" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="277" y="124" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.6" font-weight="700" fill="#92400E">Work Tower</text>
+  <text x="277" y="139" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#78350F">Employer docs &amp;</text>
+  <text x="277" y="150" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#78350F">internal work records</text>
+  <line x1="222" y1="160" x2="332" y2="160" stroke="#FDE68A"/>
+  <text x="277" y="174" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#92400E">Separate DB (owner-only)</text>
+  <text x="277" y="186" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#475569">Read/draft-only browser</text>
 
-  <!-- Lifelines -->
-  <g stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="4,3">
-    <line x1="84" y1="60" x2="84" y2="262"/>
-    <line x1="235" y1="60" x2="235" y2="262"/>
-    <line x1="389" y1="60" x2="389" y2="262"/>
-    <line x1="540" y1="60" x2="540" y2="262"/>
-    <line x1="682" y1="60" x2="682" y2="262"/>
-  </g>
+  <!-- Upward arrows from PUBLIC lobby -->
+  <line x1="93" y1="224" x2="93" y2="205" stroke="#0F766E" stroke-width="1.6" marker-end="url(#tTeal)"/>
+  <line x1="277" y1="224" x2="277" y2="205" stroke="#B45309" stroke-width="1.6" marker-end="url(#tAmber)"/>
 
-  <!-- Step 1: Worker writes candidate in sandbox (hatched = untrusted until verified) -->
-  <rect x="24" y="72" width="120" height="32" rx="4" fill="url(#hatch)" stroke="#D97706"/>
-  <text x="84" y="86" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#92400E">Ephemeral Worktree</text>
-  <text x="84" y="98" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#78350F">refs/cand/&lt;run_id&gt;</text>
+  <!-- PUBLIC Lobby -->
+  <rect x="26" y="226" width="318" height="46" rx="4" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="185" y="241" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.4" font-weight="700" fill="#1E3A5F">PUBLIC LOBBY (Shared Ground Floor)</text>
+  <text x="185" y="254" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#334155">Going public: scrub names, paths &amp; tokens first</text>
+  <text x="185" y="265" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#334155">Untrusted text in: parse with a zero-tool model</text>
 
-  <line x1="144" y1="88" x2="174" y2="88" stroke="#1E3A5F" stroke-width="1.5" marker-end="url(#tNavy)"/>
+  <!-- RIGHT PANEL: Crash-Safe Outbox State Machine -->
+  <rect x="368" y="34" width="378" height="248" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="380" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#0F766E">B. Crash-Safe Outbox (Check Remote State First)</text>
 
-  <!-- Step 2: Git merge-tree + CAS -->
-  <rect x="176" y="72" width="118" height="46" rx="4" fill="#F0FDFA" stroke="#0F766E"/>
-  <text x="235" y="85" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.3" font-weight="700" fill="#0F766E">merge-tree --write-tree</text>
-  <text x="235" y="96" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#134E4A">Require rc=0 → Verify</text>
-  <text x="235" y="108" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#134E4A">update-ref CAS (dirty safe)</text>
+  <!-- Step 1: PENDING -->
+  <rect x="382" y="62" width="154" height="40" rx="4" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="459" y="77" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#1E3A5F">1. PENDING</text>
+  <text x="459" y="90" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#334155">Save tracking key locally first</text>
 
-  <!-- Step 3: DIFC Gate -->
-  <line x1="294" y1="106" x2="324" y2="128" stroke="#1E3A5F" stroke-width="1.5" marker-end="url(#tNavy)"/>
-  <rect x="326" y="114" width="126" height="52" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
-  <text x="389" y="128" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#92400E">DIFC Lattice Check</text>
-  <text x="389" y="140" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.1" fill="#78350F">label(P) ⊑ ceiling(sink)</text>
-  <text x="389" y="151" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#991B1B">PERS ⊔ WORK = SECRET ✕</text>
-  <text x="389" y="161" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#0F766E">Redact → Sanitize → Endorse</text>
+  <!-- Arrow 1 -> 2 -->
+  <line x1="536" y1="82" x2="574" y2="82" stroke="#1E3A5F" stroke-width="1.6" marker-end="url(#tNavy)"/>
 
-  <!-- Step 4: Outbox Durable Commit BEFORE Side Effect -->
-  <line x1="452" y1="142" x2="478" y2="142" stroke="#0F766E" stroke-width="1.5" marker-end="url(#tTeal)"/>
-  <rect x="480" y="122" width="120" height="44" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.6"/>
-  <text x="540" y="135" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.8" font-weight="700" fill="#1E3A5F">DPR Durable Commit</text>
-  <text x="540" y="146" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#334155">UUIDv7 key + DPR SHA</text>
-  <text x="540" y="158" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7" fill="#0F766E">synchronous=FULL → PENDING</text>
+  <!-- Step 2: SENDING -->
+  <rect x="578" y="62" width="154" height="40" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+  <text x="655" y="77" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.2" font-weight="700" fill="#92400E">2. SENDING</text>
+  <text x="655" y="90" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#78350F">Call email, webhook, or push</text>
 
-  <!-- Step 5: Dispatch + Mid-Flight SIGKILL Crash -->
-  <line x1="540" y1="166" x2="540" y2="182" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#tNavy)"/>
-  <rect x="480" y="184" width="120" height="24" rx="3" fill="#FEF2F2" stroke="#DC2626"/>
-  <text x="540" y="199" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.5" font-weight="700" fill="#B91C1C">SENDING ⚡ SIGKILL CRASH</text>
+  <!-- Arrow 2 -> Crash -->
+  <line x1="655" y1="102" x2="655" y2="118" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#tRed)"/>
 
-  <line x1="600" y1="196" x2="626" y2="196" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#tRed)"/>
-  <rect x="628" y="178" width="110" height="36" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-  <text x="683" y="192" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.5" font-weight="700" fill="#0F172A">Did Sink Accept?</text>
-  <text x="683" y="204" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#B91C1C">Outcome Unknown</text>
+  <!-- Crash box -->
+  <rect x="578" y="122" width="154" height="36" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="655" y="137" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="#B91C1C">⚡ Crash Before Reply</text>
+  <text x="655" y="149" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#7F1D1D">Did remote server accept?</text>
 
-  <!-- Step 6: Recovery -> UNKNOWN_RECONCILE -->
-  <line x1="540" y1="208" x2="540" y2="224" stroke="#0F766E" stroke-width="1.5" marker-end="url(#tTeal)"/>
-  <rect x="476" y="226" width="128" height="34" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
-  <text x="540" y="240" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.3" font-weight="700" fill="#0F766E">UNKNOWN_RECONCILE</text>
-  <text x="540" y="252" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" fill="#134E4A">Never blind-retry non-idemp.</text>
+  <!-- Arrow Crash -> NEEDS_CHECK -->
+  <line x1="578" y1="140" x2="540" y2="140" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#tRed)"/>
 
-  <!-- Read-only probe arrow -->
-  <path d="M 604 242 L 683 242 L 683 216" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#tTeal)"/>
-  <text x="668" y="255" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7" font-weight="600" fill="#0F766E">Read-only receipt probe</text>
+  <!-- Step 3: NEEDS_CHECK -->
+  <rect x="382" y="122" width="154" height="36" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="459" y="137" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" font-weight="700" fill="#0F766E">3. NEEDS_CHECK</text>
+  <text x="459" y="149" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#134E4A">Marked on restart (no blind retry)</text>
 
-  <!-- Left bottom callout: Honest distributed systems limit -->
-  <rect x="16" y="182" width="444" height="78" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="26" y="197" font-family="Noto Sans, sans-serif" font-size="8.3" font-weight="700" fill="#1E3A5F">Critical Distributed-Systems Honesty Boundary</text>
-  <text x="26" y="210" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">1. Git and SQLite do not share one atomic transaction: persist intent before ref update or dispatch.</text>
-  <text x="26" y="222" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">2. Local fsync (synchronous=FULL) cannot resolve a crash between remote acceptance and local ACK.</text>
-  <text x="26" y="234" font-family="Noto Sans, sans-serif" font-size="7.5" fill="#334155">3. Where an external API offers neither idempotency keys nor read-back lookup, mark state</text>
-  <text x="26" y="245" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.3" fill="#B91C1C">   UNKNOWN_RECONCILE → escalate to human rather than silently duplicating side effects.</text>
+  <!-- Arrow NEEDS_CHECK -> Lookup -->
+  <line x1="459" y1="158" x2="459" y2="174" stroke="#0F766E" stroke-width="1.6" marker-end="url(#tTeal)"/>
 
-  <text x="16" y="281" font-family="Noto Sans, sans-serif" font-size="7.8" fill="#475569">Hatched = untrusted until verified. Dirty human working trees stay 100% untouched via dedicated integration refs (`refs/heads/main-integrated`).</text>
+  <!-- Step 4: Read-only remote lookup -->
+  <rect x="382" y="178" width="350" height="36" rx="4" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+  <text x="557" y="193" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.2" font-weight="700" fill="#1E3A5F">4. Read-Only Remote Lookup (or Active Receiver Key Window)</text>
+  <text x="557" y="205" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#334155">Check your statement / remote log before touching the network again</text>
+
+  <!-- Outcome arrows -->
+  <line x1="466" y1="214" x2="466" y2="228" stroke="#0F766E" stroke-width="1.6" marker-end="url(#tTeal)"/>
+  <line x1="648" y1="214" x2="648" y2="228" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#tRed)"/>
+
+  <!-- Outcome Left: DONE / Safe Retry -->
+  <rect x="382" y="232" width="168" height="40" rx="4" fill="#0F766E"/>
+  <text x="466" y="247" text-anchor="middle" font-family="JetBrainsMono Nerd Font, monospace" font-size="8" font-weight="700" fill="#FFFFFF">DONE (or Verified Retry)</text>
+  <text x="466" y="261" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#CCFBF1">Sent = DONE · Missing = safe retry</text>
+
+  <!-- Outcome Right: Ask Human -->
+  <rect x="564" y="232" width="168" height="40" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="648" y="247" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.1" font-weight="700" fill="#B91C1C">Uncertain → Ask Human</text>
+  <text x="648" y="261" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#7F1D1D">No lookup, or 404 after key expiry</text>
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 4</span>Left: keeping personal, work, and public data separated. Right: checking remote state after a crash instead of blindly retrying.</figcaption></figure>
 
@@ -2274,7 +2341,7 @@ dialog.fig-spotlight::backdrop {
           </p>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Prioritize and Unfreeze a Queue</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="Check my live AI quota windows first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.">Copy prompt</button></div><p class="prompt-text">Check my live AI quota windows first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Prioritize and Unfreeze a Queue</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Rank Backlog &amp; Unfreeze Jobs</span><button class="copy-prompt-btn" type="button" data-prompt="If a quota-check tool is available, check usage first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.">Copy prompt</button></div><p class="prompt-text">If a quota-check tool is available, check usage first. Rank my open backlog by human time saved: keep heavy edits on my primary model only below 70%, shift routine checks to scripts or cheaper models above 80%, hold at 90%, and only give cleanup priority to clutter untouched for 30+ days. Report the age of the oldest approved waiting job, remove any unrequested gates blocking local jobs, run them end to end, and show verified output.</p></div></div>
 
         <div class="pause-check-card"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p>Your main AI subscription hits 85% of its weekly window, and three approved tasks are waiting: (a) a large multi-file refactor, (b) a plain script that checks broken links, and (c) polishing comments on working code. Which runs now, which waits, and what single number catches if an agent silently froze the queue?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary>Reveal the answer</summary><div class="pc-a"><p>Run <strong>(b)</strong> the zero-token link-check script now. Hold <strong>(a)</strong> the large refactor until quota resets so you keep headroom below 90%. Skip or defer <strong>(c)</strong> because the review cost outweighs the payoff. To catch a silent stall, track the <strong>age of the oldest approved job still waiting untouched</strong>.</p></div></details></div>
       </section>
@@ -2289,13 +2356,50 @@ dialog.fig-spotlight::backdrop {
             <span class="ex-num">Step 1 &middot; Scope &amp; Acceptance Test</span>
             <h4>Define one small task and how you will test it</h4>
             <p>Write down what &ldquo;done&rdquo; looks like in three plain sentences before opening a coding chat: the exact input, the expected output, and one command you can run from the terminal to verify it. List what is explicitly out of scope so the agent does not rewrite unrelated files.</p>
-            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState workflow</a></p>
+            <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> (a plain-file workflow template)</p>
           </li>
 
           <li class="exercise-step">
             <span class="ex-num">Step 2 &middot; Plain-File State</span>
             <h4>Put project rules and current state in plain files</h4>
-            <p>Add three small Git-tracked files to the repo root: <code>PROJECT.md</code> (the goal and boundaries), <code>AGENTS.md</code> (the exact test command and your hard limits), and <code>STATE.yaml</code> (the single task in progress). Start the agent by telling it to read those three files first instead of pasting paragraphs into chat.</p>
+            <p>Add four small Git-tracked files to the repo root: <code>PROJECT.md</code> (the goal and boundaries), <code>AGENTS.md</code> (the exact test command and your hard limits), <code>STATE.yaml</code> (the single task in progress), and an append-only <code>LOG.md</code> (dated notes of what changed and what verified it). Start the agent by telling it to read those files first instead of pasting paragraphs into chat.</p>
+            <details class="starter-templates">
+              <summary>Show 5-line starter templates (4 files)</summary>
+              <div class="tpl-grid">
+                <div class="tpl-card">
+                  <div class="tpl-head">PROJECT.md</div>
+                  <pre class="tpl-code"># Project: [Name]
+Goal: [One sentence on what this does]
+Non-goals: [What not to touch]
+Done means: [Exact observable output]
+Verify command: pytest -q</pre>
+                </div>
+                <div class="tpl-card">
+                  <div class="tpl-head">AGENTS.md</div>
+                  <pre class="tpl-code">Test command: pytest -q (must fail on a planted bug).
+Hard limits: no secrets, no external sends/pushes, no editing others' dirty files.
+No unrequested DRY_RUN flags, daily caps, or bare || true.
+Public text: pass the cold-reader test (define terms on first use, check parity).
+Keep fixes scoped to STATE.yaml.</pre>
+                </div>
+                <div class="tpl-card">
+                  <div class="tpl-head">STATE.yaml</div>
+                  <pre class="tpl-code">task: "Fix CSV export missing header"
+scope: ["src/export.py", "tests/test_export.py"]
+status: in_progress
+verify: "pytest tests/test_export.py"
+next: "Run blind diff review in a fresh session"</pre>
+                </div>
+                <div class="tpl-card">
+                  <div class="tpl-head">LOG.md</div>
+                  <pre class="tpl-code">## 2026-12-14 — Initialized plain-file state
+- Scope: src/export.py header fix.
+- Verify: pytest tests/test_export.py.
+- Traps: keep legacy delimiter untouched.
+- Commit: pending.</pre>
+                </div>
+              </div>
+            </details>
             <p class="ex-link">Read more: <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates and checklists</a></p>
           </li>
 
@@ -2327,12 +2431,12 @@ dialog.fig-spotlight::backdrop {
             <li><strong>Before starting:</strong> Is the goal, non-goal, and exact test command written in <code>PROJECT.md</code> and <code>AGENTS.md</code>?</li>
             <li><strong>During work:</strong> Are chats staying under ~100 turns, and are live usage quotas below 90% before spawning parallel workers?</li>
             <li><strong>Before trusting green tests:</strong> Did the real app run, and did a deliberate planted bug make the test suite fail?</li>
-            <li><strong>Before pushing or sending:</strong> Did a fresh session inspect the raw diff, and did a secret scan pass with zero work or personal data leaks?</li>
+            <li><strong>Before pushing or sending:</strong> Did a fresh session inspect the raw diff, did any public text pass the cold-reader test, and did a secret scan pass with zero work or personal data leaks?</li>
             <li><strong>Before closing:</strong> Are verified facts and the exact next step saved to plain files so tomorrow&rsquo;s session can start fresh?</li>
           </ul>
         </div>
 
-        <div class="prompt-box"><div class="prompt-kicker label">Prompt You Can Copy · Run the Five-Step Exercise</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">Kick Off One Clean Task</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and show the raw git diff plus a five-line LOG.md entry.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and show the raw git diff plus a five-line LOG.md entry.</p></div></div>
+        <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Run the Five-Step Exercise</div><div class="prompt-item"><div class="prompt-head"><span class="p-label">1. Build &amp; Test (Worker Session)</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and append a five-line entry to LOG.md. Stop and print the raw git diff.">Copy prompt</button></div><p class="prompt-text">Read PROJECT.md, STATE.yaml, and AGENTS.md first. Implement only the scoped task in STATE.yaml without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug to confirm the test fails, revert the bug, and append a five-line entry to LOG.md. Stop and print the raw git diff.</p></div><div class="prompt-item"><div class="prompt-head"><span class="p-label">2. Blind Review (Fresh Session)</span><button class="copy-prompt-btn" type="button" data-prompt="Review ONLY this raw git diff with zero prior chat history. Ignore reassuring code comments. Check the diff against the hard limits in AGENTS.md and list concrete ways the change could break, miss edge cases, or confuse a cold reader.">Copy prompt</button></div><p class="prompt-text">Review ONLY this raw git diff with zero prior chat history. Ignore reassuring code comments. Check the diff against the hard limits in AGENTS.md and list concrete ways the change could break, miss edge cases, or confuse a cold reader.</p></div></div>
 
         <div class="callout">
           <div class="kicker label">Where to read next</div>
@@ -2355,7 +2459,7 @@ dialog.fig-spotlight::backdrop {
   </footer>
 </div>
 
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
@@ -2367,9 +2471,9 @@ dialog.fig-spotlight::backdrop {
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-ftitle">Guides <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>
