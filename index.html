@@ -1464,7 +1464,27 @@ dialog.fig-spotlight::backdrop {
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 0</span>The Layer 9 / Layer 8 mental model: you manage direction and environment at Layer 9, AI workers execute at Layer 8 from plain-file state, and Layers 1–7 hold runnable proof.</figcaption></figure>
 
-        <h3>Five Habits That Keep the Mental Model Working</h3>
+        <h3>Why Context in Files Matters: The Compiler (and the Lens)</h3>
+        <p>
+          If you build software, think of your plain Git-tracked files (<code>PROJECT.md</code>,
+          <code>STATE.yaml</code>, <code>AGENTS.md</code>, examples, and tests) as your <strong>source code</strong>,
+          the AI agent as a <strong>probabilistic compiler</strong>, and the resulting code, configs, guides, or slides
+          as the <strong>compiled artifact</strong>. No experienced developer hand-patches a compiled binary while
+          leaving the source code stale, because the very next build wipes the patch or reproduces the same bug. The
+          same rule holds here: if you keep critical rules and decisions trapped in a throwaway chat instead of written
+          into your files, every new session compiles from stale source. Fix the files and re-run rather than arguing
+          with the compiler, and verify every run with real tests because a probabilistic compiler can still vary from
+          one build to the next.
+        </p>
+        <p>
+          Or, if you prefer a more poetic picture: <strong>you are the light source, AI is the lens, and your work is
+          the projection.</strong> A lens focuses, scales, and shapes whatever passes through it, but it cannot invent
+          light that is not there. When your intent, standards, or written context are dim, scattered, or contradictory,
+          swapping in a newer lens only projects the same blur faster onto the wall. Sharpen the source in your files,
+          and the projection snaps into focus.
+        </p>
+
+        <h3>Four Habits That Keep the Mental Model Working</h3>
         <ul>
           <li>
             <strong>Treat recurring agent mistakes as environment bugs first.</strong> A human teammate absorbs your
@@ -1497,12 +1517,6 @@ dialog.fig-spotlight::backdrop {
             rename fifty files or check broken links. Put deterministic scripts first (repeatable, zero tokens),
             smaller or cheaper models on mechanical bulk tasks, your strongest model on design and hard diagnosis, and
             a fresh independent worker on verification.
-          </li>
-          <li>
-            <strong>Treat plain files as source code, and the agent as an unreliable compiler.</strong> Keep goals,
-            rules, and current state in small Git-tracked files rather than buried inside one vendor&rsquo;s chat log.
-            Because models are probabilistic, two runs from the same files can still differ, which is why runnable
-            proof matters more than confident prose.
           </li>
         </ul>
 
