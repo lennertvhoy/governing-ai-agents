@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-FdBuy4H58oi9XKUY/i4Xgmt8Jy3C3o8pUdJA8CLTCX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-nTnlSqyKiNn+r2wCEryTTjS+3YjRby2Lsh9j4sMmcMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -585,6 +585,111 @@ h1 { margin: 0.45rem 0 0; font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.2rem); li
 }
 .overview-end-card p { margin: 0 0 0.75rem; font-size: 0.96rem; }
 .overview-end-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* 31-Second Visual Overview Video Deck */
+.video-deck {
+  margin: 0.35rem 0 1.45rem;
+  border: 1px solid var(--ink);
+  border-top: 3px solid var(--accent);
+  background-color: var(--panel);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.75rem 1.75rem;
+  scroll-margin-top: 3.6rem;
+}
+.media-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  padding: 0.72rem clamp(0.9rem, 2.5vw, 1.35rem);
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(90deg, var(--accent-soft), var(--foam-soft) 55%, var(--paper));
+}
+.media-head-title {
+  display: flex; flex-direction: column; gap: 0.14rem;
+}
+.media-head .kicker { color: var(--accent); }
+.media-head h2 {
+  margin: 0; border: 0; padding: 0;
+  font-size: clamp(1.06rem, 0.96rem + 0.45vw, 1.24rem);
+  line-height: 1.25; font-weight: 640; letter-spacing: -0.01em; color: var(--ink);
+}
+.media-body { padding: 0.95rem clamp(0.9rem, 2.5vw, 1.35rem) 1.15rem; }
+.media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #11111b;
+}
+.media-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #11111b;
+}
+.media-video::cue {
+  background-color: rgba(17, 17, 27, 0.88);
+  color: #f8fafc;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.media-caption {
+  margin: 0.72rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.media-actions {
+  margin-top: 0.75rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+}
+.media-transcript {
+  margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--rule);
+}
+.media-transcript summary {
+  display: inline-block; padding: 0.34rem 0.68rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); cursor: pointer;
+}
+.media-transcript summary:hover { border-color: var(--accent); background: var(--accent-soft); }
+.media-transcript-body {
+  margin-top: 0.75rem; padding: 0.85rem 1rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper);
+}
+.media-chapters {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+  margin-bottom: 0.8rem; padding-bottom: 0.72rem;
+  border-bottom: 1px solid var(--rule);
+}
+.media-seek {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.71rem; font-weight: 500;
+  padding: 0.34rem 0.62rem; min-height: 2rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--panel); color: var(--ink);
+  cursor: pointer;
+}
+.media-seek:hover, .media-seek:focus-visible {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
+.media-seek .seek-time {
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.media-lines {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 0.55rem;
+  font-size: 0.94rem; line-height: 1.52; color: var(--ink);
+}
+.media-lines li { margin: 0; }
+.media-line-time {
+  display: inline-block; min-width: 2.8rem;
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 500;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
 
 /* Unified Audio Deck + Chapter Index */
 .audio-deck {
@@ -1269,7 +1374,7 @@ dialog.fig-spotlight::backdrop {
     @top-left { content: none; border: none; }
     @top-right { content: none; border: none; }
   }
-  .skip-link, .progress, .top-actions, .hero-paths, .audio-deck, .mini-player, .ch-listen, .ch-play-pill, .ch-text-pill, .rm-jump-depth, .pr-deep-cue, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .depth-notice, .studystate-bar, .end .actions, .screen-only, .pc-nudge, .transcript-details, .depth-bar, .depth-sticky, .depth-compact, [data-depth-only="overview"], [data-depth-only="practical"] { display: none !important; }
+  .skip-link, .progress, .top-actions, .hero-paths, #video-overview, .video-deck, .media-card, .media-transcript, .audio-deck, .mini-player, .ch-listen, .ch-play-pill, .ch-text-pill, .rm-jump-depth, .pr-deep-cue, .copy-prompt-btn, .fig-tools, .fig-zoom-btn, .fig-spotlight, .toast, .depth-notice, .studystate-bar, .end .actions, .screen-only, .pc-nudge, .transcript-details, .depth-bar, .depth-sticky, .depth-compact, [data-depth-only="overview"], [data-depth-only="practical"] { display: none !important; }
   .print-only { display: inline; }
   :root {
     --paper: #ffffff;
@@ -1799,7 +1904,7 @@ dialog.fig-spotlight::backdrop {
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN · NL · FR</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
         </div>
@@ -1845,8 +1950,11 @@ dialog.fig-spotlight::backdrop {
         <p class="payoff">
           Every new AI session acts like a sharp specialist on their first day at your company: quick to answer,
           fluent, and happy to guess whenever context is missing. Four years of running AI agents daily taught me that
-          the real leverage is rarely a cleverer prompt. It is the simple environment around the AI: shared written
-          memory, real checks that catch mistakes, six clear boundaries, and knowing what stays uniquely human.
+          both passive defaults fail: blindly trusting fluent output builds cognitive debt (the gap between what you
+          ship and what you still understand) and hides stalled work behind
+          green dashboards, while banning the tools leaves teams unprepared. The third path is deliberate governance:
+          shared written memory, independent checks that catch real mistakes, six clear boundaries, and knowing what
+          stays uniquely human.
         </p>
         <p class="scope-line" data-depth-min="practical">
           Works with any coding agent (Claude Code, Codex, OpenCode, Gemini CLI, Cursor, or GitHub Copilot) on Linux, macOS, or Windows for all core workflows; two Linux-only recipes in Chapters 5 and 6 are marked explicitly.
@@ -1908,7 +2016,7 @@ dialog.fig-spotlight::backdrop {
       <div class="roadmap-grid" role="navigation" aria-label="Chapters and audio timestamps">
         <article class="rm-card rm-opener">
           <div class="rm-head">
-            <a class="rm-title-link" href="#mental-model"><span class="rm-num label">Start</span><span class="rm-title">Before the Techniques: Working at Layer 9</span></a>
+            <a class="rm-title-link" href="#mental-model"><span class="rm-num label">Start</span><span class="rm-title">Before the Techniques: Working at Layer 9 (Human Governance)</span></a>
             <span class="ch-text-pill" aria-label="Text-only opener">Opener</span>
           </div>
           <p class="rm-desc">Why every fresh AI chat acts like a brilliant Day-One hire with total amnesia, and why the environment around the AI matters more than clever prompts.</p>
@@ -2030,6 +2138,55 @@ dialog.fig-spotlight::backdrop {
       </div>
     </section>
 
+    <!-- Sleek 31-Second Visual Overview Video Deck -->
+    <section id="video-overview" class="media-card video-deck" aria-labelledby="video-overview-heading">
+      <div class="media-head">
+        <div class="media-head-title">
+          <span class="kicker label">Watch in 31 Seconds &middot; Visual Overview</span>
+          <h2 id="video-overview-heading">Working at Layer 9: Human Governance Over AI Workers</h2>
+        </div>
+        <div class="top-actions">
+          <a class="linkbtn" href="media/explainer-veo-v1.mp4" download>Download MP4 &middot; 3.3 MiB</a>
+        </div>
+      </div>
+      <div class="media-body">
+        <div class="media-frame">
+          <video id="explainer-video" class="media-video" controls preload="none" playsinline width="1280" height="720" poster="media/explainer-veo-poster-v1.jpg" aria-describedby="explainer-video-caption">
+            <source src="media/explainer-veo-v1.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="media/explainer-veo-v1.vtt" default>
+          </video>
+        </div>
+        <p id="explainer-video-caption" class="media-caption">
+          A 31-second visual overview of Layer 9 (human governance above the 7 technical layers and Layer 8 AI workers): catching silent queue stalls, separating verification from execution, and keeping human boundaries clear. Video loads only when you press play.
+        </p>
+        <div class="media-actions">
+          <a class="linkbtn primary" href="#mental-model">Start reading Chapter 0 below &darr;</a>
+          <a class="linkbtn" href="#audio-guide">Jump to Audio Guide (28 min) &darr;</a>
+        </div>
+        <div class="media-actions" aria-label="Extended companion downloads">
+          <span class="label">Extended companions (GitHub Release):</span>
+          <a class="linkbtn" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Compiling_Intent__Architecting_the_Layer_9_Environment.mp4" target="_blank" rel="noopener noreferrer">7:14 Visual Explainer MP4 (55.8 MiB)</a>
+          <a class="linkbtn" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Why_AI_Coding_Agents_Freeze.m4a" target="_blank" rel="noopener noreferrer">24:18 AI Podcast Discussion M4A (17.0 MiB)</a>
+          <a class="linkbtn" href="https://github.com/lennertvhoy/governing-ai-agents/releases/download/companions-v1/Environment_Engineering_at_Layer_9.pptx" target="_blank" rel="noopener noreferrer">15-Slide Visual Deck PPTX (17.1 MiB)</a>
+        </div>
+        <details class="media-transcript">
+          <summary>Chapters &amp; full transcript (0:31)</summary>
+          <div class="media-transcript-body">
+            <div class="media-chapters" role="group" aria-label="Video chapters">
+              <button class="media-seek" type="button" data-seek="0"><span class="seek-time">0:00</span> Silent queue stalls</button>
+              <button class="media-seek" type="button" data-seek="8.5"><span class="seek-time">0:08</span> Independent verification</button>
+              <button class="media-seek" type="button" data-seek="18.7"><span class="seek-time">0:19</span> Moving up to Layer 9</button>
+            </div>
+            <ol class="media-lines">
+              <li><span class="media-line-time">0:00</span> Your agent dashboard can stay calm and green while almost every real task sits frozen behind a quiet queue gate.</li>
+              <li><span class="media-line-time">0:08</span> An agent should never grade its own homework. A separate verifier checks the actual output artifact before any claim counts as done.</li>
+              <li><span class="media-line-time">0:19</span> When software handles the execution layers, your job moves up to Layer 9: setting clear intent, boundaries, and verification. Full monograph linked below.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- Sleek Spoken Audio Guide (paired with the Chapter Map above) -->
     <section id="audio-guide" class="audio-deck" aria-label="Spoken Audio Guide">
       <div class="audio-head">
@@ -2104,12 +2261,13 @@ dialog.fig-spotlight::backdrop {
         <p>
           With AI workers, there is one sharp twist: <strong>every fresh session is a fast, capable new hire on their
           first day.</strong> They arrive with zero institutional memory, high confidence, and a habit of smoothly
-          guessing whenever information is missing. In practice, <strong>a large share of &ldquo;agent mistakes&rdquo;
-          are actually user errors</strong>: unclear goals, missing constraints, or a cluttered thread that buries the
-          signal. Most people spend their energy hunting for a slightly smarter model or clever prompt tricks. The real
-          leverage is <strong>everything around the model</strong>: building systems and frameworks that deliver the
-          exact context a worker needs right when it needs it, while keeping context size small at all times so
-          reasoning stays sharp.
+          guessing whenever information is missing. In practice, <strong>failures come from both directions</strong>:
+          models genuinely hallucinate, skip files, and bluff, <strong>and</strong> underspecified goals, missing
+          boundaries, or bloated threads make those failures far worse. That is why clear context going in must always
+          pair with independent verification coming out. Most people spend their energy hunting for a slightly smarter
+          model or clever prompt tricks. The real leverage is <strong>everything around the model</strong>: building
+          systems and frameworks that deliver the exact context a worker needs right when it needs it, while keeping
+          context size small at all times so reasoning stays sharp.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -3987,7 +4145,7 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span>Less Scaffolding, Higher Abstraction: The Human Job at Layer 9<button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:56">&#9654; Listen &middot; 20:56</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>Anyone who adopted AI early remembers two frustrations. First, the tools were brittle, so teams built thick layers of custom workarounds and templates around them. Second, early models needed constant <strong>conceptual handholding</strong>: slicing every task into tiny mechanical steps and micromanaging every detail.</p><p>Both are fading fast. That leaves the real human question at the heart of this guide: <strong>as AI absorbs lower-level work, what is the human actually supposed to do, how do we protect our focus, and what stays uniquely ours even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old workarounds, and smarter AI removed step-by-step handholding. Climb one rung higher, protect human focus, and own the decisions that stay human.<b class="sub-b">Start here</b>Drop one outdated AI rule or micromanagement habit this week, keep parallel AI streams to two or three, and invest that freed time in sharper judgment.</aside></div><div class="annotated" data-depth-min="practical"><div><p>If you started using coding agents early, you remember two separate frustrations. First, the tools were brittle, so we built thick scaffolding of templates, hooks, and wrapper scripts around them. Second, the models themselves were less capable, so you had to operate at a low abstraction level and do constant <strong>conceptual handholding</strong>: slicing problems into tiny mechanical steps, spelling out every intermediate link, and micromanaging how code was written.</p><p>Both are fading fast. That leaves the real question at the heart of this guide: <strong>as models climb in intelligence and absorb lower-level work, what is the human actually supposed to do, how do we keep our focus, and how do we keep contributing even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old scaffolding, and smarter models removed low-level conceptual handholding. Stop mourning yesterday&#x27;s keyboard craft: climb higher, protect focus, and own what stays human.<b class="sub-b">Start here</b>Delete one obsolete workaround or step-by-step prompt ritual this week, cap active parallel streams to 2–3, and spend the freed energy framing bigger problems.</aside></div>
+        <div class="annotated" data-depth-only="overview"><div><p>Anyone who adopted AI early remembers two frustrations. First, the tools were brittle, so teams built thick layers of custom workarounds and templates around them. Second, early models needed constant <strong>conceptual handholding</strong>: slicing every task into tiny mechanical steps and micromanaging every detail.</p><p>Both are fading fast. That leaves the real human question at the heart of this guide: <strong>as AI absorbs lower-level work, what is the human actually supposed to do, how do we protect our focus, and what stays uniquely ours even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old workarounds, and smarter AI removed step-by-step handholding. Climb one rung higher, protect human focus, and own the decisions that stay human.<b class="sub-b">Start here</b>Drop one outdated AI rule or micromanagement habit this week, keep parallel AI streams to two or three, and invest that freed time in sharper judgment.</aside></div><div class="annotated" data-depth-min="practical"><div><p>If you started using coding agents early, you remember two separate frustrations. First, the tools were brittle, so we built thick scaffolding of templates, hooks, and wrapper scripts around them. Second, the models themselves were less capable, so you had to operate at a low abstraction level and do constant <strong>conceptual handholding</strong>: slicing problems into tiny mechanical steps, spelling out every intermediate link, and micromanaging how code was written.</p><p>Both are fading fast. That leaves the real question at the heart of this guide: <strong>as models climb in intelligence and absorb lower-level work, what is the human actually supposed to do, how do we keep our focus, and how do we keep contributing even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old scaffolding, and smarter models removed low-level conceptual handholding. Keep enough lower-level grounding to spot a bluff, then climb higher, protect focus, and own what stays human.<b class="sub-b">Start here</b>Delete one obsolete workaround or step-by-step prompt ritual this week, cap active parallel streams to 2–3, and spend the freed energy framing bigger problems.</aside></div>
 
         <h3>1. Why Less Scaffolding, and Less Conceptual Handholding, Is Needed Now</h3>
         <p>
@@ -4428,7 +4586,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
         <h3>5. Bandwidth, Brain-Computer Interfaces, and What Humans Contribute Further Ahead</h3>
         <p>
-          Once you work at Layer 9 every day, a slightly transhumanist question pops up naturally: fast models stream
+          Once you work at Layer 9 every day, a practical interface question pops up naturally: fast models stream
           thousands of words a minute while we poke 50 to 80 words a minute through a mechanical keyboard layout
           invented in the 1870s. Could <strong>brain-computer interfaces</strong> (BCIs, devices that read or stimulate
           neural signals directly) widen that pipe?
@@ -4696,7 +4854,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
 
       <div class="callout">
         <div class="kicker label">Where to read next</div>
-        <p>Browse the standalone workflows and interactive labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a>, read the offline AI security audit write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>, or see all public projects on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
+        <p>For the human-judgment and teaching side of proactive AI, read <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/"><strong>Conscious Delegation</strong></a> and the <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/"><strong>Classroom AI Toolkit</strong></a>. For why capable local hardware makes verified defensive automation unavoidable, read the <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/"><strong>Tor-Routed Local Agent</strong></a> write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>. You can also browse standalone workflows and interactive labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a> or see all public projects on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
       </div>
     </article>
   </main>
@@ -5473,6 +5631,52 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       }
       spotReturnFocus = null;
     });
+  }
+
+  // 31-Second Visual Overview Video Chapter Seek
+  var explainerVideo = document.getElementById('explainer-video');
+  if (explainerVideo) {
+    document.querySelectorAll('#video-overview .media-seek').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sec = parseFloat(btn.getAttribute('data-seek') || '0');
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        if (audio && !audio.paused) {
+          audio.pause();
+        }
+        function jumpAndPlay() {
+          try { explainerVideo.currentTime = sec; } catch (e) {}
+          var p = explainerVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        }
+        if (explainerVideo.readyState >= 1) {
+          jumpAndPlay();
+        } else {
+          explainerVideo.addEventListener('loadedmetadata', function onMeta() {
+            explainerVideo.removeEventListener('loadedmetadata', onMeta);
+            jumpAndPlay();
+          });
+          explainerVideo.load();
+          var p0 = explainerVideo.play();
+          if (p0 && typeof p0.catch === 'function') {
+            p0.catch(function () {});
+          }
+        }
+      });
+    });
+    explainerVideo.addEventListener('play', function () {
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+    });
+    if (audio) {
+      audio.addEventListener('play', function () {
+        if (!explainerVideo.paused) {
+          explainerVideo.pause();
+        }
+      });
+    }
   }
 })();
 </script>
