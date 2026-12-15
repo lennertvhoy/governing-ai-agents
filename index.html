@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-nTnlSqyKiNn+r2wCEryTTjS+3YjRby2Lsh9j4sMmcMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-yqU2HLslsTZQ9gjekdBPEbHVC5hE8zc7ikrUHeWSxXY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -4535,12 +4535,13 @@ SELECT COUNT(*) AS verified_completions_24h
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 10</span>Left: computing's climb up the abstraction ladder and the human bandwidth hourglass (~10 bits/s conscious output vs. ~10 million bits/s visual intake). Right: what humans contribute today and what stays human even further ahead.</figcaption></figure>
 
-        <h3>5. Bandwidth, Brain-Computer Interfaces, and What Humans Contribute Further Ahead</h3>
+        <h3>5. Bandwidth, Non-Invasive Interfaces, and What Humans Contribute Further Ahead</h3>
         <p>
           Once you work at Layer 9 every day, a practical interface question pops up naturally: fast models stream
           thousands of words a minute while we poke 50 to 80 words a minute through a mechanical keyboard layout
-          invented in the 1870s. Could <strong>brain-computer interfaces</strong> (BCIs, devices that read or stimulate
-          neural signals directly) widen that pipe?
+          invented in the 1870s. Do we need <strong>brain-computer interfaces</strong> (BCIs, devices that read or
+          stimulate neural signals directly) to widen that pipe, or are simpler, non-invasive interfaces already
+          enough?
         </p>
         <p>
           Physics and neuroscience offer a grounded reality check. In a landmark <em>Neuron</em> paper published in late
@@ -4550,19 +4551,42 @@ SELECT COUNT(*) AS verified_completions_24h
           information, and spoken language across 17 languages converges around 39 bits per second.
         </p>
         <p>
-          Clinical implants from 2025 and 2026 are genuine medical breakthroughs for paralysis, from Neuralink&rsquo;s
-          11.3 bits-per-second cursor milestone and Synchron&rsquo;s native iPad control to speech neuroprostheses at
-          Stanford and the University of California, San Francisco, alongside early imagined-speech decoding that still
-          runs at 26% to 54% word error rates. On the non-invasive side, wrist <strong>surface EMG</strong>
-          (electromyography, wearable sensors reading motor nerve signals at the skin) bands already decode around 21
-          words per minute of invisible handwriting.
+          Because conscious output is already the tightest bottleneck, <strong>non-invasive interfaces available today
+          often beat typing without touching your skull</strong>:
+        </p>
+        <ul>
+          <li>
+            <strong>Voice mode and text-to-speech (TTS):</strong> Speaking runs closer to 130 to 160 words per minute
+            than 60 on a keyboard, making live voice mode and dictation ideal for thinking aloud, reviewing plans, or
+            working away from the desk. On the return path, <strong>TTS</strong> (synthesized spoken audio) turns long
+            agent summaries and status reports into hands-free listening while your eyes stay on code, diagrams, or
+            the room around you.
+          </li>
+          <li>
+            <strong>Camera, screen vision, and gesture or gaze input:</strong> Pointing a camera at a whiteboard
+            sketch, handwritten notebook, or hardware rig&mdash;or sharing a live window&mdash;conveys spatial context
+            in one frame instead of three paragraphs of typed explanation. Combined with lightweight webcam or
+            trackpad gestures and eye-gaze tracking, you can approve, scroll, or point at what you mean without
+            hunting through menus.
+          </li>
+          <li>
+            <strong>Non-invasive wearables:</strong> Wrist <strong>surface EMG</strong> (electromyography, wearable
+            sensors reading motor nerve signals at the skin) bands already decode around 21 words per minute of
+            invisible handwriting, offering quiet, eyes-free input where speaking aloud is awkward.
+          </li>
+        </ul>
+        <p>
+          Meanwhile, clinical implants from 2025 and 2026 are genuine medical breakthroughs for paralysis, from
+          Neuralink&rsquo;s 11.3 bits-per-second cursor milestone and Synchron&rsquo;s native iPad control to speech
+          neuroprostheses at Stanford and the University of California, San Francisco, alongside early imagined-speech
+          decoding that still runs at 26% to 54% word error rates.
         </p>
         <p>
           Even so, a surgical wire cannot turn a 10-bit-per-second conscious mind into a gigabit thinker. The biggest
-          bandwidth gain available right now is packing <strong>more meaning into every conscious decision</strong>
-          through clear abstractions, short shared documents, and reusable briefs, while <strong>leaning on our
-          10-million-bit-per-second visual channel</strong> through side-by-side comparisons, live previews, and clear
-          diagrams instead of walls of dense prose.
+          bandwidth gain available right now comes from pairing those low-friction interfaces (voice, TTS, camera, and
+          gestures) with <strong>higher-meaning inputs</strong>&mdash;clear abstractions, short shared documents, and
+          reusable briefs&mdash;while <strong>leaning on our 10-million-bit-per-second visual channel</strong> through
+          side-by-side comparisons, live previews, and clear diagrams instead of walls of dense prose.
         </p>
         <p>
           And what about the harder question further down the road: <strong>what if AI gets better even at long-horizon
@@ -4933,7 +4957,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   // URL param (?depth=), localStorage persistence (lvh-depth), and smart anchor fallback
   var DEPTH_ORDER = ['overview', 'practical', 'deep'];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~30–35 min read (big ideas + 11 diagrams + 38 prompts)", "stickyTime": "~30–35 min", "bylineTime": "~30–35 min overview (executive narrative, 11 diagrams & 38 prompts; engineering tables in Practical) · 28 min audio", "hint": "Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any thoughtful leader (no engineering background needed). Switch to Practical for hands-on workflows & engineering tables."}, "practical": {"label": "Practical", "heroTime": "~55–65 min prose · ~75–90 min w/ prompts", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min practical guide (+ 38 prompt templates; ~75–90 min total) · 28 min audio", "hint": "Full hands-on guide: daily coding-agent habits, decision tables, workflows, OWASP/NIST trust rules, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~60–75 min prose · ~80–100 min total", "stickyTime": "~60–75 min", "bylineTime": "~60–75 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~80–100 min total) · 28 min audio", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, hook trust boundaries, math, and primary paper citations."}};
+  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~30–35 min read (big ideas + 11 diagrams + 38 prompts)", "stickyTime": "~30–35 min", "bylineTime": "~30–35 min overview (executive narrative, 11 diagrams & 38 prompts; engineering tables in Practical) · 28 min audio", "hint": "Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any thoughtful leader (no engineering background needed). Switch to Practical for hands-on workflows & engineering tables."}, "practical": {"label": "Practical", "heroTime": "~55–65 min prose · ~75–90 min w/ prompts", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min practical guide (+ 38 prompt templates; ~75–90 min total) · 28 min audio", "hint": "Full hands-on guide: daily coding-agent habits, decision tables, workflows, OWASP/NIST trust rules, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~65–75 min prose · ~85–100 min total", "stickyTime": "~65–75 min", "bylineTime": "~65–75 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~85–100 min total) · 28 min audio", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, hook trust boundaries, math, and primary paper citations."}};
   var heroDepthBar = document.getElementById('hero-depth-bar');
   var stickyDepth = document.getElementById('depth-sticky');
   var heroDepthTime = document.getElementById('hero-depth-time');
