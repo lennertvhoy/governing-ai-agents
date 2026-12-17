@@ -1,25 +1,25 @@
 # Governing AI Agents
 
-Lessons from four years of running AI coding agents daily: why smart automation stalls under its own red tape, how shared plain-file memory and independent checks beat blind trust, where OWASP/NIST hard trust boundaries live, and what stays uniquely human as the tools grow more capable.
+I raised the daily limit on my coding agents from 6 jobs to 40. By 18:09 they’d already started 36. This essay is for developers working with coding agents. AI agents wrote the text from my logs and notes. You can read it without installing anything. The examples use Git and identify Linux-only steps.
 
-- **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/> (opens in executive-friendly **Overview** default with no engineering background required; switch on demand to [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) for daily workflows &amp; 38 prompts, or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) for Under the Hood technical notes)
-- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.3 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
-- **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (28:15, 19.4 MiB, 10 embedded chapters with a full transcript on the web page)
+- **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/> (opens in **Overview**. Choose [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) for daily workflows &amp; 38 prompts, or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) for Under the Hood technical notes)
+- [Read just the essay](https://lennertvhoy.github.io/governing-ai-agents/essay.html) or [download the short PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf).
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.2 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
+- **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (9:27, 6.5 MiB, 10 embedded chapters with a full transcript on the web page)
 - **Prompt template index:** [38 curated copy-paste prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) (grouped by chapter, plus [4 end-to-end chained prompt workflows](https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows))
 
 ## Chapters
 
-- [Before the Techniques: Working at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
-- [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
-- [2. Why Long Chats Forget, and How to Share Memory](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`2:15`)
-- [3. Why Short Prompts Work Once Files Carry the Weight](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`5:30`)
-- [4. Why Passing Tests Still Miss Bugs](https://lennertvhoy.github.io/governing-ai-agents/#ch4) (`8:07`)
-- [5. How Helpful Agents Get in Your Way, and Six Real Limits](https://lennertvhoy.github.io/governing-ai-agents/#ch5) (`10:27`)
-- [6. Managing Dozens of Projects Without Collisions](https://lennertvhoy.github.io/governing-ai-agents/#ch6) (`13:08`)
-- [7. Keeping Work and Personal Data Apart, and Avoiding Duplicate Sends](https://lennertvhoy.github.io/governing-ai-agents/#ch7) (`15:51`)
-- [8. Deciding What Runs Now, and Unfreezing the Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch8) (`18:25`)
-- [9. Less Scaffolding, Higher Abstraction: The Human Job at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#ch9) (`20:56`)
-- [10. Your First AI-Assisted Project](https://lennertvhoy.github.io/governing-ai-agents/#ch10) (`25:39`)
+- [1. Six starts a day](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
+- [2. What the next session needs to know](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`0:53`)
+- [3. What fits in 17 words](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`2:07`)
+- [4. Would the test notice?](https://lennertvhoy.github.io/governing-ai-agents/#ch4) (`2:57`)
+- [5. Where I want the agent to stop](https://lennertvhoy.github.io/governing-ai-agents/#ch5) (`3:49`)
+- [6. Seven missing container images](https://lennertvhoy.github.io/governing-ai-agents/#ch6) (`4:49`)
+- [7. Did the message go through?](https://lennertvhoy.github.io/governing-ai-agents/#ch7) (`5:46`)
+- [8. Four starts left](https://lennertvhoy.github.io/governing-ai-agents/#ch8) (`6:37`)
+- [9. What I got wrong writing this](https://lennertvhoy.github.io/governing-ai-agents/#ch9) (`7:28`)
+- [10. Try it on a file you can check by eye](https://lennertvhoy.github.io/governing-ai-agents/#ch10) (`8:37`)
 - [Prompt Template Index (38 templates)](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library)
 
 ## Self-contained build and licenses
