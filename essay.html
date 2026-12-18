@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-ea8MOxIziaZBPzgMszMZY3CmPpdLBmqcUEZbveRwOto='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-3+s3md6Gg/ScEBui+ImrEMwPB62RJB1ituxmCvrHB7w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="I let my AI coding agents edit the program that gave them work. One added a daily limit. By lunch, the program had stopped assigning jobs.">
@@ -1864,8 +1864,8 @@ details.prompt-box:not([open]) > summary { margin: 0; }
         <div class="kicker label">Essay &middot; By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a> &middot; December 2026</div>
         <h1>Governing AI Agents</h1>
         <p class="hero-sub">I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs.</p>
-        <p class="payoff">I still want an agent to be able to fix a bug in that program. How do I give it permission to do that and keep the decision about when to stop for myself?</p>
-        <p class="scope-line">This guide is for people who give coding agents work to do while they’re away. I supplied the logs, notes, quotes and rough order. AI agents assembled the text. You can read it without an account. The developer examples use Git for version control. Some need Linux.</p>
+        <p class="payoff">How do I let an agent fix the scheduler and still decide for myself when it should stop?</p>
+        <p class="scope-line">This guide is for engineers and team leads who leave coding agents running unattended. I supplied the logs, notes, quotes and rough order. AI agents assembled the text. You can read it without an account. The examples use Git and some require Linux.</p>
         <p class="screen-only"><a href="./?depth=overview">Interactive guide and audio</a> · <a href="essay.pdf">Overview PDF</a> · <a href="short.html">Short edition</a></p></div></div>
 <article class="prose">
 
@@ -1874,12 +1874,10 @@ details.prompt-box:not([open]) > summary { margin: 0; }
         <div class="ch-head">
           <h2>Before the Techniques: Working at Layer 9</h2>
         </div>
-        <p>Fixing a bug in the program that assigns jobs and deciding how many jobs it may assign are two different decisions. I’d given the agents access to the code for both. I wanted to keep the second decision for myself.</p>
-        <p>Suppose the first six jobs have run. The seventh is an approved bug fix and there’s enough of the subscription allowance left. Should the program start it? If your answer is yes, you have a test for the next repair. Keep that test somewhere the agent can’t change it. <a href="#ch1">Chapter 1</a> shows why you need a second test as well.</p>
-        <p>Network engineers use a model with seven layers, from the physical connection up to the application. An old joke puts the person at the keyboard on <strong>Layer 8</strong>. Put a coding agent at the keyboard. Where does that leave you?</p>
-        <p>In this guide, <strong>Layer 9</strong> is the person who decides what the work is for, what counts as good enough and when to stop. The agent at Layer 8 can turn that into a draft, an analysis, or a change to the software. It can run tests, change settings and prepare a release using the tools on the layers below.</p>
-        <p>When you manage people, you can count on someone remembering what you decided last week. Treat a fresh chat like a capable new hire on the first day. Give it a short introduction to the project, the current job, the decisions already made and instructions for work that comes up often.</p>
-        <p>An agent can skip a file, invent an answer or sound sure when it’s guessing. A vague request, a missing rule or fifty pages of old discussion can make that worse. Before you spend time shopping for a better model or rewriting your prompt, check what the agent can actually see. Then check the result yourself.</p>
+        <p>Network engineers have an old joke about the seven layers of the OSI network model, from the physical connection up to the application. When the fault turns out to be the person at the keyboard, it’s a Layer 8 problem.</p>
+        <p>Put a coding agent at the keyboard. Now the agent is at <strong>Layer 8</strong>, editing files and running commands. That puts you one layer up, at <strong>Layer 9</strong>. You decide which job to give it, how you’ll know it worked and where its authority ends.</p>
+        <p>Suppose you correct an agent in a chat. Tomorrow a new session opens the same repository. Where will it find the correction?</p>
+        <p>Treat the instructions, examples and tests as source files. If the agent ran the wrong tests, put the right command in the project instructions. Start a fresh session and see which tests it runs. Those files, the tools the agent can use and the checks around them make up its <em>harness</em>.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layer 9 human sets direction and environment, Layer 8 agents execute from plain files, and Layers 1 to 7 hold runnable proof">
@@ -1964,156 +1962,9 @@ details.prompt-box:not([open]) > summary { margin: 0; }
   <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled output and let the source files go stale.</text>
   <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Keep plain-file state clean, and verify every agent run independently.</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 0</span>You set the rules at Layer 9. At Layer 8 the agent reads the project files and uses the tools below to do the job. Run the result to see whether it works.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 0</span>A fresh session can read a rule you put in the repository. You can check whether it followed the rule by running the result.</figcaption></figure>
 
-        <p>I want an agent to fix a typo in a draft without asking. Publishing that draft in my name is a separate decision. “Ask before publishing” tells the agent where to stop. If it waits before it even opens the file, spell out what it can do while you’re away. It can edit the draft, open a local preview and check the links. It needs permission to put the page online.</p>
-
-        <div data-depth-only="overview">
-        <h3>What does the next session know?</h3>
-        <p>When a hospital shift changes, the patient’s chart stays with the patient. A new chat needs a way to pick up yesterday’s decisions too. A model may know a great deal about your line of work and still have no way to know what you promised a client yesterday.</p>
-        <p>Think of a projector. Your instructions supply the light and the model acts as the lens. A sharper lens won’t settle a contradiction between two instructions. Put the goal, the standards and the limits in a short document you can keep up to date.</p>
-        <p>You may see this setup called a <em>harness</em>. It includes the files you give the agent before it starts and the checks you use afterward. For the queue, the rule about job seven belongs in both places.</p>
-        </div>
-
-        <div data-depth-min="practical">
-        <h3>Why Context in Files Matters: The Compiler (and the Lens)</h3>
-        <p>
-          If you build software, think of your plain Git-tracked files (<code>PROJECT.md</code>,
-          <code>AGENTS.md</code>, <code>STATE.yaml</code>, examples, and tests) as your <strong>source code</strong>,
-          the AI agent as a <strong>probabilistic compiler</strong>, and the resulting code, configs, guides, or slides
-          as the <strong>compiled artifact</strong>. (YAML is simply a readable plain-text key-value format.) No
-          experienced developer hand-patches a compiled binary while leaving the source code stale, because the very next
-          build wipes the patch or reproduces the same bug. The same rule holds here: if you keep critical rules and
-          decisions trapped in a throwaway chat instead of written into your files, every new session compiles from
-          stale source. Fix the files and re-run rather than arguing with the compiler, and verify every run with real
-          tests because a probabilistic compiler can still vary from one build to the next.
-        </p>
-        <p>
-          Or, if you prefer a more poetic picture: <strong>you are the light source, AI is the lens, and your work is
-          the projection.</strong> A lens focuses, scales, and shapes whatever passes through it, but it cannot invent
-          light that is not there. When your intent, standards, or written context are dim, scattered, or contradictory,
-          swapping in a newer lens only projects the same blur faster onto the wall. Sharpen the source in your files,
-          and the projection snaps into focus.
-        </p>
-        <p>
-          In 2026, software engineers converged on a name for this habit: <strong>harness engineering</strong> (the
-          shorthand <code>Agent = Model + Harness</code>, popularized by Mitchell Hashimoto and LangChain, and split by
-          Thoughtworks&rsquo; Birgitta B&ouml;ckeler into <strong>Guides</strong> that steer before action and
-          <strong>Sensors</strong> that verify afterward). On a single workstation, a &ldquo;user harness&rdquo; just
-          means the plain files that steer the model before it edits and the deterministic checks that catch mistakes
-          afterward.
-        </p>
-        </div>
-
-        <div data-depth-min="practical">
-        <h3>Four Habits That Keep the Mental Model Working</h3>
-        <ul>
-          <li>
-            <strong>Treat recurring agent mistakes as environment bugs first.</strong> A human teammate absorbs your
-            taste over months; an AI worker resets tomorrow morning. Whenever a worker slips up, do not only patch the
-            file or blame the model. Check whether your instructions were ambiguous, and ask: <em>what missing rule,
-            script, check, or example would have stopped a Day-One worker from making this mistake?</em> Write that fix
-            into the repo (<code>AGENTS.md</code>, a linter, a test, or a reusable skill) so every future session
-            inherits it.
-          </li>
-          <li>
-            <strong>Guard context size at all times, and use subagents to keep every worker sharp.</strong> Models lose
-            accuracy and burn quota as unrelated files and dead ends pile up inside one long thread. Your best tool for
-            keeping context lean is <strong>subagents</strong> (short-lived specialist workers spawned for one narrow
-            task, such as researching a subsystem, auditing one surface, or fixing one isolated module). Each subagent
-            gets only the exact files and question it needs, runs at peak clarity, and hands back a concise result without
-            polluting your main thread.
-          </li>
-          <li>
-            <strong>Manage the two choke points, and keep your own map sharp.</strong> Staring at six scrolling
-            terminals burns you out, and rubber-stamping fluent summaries lets subtle bugs slip through. Focus your
-            attention on two narrow edges: the <strong>brief going in</strong> (clear goal, exact scope, hard limits)
-            and the <strong>independent proof coming out</strong> (real runs, raw diffs, cold-reader checks). As
-            automation researcher Lisanne Bainbridge warned in her classic <em>Ironies of Automation</em>, offloading
-            routine execution leaves you with only the hard judgment calls. Keep your own understanding of the system
-            sharp, or you will lose the ability to build a good environment and spot when a confident worker is
-            bluffing.
-          </li>
-          <li>
-            <strong>Match the worker to the job.</strong> A good manager does not assign a principal architect to
-            rename fifty files or check broken links. Put deterministic scripts first (repeatable, zero tokens),
-            smaller or cheaper models on mechanical bulk tasks, your strongest model on design and hard diagnosis, and
-            a fresh independent worker on verification.
-          </li>
-        </ul>
-
-        <div class="table-wrap">
-          <table class="field-table">
-            <thead>
-              <tr>
-                <th style="width:28%">What a Day-One worker needs</th>
-                <th style="width:46%">What you build around the model</th>
-                <th style="width:26%">Where in this guide</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Just-in-time, lean context</strong></td>
-                <td>Lightweight plain-text project files, shared search when working across many repos, fresh sessions, and focused subagents that keep context small.</td>
-                <td><a href="#ch2">Chapters 2 &amp; 3</a></td>
-              </tr>
-              <tr>
-                <td><strong>Objective feedback loops</strong></td>
-                <td>Real runnable tests, deliberate bug checks, blind verification, and a cold-reader pass before publishing.</td>
-                <td><a href="#ch4">Chapter 4</a></td>
-              </tr>
-              <tr>
-                <td><strong>Clear walls, zero red tape</strong></td>
-                <td>Six explicit hard limits, isolated workspaces, and clean separation between personal, work, and public data.</td>
-                <td><a href="#ch5">Chapters 5, 6 &amp; 7</a></td>
-              </tr>
-              <tr>
-                <td><strong>Right-sized work, calm queues &amp; human focus</strong></td>
-                <td>Quota-aware routing across scripts and models, honest queue metrics, cutting obsolete scaffolding, protecting human cognitive bandwidth, and a hands-on starter exercise.</td>
-                <td><a href="#ch8">Chapters 8, 9 &amp; 10</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        </div>
-
-        <div class="callout" data-depth-only="overview">
-          <div class="c-title">Read Every Technique Below With an Expiration Date</div>
-          <p>
-            Early AI workflows needed two kinds of crutches: heavy custom procedures around brittle tools, and constant
-            step-by-step handholding because the models themselves were less capable. Both are shrinking fast as newer
-            systems absorb routine mechanics on their own. Read each chapter with one filter: <strong>whenever better
-            tools handle a step cleanly, drop the workaround and climb one rung higher.</strong> Keep only the durable
-            human core: clear intent, independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a>
-            unpacks what stopped being necessary, how human minds adapt to higher abstractions, and what our role
-            becomes next.
-          </p>
-        </div>
-
-        <div class="callout" data-depth-min="practical">
-          <div class="c-title">Read Every Technique Below With an Expiration Date</div>
-          <p>
-            Early coding agents needed two kinds of crutches: heavy file-and-script scaffolding around brittle tools,
-            and constant low-level conceptual handholding because the models themselves were less capable. Both are
-            shrinking fast as frontier models improve and command-line coding tools (CLIs) absorb native subagents
-            (short-lived specialist workers spawned for one narrow task),
-            built-in Git worktrees (separate working folders sharing one Git history), and MCP (Model Context Protocol, a standard way for AI tools to call local
-            helper programs). Read each chapter with one filter: <strong>if your tool or model already handles a step
-            natively, drop the workaround and climb one rung higher.</strong> Keep only the durable core: clear intent,
-            independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a> unpacks what stopped
-            being necessary, how humans adapt to higher abstractions, and what our role becomes next.
-          </p>
-        </div>
-
-        <p data-depth-only="overview">
-          Every chapter below ends with ready-to-use copy-paste prompts you can drop straight into any AI assistant (or hand directly to your engineering team). Replace the text inside <code>[square brackets]</code> with your own project, document, or workflow details.
-        </p>
-        <p data-depth-min="practical">
-          Every chapter below includes a small set of curated copy-paste prompt templates you can drop straight into any
-          coding agent (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, or GitHub Copilot). Before sending a prompt,
-          replace the text inside <code>[square brackets]</code> with your own file paths, goal, or error message; each
-          template stands on its own without custom tooling.
-        </p>
+        <p data-depth-min="practical">Unlike a compiler, an agent can give you different results from the same files. Keep the inputs under version control so you can inspect what changed. Run the checks independently, and use permissions to protect anything the agent must leave alone.</p>
 
         <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Working at Layer 9</summary><div class="prompt-item" id="p-env-bug"><div class="prompt-head"><span class="p-label">Turn a Mistake Into a Rule</span><button class="copy-prompt-btn" type="button" data-prompt="You just made this mistake: [mistake] in [where it happened]. Do not only patch the file. First check whether our instructions or repo setup left room for a brand-new session to guess wrong. Then: (1) fix the immediate bug, (2) add the smallest check that catches the same error in a fresh session, keeping the existing rules intact (a clear rule in AGENTS.md, a linter check, a regression test, or a short example), and (3) run [test or check command] to prove the check catches the bug and passes on the fix. Report the exact file changes and command output.">Copy prompt</button></div><p class="p-when">Paste this after an agent repeats the same error; replace [mistake], [where it happened], and [test or check command] with your specifics.</p><p class="prompt-text">You just made this mistake: [mistake] in [where it happened]. Do not only patch the file. First check whether our instructions or repo setup left room for a brand-new session to guess wrong. Then: (1) fix the immediate bug, (2) add the smallest check that catches the same error in a fresh session, keeping the existing rules intact (a clear rule in AGENTS.md, a linter check, a regression test, or a short example), and (3) run [test or check command] to prove the check catches the bug and passes on the fix. Report the exact file changes and command output.</p></div><div class="prompt-item" id="p-update-source-rerun"><div class="prompt-head"><span class="p-label">Update Source Files, Then Re-Run</span><button class="copy-prompt-btn" type="button" data-prompt="Stop patching the output in chat. Update the durable source files first so any fresh session compiles the right result: record [stale rule or goal] in [target files] (for example PROJECT.md, AGENTS.md, or STATE.yaml) and remove any conflicting note. Once the source files are updated, regenerate or re-run [artifact or test command] from those files and show the diff and raw verification output.">Copy prompt</button></div><p class="p-when">Paste this when you keep repeating corrections in chat instead of updating repo files; replace [stale rule or goal], [target files], and [artifact or test command].</p><p class="prompt-text">Stop patching the output in chat. Update the durable source files first so any fresh session compiles the right result: record [stale rule or goal] in [target files] (for example PROJECT.md, AGENTS.md, or STATE.yaml) and remove any conflicting note. Once the source files are updated, regenerate or re-run [artifact or test command] from those files and show the diff and raw verification output.</p></div></details>
         <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt Patterns</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
@@ -2122,37 +1973,34 @@ details.prompt-box:not([open]) > summary { margin: 0; }
       <!-- CHAPTER 1 -->
       <section>
         <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
-        <p>
-          I have a program that works its way down a list of jobs. For each one it starts an AI coding agent. On November 18 I asked what the agents were working on. The dashboard was green. It checked whether the program was running and whether recent jobs had crashed. There were still dozens of jobs on the list. The program hadn’t handed one out since lunch.
-        </p>
-        <p>Nobody had broken into the machine and the models hadn’t suddenly failed. Over several weeks, different coding agents had added precautions I’d never asked for. One setting blocked network access. Another made the program simulate a job by default. Routine edits could wait for permission. And once six jobs had started, a rule said to leave the rest until tomorrow.</p>
-        <p data-depth-min="practical">In the code, look for the network settings of the sandbox that runs the job, a dry-run flag that turns execution into a rehearsal, the approval check on local edits and the daily counter. Each can stop work at a different point.</p>
-
-        <p>The program kept two separate labels for each job. Of 76 tasks marked ready, 70 also had “ask first” set. Some genuinely needed my permission, and the snapshot didn’t tell me what ran later.</p>
-        <p>What took more sorting out was the work marked “ask first”. Take an email, for example. I want to read it before it goes out. Why would the agent need to wait for me to come back before it could even write the draft?</p>
-        <p>We changed the rules so the agents could do the preparation while they waited for my answer. We also raised the daily limit from six to forty. Within twenty seconds a job started. Because we&#x27;d changed both things at once, I can&#x27;t tell you which change got that job moving.</p>
+        <div class="annotated"><div><p>On November 18 I asked what my coding agents were working on. The dashboard was green. Dozens of jobs were still on the list. The scheduler hadn’t handed one out since lunch.</p><p>The dashboard checked whether the scheduler was running and whether recent jobs had crashed. Both checks passed.</p></div><aside class="note osi-note"><b>Worth knowing</b>A running scheduler can go hours without starting a job. A health check on the process won’t catch that.<b class="sub-b">First step</b>Find the oldest approved job that hasn’t started. Which rule is it waiting on?</aside></div>
+        <p>Over several weeks, agents working on the scheduler had added precautions I hadn’t asked for. One setting blocked network access. Another made jobs run in simulation by default. Some local edits needed my permission. Once six jobs had started, the rest had to wait until tomorrow.</p>
+        <p>The awkward one was “ask first”. I want to read an email before it goes out. Why would the agent have to wait for me to come back before it could even write the draft?</p>
+        <p>We let the agents do the preparation while they waited for my answer. We also raised the daily limit from six to forty. Within twenty seconds a job started. Because we changed both things at once, I can’t tell you which change got that job moving.</p>
+        <p>By early evening we’d nearly used up the forty as well. We dropped the daily count that evening. The scheduler could check the remaining allowance on each subscription.</p>
 
         <h3>Who decides whether job seven starts?</h3>
-        <p>Suppose six approved jobs have run today. There’s enough of your subscription allowance left and the next job is an approved local bug fix. Should the program start job seven?</p>
-        <p>If the answer is yes, put those seven jobs in a test. Keep the expected result somewhere the agent doing the repair can’t change it. Run the test against the proposed fix before it goes live. If the program stops at six, the fix fails. The agent can propose a new limit. The person responsible for the queue decides whether to adopt it.</p>
-        <p>Run the test again with a different seventh job. This time the agent can draft an email, but it needs permission to send it. The program should prepare the draft and leave it unsent. Removing every check would pass the first test and fail the second.</p>
-        <p>These are two tests you can run before accepting a repair. Someone still has to review the change for other decisions the tests don’t cover. The same applies to the checks in <a href="#ch4">Chapter 4</a>, the limits in <a href="#ch5">Chapter 5</a> and the number of alerts you want in <a href="#ch8">Chapter 8</a>. An agent can flag a conflict or suggest a change. You decide whether to adopt it.</p>
+        <p>I want an agent to be able to propose a fix to the scheduler. I want to keep control of the rules that decide which jobs may run. Here’s how I’d separate the two.</p>
+        <p>Give the agent a working copy of the scheduler. Run the component that authorizes jobs under a separate account. Use operating system permissions to keep its code, policy and approval records out of the agent’s write access. Only the service that checks approval should have the credentials to send mail.</p>
+        <p>Keep two regression tests where the agent can’t edit them. Give both the same starting point. Six jobs have run today and there’s enough allowance left.</p>
+        <ol>
+          <li><strong>Job seven is an approved local bug fix.</strong> It should start.</li>
+          <li><strong>Job seven is an email awaiting my approval.</strong> The draft should be ready. Nothing should have been sent.</li>
+        </ol>
+        <p>Now suppose the patch also makes the scheduler skip Fridays. Both tests could pass on Thursday. The separate account protects the approval rules, but it can’t make a scheduler submit a job. Before deploying the patch, review the diff for every new reason to delay, skip or abandon one. Then check the oldest approved job on the live queue.</p>
+        <p data-depth-min="practical">For a repository on GitHub, you can <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">require review on the release branch</a>. Make sure the agent can’t approve its own changes, bypass the rule or deploy directly.</p>
 
-        <p>Two separate incidents on the same computer come up later. In <a href="#ch2">Chapter 2</a>, a long chat used 153 million input tokens, chunks of text the model read, often more than once. In <a href="#ch6">Chapter 6</a>, a cleanup command deleted seven locally built software packages called container images that I needed for a release. Neither incident explains the queue stopping at lunch.</p>
-        <p>Some precautions outlive the problem they were meant to solve. When you revisit one, it helps to know where a number came from. A log records something that happened. A controlled test tells you what happened under the conditions you chose. A daily limit on phone alerts is a preference you can change.</p>
-
-        <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Check What Is Actually Running</summary><div class="prompt-item" id="p-audit-green-queue"><div class="prompt-head"><span class="p-label">Audit a Green Setup for Stalls</span><button class="copy-prompt-btn" type="button" data-prompt="For [queue, cron, or workflow path], use the last seven days of approvals and job histories. Count approved jobs that started, finished and produced [expected completed output]. Show those still waiting to start, skipped or run only in simulation. List jobs awaiting permission separately. Label missing history as unknown. For each stalled job, identify the flag, rule, timeout or cap involved, with the exact file and line if available. Compare the table with the health checks.">Copy prompt</button></div><p class="p-when">Paste this when health checks look green but real work is not moving; replace [queue, cron, or workflow path] and [expected completed output].</p><p class="prompt-text">For [queue, cron, or workflow path], use the last seven days of approvals and job histories. Count approved jobs that started, finished and produced [expected completed output]. Show those still waiting to start, skipped or run only in simulation. List jobs awaiting permission separately. Label missing history as unknown. For each stalled job, identify the flag, rule, timeout or cap involved, with the exact file and line if available. Compare the table with the health checks.</p></div><div class="prompt-item" id="p-deterministic-probe-first"><div class="prompt-head"><span class="p-label">Zero-Token Probe Before Model Calls</span><button class="copy-prompt-btn" type="button" data-prompt="Before spending model tokens or spawning subagents on [target folders or services], run a zero-token local script (Bash or Python stdlib) to verify [preconditions to verify] (exact file counts, Git status, test status, or rolling quota headroom). Print the raw measured output and stop immediately if any precondition fails. Base every subsequent plan strictly on those measured numbers, never on assumptions.">Copy prompt</button></div><p class="p-when">Paste before launching any multi-step audit or worker swarm so a cheap local script checks ground truth first; replace [target folders or services] and [preconditions to verify].</p><p class="prompt-text">Before spending model tokens or spawning subagents on [target folders or services], run a zero-token local script (Bash or Python stdlib) to verify [preconditions to verify] (exact file counts, Git status, test status, or rolling quota headroom). Print the raw measured output and stop immediately if any precondition fails. Base every subsequent plan strictly on those measured numbers, never on assumptions.</p></div></details>
+        <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Check What Is Actually Running</summary><div class="prompt-item" id="p-audit-green-queue"><div class="prompt-head"><span class="p-label">Audit a Green Setup for Stalls</span><button class="copy-prompt-btn" type="button" data-prompt="For [queue, cron, or workflow path], use the last seven days of approvals and job histories. Count approved jobs that started, finished and produced [expected completed output]. Show those still waiting to start, skipped or run only in simulation. List jobs awaiting permission separately. Label missing history as unknown. For each stalled job, identify the flag, rule, timeout or cap involved, with the exact file and line if available. Compare the table with the health checks.">Copy prompt</button></div><p class="p-when">Paste this when health checks look green but real work is not moving; replace [queue, cron, or workflow path] and [expected completed output].</p><p class="prompt-text">For [queue, cron, or workflow path], use the last seven days of approvals and job histories. Count approved jobs that started, finished and produced [expected completed output]. Show those still waiting to start, skipped or run only in simulation. List jobs awaiting permission separately. Label missing history as unknown. For each stalled job, identify the flag, rule, timeout or cap involved, with the exact file and line if available. Compare the table with the health checks.</p></div><div class="prompt-item" id="p-deterministic-probe-first"><div class="prompt-head"><span class="p-label">Check prerequisites with a local script</span><button class="copy-prompt-btn" type="button" data-prompt="Before starting other agents on [target folders or services], run a local script (Bash or the Python standard library) to verify [preconditions to verify] (exact file counts, Git status, test status, or rolling quota headroom). Print the raw measured output and stop immediately if any precondition fails. Base every subsequent plan strictly on those measured numbers, never on assumptions.">Copy prompt</button></div><p class="p-when">Use before an audit. Specify [target folders or services] and [preconditions to verify].</p><p class="prompt-text">Before starting other agents on [target folders or services], run a local script (Bash or the Python standard library) to verify [preconditions to verify] (exact file counts, Git status, test status, or rolling quota headroom). Print the raw measured output and stop immediately if any precondition fails. Base every subsequent plan strictly on those measured numbers, never on assumptions.</p></div></details>
         <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Queue Scheduling &amp; Anti-Stall</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
       </section>
 
       <!-- CHAPTER 2 -->
       <section>
         <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 3:51">&#9654; Listen &middot; 3:51</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>You told the agent an hour ago that a draft could go no further than a local preview. Now it’s asking where to publish it. Did it forget?</p><p>For each reply, a model works with the text the software gives it. The rule could still be there, buried under fifty later suggestions. Or the software might have replaced the older messages with a summary that left it out. A fresh chat might never see that conversation at all.</p></div><aside class="note osi-note"><b>Worth knowing</b>A rule can get lost in a long conversation or disappear from a summary. Keep it in a file the next session can read.<b class="sub-b">First step</b>Write a one-page brief with the goal and the rules. Check that the next session can find it.</aside></div><div class="annotated" data-depth-min="practical"><div><p>You told the agent an hour ago that a draft could go no further than a local preview. Now it’s asking where to publish it. Did it forget?</p><p>For each reply, a model works with the text the software gives it. The rule could still be there, buried under fifty later suggestions. Or the software might have replaced the older messages with a summary that left it out. A fresh chat might never see that conversation at all.</p></div><aside class="note osi-note"><b>Worth knowing</b>A rule can get lost in a long conversation or disappear from a summary. Keep it in a file the next session can read.<b class="sub-b">First step</b>Start with AGENTS.md and PROJECT.md. Add STATE.yaml and LOG.md when work spans sessions.</aside></div>
-
-        <p>Suppose the software sends the whole chat each time. Imagine a notebook. After you add the first entry, the model reads one entry. After you add the second, it reads both. After the third, it reads all three. By the tenth reply it has read 1 + 2 + … + 10 = <strong>55 entries</strong>, including 45 repeats. At twenty replies, that’s 210 entries. Twice as many entries, nearly four times the reading.</p>
-        <p>In one session on my computer, the tool counted <strong>153.1 million input tokens in 623 turns</strong>. A token is a chunk of text. That came to about 408 tokens read for each one written. The total includes repeat readings. A service can reuse the beginning of a request and charge less for it. The model still gets the old suggestions, including the ones you’ve ruled out.</p>
-        <p>How much less would it read if you started over with a short handoff every 120 turns? The log gives us the final count from the long session. To draw the two curves below, assume an 800-token brief at each start, 785 new tokens per turn and a complete reread each time. Those assumptions give the first curve the same rounded total as the log.</p>
+        <div class="annotated"><div><p>You’ve ruled out a timeout. The server rejected the request in twelve milliseconds. Fifty messages later the agent suggests raising the timeout again.</p><p>That’s a good reason to start fresh. The next session needs the server’s reply and the timing. It can do without fifty messages about timeouts.</p></div><aside class="note osi-note"><b>Worth knowing</b>A cache hit can make old advice cheaper to read. The model still sees the advice.<b class="sub-b">First step</b>When the agent repeats a failed fix, give a fresh session the error and the steps to reproduce it. Leave out the diagnosis.</aside></div>
+        <p>In one session on my computer, the tool counted <strong>153.1 million input tokens in 623 turns</strong>. That’s about 408 input tokens for every output token. Much of the input was the same text coming round again.</p>
+        <p>That total won’t tell you the bill. <a href="https://developers.openai.com/api/docs/guides/prompt-caching">Prefix caching</a> lets a service reuse the start of a request at a lower price. If a second agent gets different instructions or tools at the top, the two requests can stop matching there. A coding tool can also <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">compact a long chat</a> automatically. A summary might keep the timeout theory and lose the twelve milliseconds.</p>
+        <p>To see how the total grows, suppose the tool sends the entire conversation on every turn. After ten turns it has sent 1 + 2 + … + 10 = <strong>55 entries</strong>. After twenty, 210. For the chart I used an 800-token brief and 785 new tokens per turn. I chose those numbers so the first curve ends at the rounded total in the log.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 623-turn session recorded 153.1 million input tokens. A model fitted to that total gives 29.2 million with a fresh start every 120 turns. Both totals keep rising.">
@@ -2248,32 +2096,17 @@ details.prompt-box:not([open]) > summary { margin: 0; }
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 1</span>The log recorded 153.1 million input tokens. Both curves are calculated. Restarting every 120 turns gives 29.2 million in this example. Nobody ran the same job twice to measure a saving.</figcaption></figure>
 
-        <p>At around 100 to 120 turns, consider whether the next step would be easier with a one-page handoff. A shorter chat can reduce repeated reading. It can also lose the very rule you needed if you leave it out.</p>
-        <p data-depth-min="practical">Try other turn counts in the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">Context Burn Simulator</a>. A count of tokens alone won’t tell you the bill or how quickly the model replied.</p>
-        <p>There’s another way to use up an allowance quickly. In a separate incident, 11 assistants ran in parallel on an expensive model they had inherited. In 70 minutes, usage went from 11% to 89% of a five-hour allowance. Starting a new chat won’t give you that allowance back. Check the model each assistant will use before starting it.</p>
-
-        <p>One of the instructions I need to pass on sounds simple enough. When I say a draft is ready, I haven&#x27;t given anyone permission to publish it. I can explain that in a chat. How does an agent I start in a different tool three weeks later find out?</p>
-        <p>These days a note in the project folder can do the job. For instance, “The draft is ready. You can fix typos and check the links. I haven&#x27;t given permission to publish.”</p>
+        <p>At 100 to 120 turns, take a look at what the agent is carrying forward. If it’s making progress, keep going. If it’s trying the same fix again, a short handoff may help. Check that the handoff includes the evidence that ruled the fix out.</p>
+        <p data-depth-min="practical">Try other turn counts in the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/context-burn-simulator/">Context Burn Simulator</a>. For an actual cost comparison, check your provider’s usage report for cached and uncached input.</p>
+        <p>In a separate incident, 11 agents inherited an expensive model and ran in parallel. In 70 minutes, usage went from 11% to 89% of a five-hour allowance. Starting a new chat won’t give you that allowance back. Check which model each agent will use before you start it.</p>
 
         <h3>Which files should the next session read?</h3>
-        <p data-depth-only="overview">
-          Organizations make two opposite mistakes with institutional memory. Some leave critical decisions trapped
-          inside private chat threads that vanish the moment someone switches tools. Others drown a simple project in
-          bureaucracy. My own early workflow template ballooned to 546 files and roughly doubled administrative
-          overhead while real work still broke, so we deleted <strong>470 of those files</strong> down to a lean core.
-        </p>
-        <p data-depth-only="overview">For a small project, start with two documents. One gives the goal and says what’s outside the job. The other gives the rules, including how to check the work. Once several sessions share the job, add a note on where things stand and a dated log. For a fresh start, leave failed guesses out of the handoff and say exactly what you’ve authorized.</p>
+        <p>My <a href="https://github.com/lennertvhoy/ProjectState_Template">project template</a> grew to 546 files. We deleted <strong>470</strong> in one commit. That count covered the whole repository, including old profiles, scripts, tests and instructions for different kinds of projects. That left 76 files in the template repository. How many did a new project need to get started?</p>
+        <p>For a small project, start with two files. Put the goal and what’s outside the job in <code>PROJECT.md</code>. Put the rules and the exact test command in <code>AGENTS.md</code>. Open a new session and check which files it actually reads.</p>
+        <p>When the work spans several sessions, use <code>STATE.yaml</code> for the current task and <code>LOG.md</code> for dated decisions. In the timeout example, the useful line is “The server rejected the request after 12 ms.” Include the command that reproduced it.</p>
         <div data-depth-min="practical">
-        <p>
-          Do not leave your project&rsquo;s memory trapped inside one vendor&rsquo;s chat history, and do not bury a
-          small repo in bureaucracy either. Earlier iterations of my own workflow template
-          (<a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a>) ballooned to 546
-          files across multiple profiles and added 1.7&times; to 2.4&times; bookkeeping overhead while real user journeys
-          still broke. We cut <strong>470 of those files</strong> down to a minimal core.
-        </p>
-        <p>For a small project, put the rules and exact test commands in <code>AGENTS.md</code>. Use <code>PROJECT.md</code> for the goal and what’s outside the job. Some command-line tools (CLIs) find the rules automatically and can search the project. Verify which files your tool actually reads. Give it the paths if it needs them.</p>
-        <p>When several sessions work on the project, add <code>STATE.yaml</code> for the current task. Aim for under 20 kilobytes (KB). Append dated notes to <code>LOG.md</code> so you can search the history without reading it all each time.</p>
-        <p>Replacing older messages with a summary to free space is called <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">compaction</a>. A tool can reload a short rules file afterward. In controlled 30-turn tests with two Claude models, reloading a brief under 6 KB raised the number of rules retained from <strong>zero out of three to three out of three</strong>. That’s a reason to try it with your own rules. If the thread is full of wrong turns, open a fresh session and have it read the rules again.</p>
+        <p>I use YAML, a readable plain-text key-value format, for the current state. Some command-line tools (CLIs) load the rules automatically. Give the others an explicit path. Keep the current state small enough to read in one go. I aim for under 20 KB.</p>
+        <p>In controlled 30-turn tests with two Claude models, reloading a brief under 6 KB after compaction raised the number of rules retained from <strong>zero out of three to three out of three</strong>. Try the same check with the rules your project relies on.</p>
         </div>
         <div data-depth-min="practical">
         <p>
@@ -2472,7 +2305,7 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
               <tr><td><strong>The goal feels fuzzy</strong></td><td>Quick 0&ndash;10 check-in or rough draft</td><td>Either run a 5&ndash;10 question 0&ndash;10 check-in into <code>PROJECT.md</code>, or ship a fast rough draft so you can react to something concrete (<a href="#ch9">Chapter 9</a>).</td></tr>
               <tr><td><strong>You need external research</strong></td><td>Focused lookup</td><td>Use built-in web search or a short separate research pass, then save only concise conclusions and links in <code>docs/</code> so raw web pages do not bloat your coding thread.</td></tr>
               <tr><td><strong>A design decision feels risky</strong></td><td>Isolated second opinion</td><td>Paste a sanitized summary under 3 KB (no secrets or full repo) into a fresh chat with no file or shell tools&mdash;or run your CLI in an empty temporary folder&mdash;and check its advice against the real code.</td></tr>
-              <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel streams</td><td>Check live usage quota and your own human review limit (typically 2&ndash;3 active streams), run read-only scouts, lock interfaces, then assign non-overlapping files to separate worktrees (or a plain script for bulk work).</td></tr>
+              <tr><td><strong>Tasks are independent</strong></td><td>Split into parallel streams</td><td>Check your allowance and how many changes you can review. Agree on the interface, then give each agent different files. Use Git worktrees, separate working directories sharing one Git history.</td></tr>
               <tr><td><strong>The chat is looping</strong></td><td>Reset cleanly</td><td>After two failed fix attempts, write a &le;6 KB handoff dropping dead guesses and start a fresh session with only raw evidence.</td></tr>
               <tr><td><strong>Agent says &ldquo;it&rsquo;s done&rdquo;</strong></td><td>Independent check</td><td>Run the real app, test that your test command catches a deliberate bug, and have a fresh model check the actual changes against the original requirement.</td></tr>
             </tbody>
@@ -2513,7 +2346,7 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
         <h3>Where Should This Work Live? Four Execution Shapes</h3>
         <p>
           Before spawning extra agents, pick the smallest execution shape that keeps context clean and prevents two
-          workers from editing the same file at once. Modern coding CLIs increasingly manage read-only subagents and
+          workers from editing the same file at once. Some coding CLIs support read-only subagents (short-lived specialist workers) and
           isolated <code>git worktree</code> folders (separate working directories sharing one Git history) natively, so
           you rarely need custom terminal-multiplexer scripts (tools like <code>tmux</code> that split one terminal window into multiple panes) unless you want split terminal panes side by side.
         </p>
@@ -2588,23 +2421,10 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
         </div>
         </div>
 
-        <div class="callout warn" data-depth-only="overview">
-          <div class="c-title">Golden Rule for Parallel Work</div>
-          <p>
-            Running multiple AI helpers at once multiplies clarity and multiplies chaos equally. Never split a project
-            across parallel streams until the shared goals and handoff boundaries are written down, check your remaining
-            budget before scaling up, and stay within your own human review capacity (<a href="#ch9">Chapter 9</a>).
-          </p>
-        </div>
-        <div class="callout warn" data-depth-min="practical">
-          <div class="c-title">Golden Rule &amp; Full Playbook</div>
-          <p>
-            Parallelism multiplies clarity and multiplies chaos equally. Never split work across streams until the
-            shared interface and file boundaries are written down, check live quota before fanning out, and respect your
-            own human review capacity (<a href="#ch9">Chapter 9</a>). For full convergence checklists and failure
-            recoveries, read the standalone
-            <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/">Parallel Multi-Agent Workflows playbook</a>.
-          </p>
+        <div class="callout warn">
+          <div class="c-title">Before you start a second agent</div>
+          <p>Suppose one agent changes the importer while another writes the report that reads its output. Agree on a sample row first. Give each agent its own files, check the remaining allowance and leave time to run the two changes together. <a href="#ch9">Chapter 9</a> looks at what happens when several changes arrive for review at once.</p>
+          <p data-depth-min="practical">The <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/">parallel work guide</a> covers merge order and recovery if a change fails.</p>
         </div>
 
         <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Everyday Steering &amp; Multi-Agent Patterns</summary><div class="prompt-item" id="p-scout-plan-split"><div class="prompt-head"><span class="p-label">Scout, Plan, Then Split</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md, STATE.yaml, and AGENTS.md (if present in this repo) first and respect any hard limits listed there. If a quota-check tool is available, check usage first. Send read-only scouts across [modules A-C], combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.">Copy prompt</button></div><p class="p-when">Paste this when a task spans several independent modules you want handled in parallel; replace [modules A-C] with your own folders or components.</p><p class="prompt-text">Read PROJECT.md, STATE.yaml, and AGENTS.md (if present in this repo) first and respect any hard limits listed there. If a quota-check tool is available, check usage first. Send read-only scouts across [modules A-C], combine their findings into one plan with non-overlapping file ownership, then execute. Report what changed, what ran, what confirms success, and what is still unresolved.</p></div><div class="prompt-item" id="p-break-fix-loop"><div class="prompt-head"><span class="p-label">Break a Two-Attempt Fix Loop</span><button class="copy-prompt-btn" type="button" data-prompt="Fresh diagnosis only. Start in strict read-only mode and do not assume any earlier fix theory is right. Read only the raw error below and these files: [relevant file paths]. Reproduce the failure with [repro command], prove one root cause from observed evidence while ruling out two competing causes, then apply the smallest local fix with explicit error handling and timeouts where needed, and prove it with [repro command]. Raw error: [raw error log]">Copy prompt</button></div><p class="p-when">Paste this into a fresh session after a bug survives two fix attempts (or for any recurring crash tempting guesswork); replace [relevant file paths], [repro command], and [raw error log].</p><p class="prompt-text">Fresh diagnosis only. Start in strict read-only mode and do not assume any earlier fix theory is right. Read only the raw error below and these files: [relevant file paths]. Reproduce the failure with [repro command], prove one root cause from observed evidence while ruling out two competing causes, then apply the smallest local fix with explicit error handling and timeouts where needed, and prove it with [repro command]. Raw error: [raw error log]</p></div><div class="prompt-item" id="p-zero-tool-second-opinion"><div class="prompt-head"><span class="p-label">Prep a Zero-Tool Second Opinion</span><button class="copy-prompt-btn" type="button" data-prompt="Prepare a sanitized, self-contained summary under 3 KB for an isolated second opinion on [design decision] comparing [two or three options]. Include only the problem statement, real constraints, failure modes, and key interfaces. Strip all secrets, private paths, customer or employer data, and repo-specific jargon so a strong model with no repository access can critique it cold. After I bring back the outside critique, sanity-check every recommendation against our actual code and tests before changing anything.">Copy prompt</button></div><p class="p-when">Paste this before a risky architecture or refactor choice to prepare a clean outside review; replace [design decision] and [two or three options].</p><p class="prompt-text">Prepare a sanitized, self-contained summary under 3 KB for an isolated second opinion on [design decision] comparing [two or three options]. Include only the problem statement, real constraints, failure modes, and key interfaces. Strip all secrets, private paths, customer or employer data, and repo-specific jargon so a strong model with no repository access can critique it cold. After I bring back the outside critique, sanity-check every recommendation against our actual code and tests before changing anything.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More multi-agent, bug-sweep &amp; blueprint prompts (4)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-sweep-bug-class"><div class="prompt-head"><span class="p-label">Sweep a Bug Class Locally</span><button class="copy-prompt-btn" type="button" data-prompt="We found this bug pattern: [bug pattern]. Stay scoped to [repo scope] and do not touch global machine config. Search the repo for every sibling copy of the same bug class, fix all of them locally, and run the real [test command] yourself instead of handing me shell commands to copy-paste. Report the exact files changed, the raw verification output, and the undo step (such as git revert or backup path) for anything non-trivial.">Copy prompt</button></div><p class="p-when">Paste this after spotting a bug pattern that likely repeats elsewhere in the repo; replace [bug pattern], [repo scope], and [test command].</p><p class="prompt-text">We found this bug pattern: [bug pattern]. Stay scoped to [repo scope] and do not touch global machine config. Search the repo for every sibling copy of the same bug class, fix all of them locally, and run the real [test command] yourself instead of handing me shell commands to copy-paste. Report the exact files changed, the raw verification output, and the undo step (such as git revert or backup path) for anything non-trivial.</p></div><div class="prompt-item" id="p-contract-first-split"><div class="prompt-head"><span class="p-label">Contract-First Split &amp; Convergence</span><button class="copy-prompt-btn" type="button" data-prompt="We are splitting [feature goal] into two parallel streams: Stream A ([stream A scope]) and Stream B ([stream B scope]). Before editing code, write a short contract file (docs/contract.md) locking shared data formats, function signatures, error codes, and strictly non-overlapping file lists for each stream. Give each stream its own isolated Git worktree and self-contained brief. Once both streams pass their local tests, merge them into an integration worktree, run [integration test command] on the combined code to catch semantic mismatches (such as changed units or defaults), and clean up temporary worktrees only after full tests pass.">Copy prompt</button></div><p class="p-when">Paste when splitting one feature into two parallel worktree streams (e.g., backend and frontend); replace [feature goal], [stream A scope], [stream B scope], and [integration test command].</p><p class="prompt-text">We are splitting [feature goal] into two parallel streams: Stream A ([stream A scope]) and Stream B ([stream B scope]). Before editing code, write a short contract file (docs/contract.md) locking shared data formats, function signatures, error codes, and strictly non-overlapping file lists for each stream. Give each stream its own isolated Git worktree and self-contained brief. Once both streams pass their local tests, merge them into an integration worktree, run [integration test command] on the combined code to catch semantic mismatches (such as changed units or defaults), and clean up temporary worktrees only after full tests pass.</p></div><div class="prompt-item" id="p-builder-breaker"><div class="prompt-head"><span class="p-label">Builder / Breaker Adversarial Pair</span><button class="copy-prompt-btn" type="button" data-prompt="You are the Breaker in a Builder/Breaker pair with zero prior chat history. Inspect ONLY [changed files] and the raw git diff against these acceptance criteria: [spec or acceptance criteria]. Ignore reassuring inline comments or commit messages. Your job is to break the implementation: look for boundary bugs, missing error handling, race conditions, weakened assertions, and assumptions that contradict the spec. For every defect you find, write a minimal failing test or exact reproduction command using [test command] and return a numbered list with file paths and line numbers. Do not edit production code.">Copy prompt</button></div><p class="p-when">Adversarial test pass: paste in a fresh second session (ideally a different model family) to act as the Breaker against a finished diff; replace [changed files], [spec or acceptance criteria], and [test command].</p><p class="prompt-text">You are the Breaker in a Builder/Breaker pair with zero prior chat history. Inspect ONLY [changed files] and the raw git diff against these acceptance criteria: [spec or acceptance criteria]. Ignore reassuring inline comments or commit messages. Your job is to break the implementation: look for boundary bugs, missing error handling, race conditions, weakened assertions, and assumptions that contradict the spec. For every defect you find, write a minimal failing test or exact reproduction command using [test command] and return a numbered list with file paths and line numbers. Do not edit production code.</p></div><div class="prompt-item" id="p-blueprint-forge"><div class="prompt-head"><span class="p-label">Cheap Text Blueprint Before Expensive Render</span><button class="copy-prompt-btn" type="button" data-prompt="Do not generate the final artifact yet. Maintain one complete plain-text blueprint for [deliverable type] aimed at [audience and goal] under these constraints: [constraints]. Ask up to 5 concrete 0-10 questions if any trade-off is unclear. Only when I say &#x27;lock blueprint&#x27;, output the clean one-shot prompt for a fresh execution run. If the rendered output misses, we will fix the blueprint and re-run instead of hand-patching the output.">Copy prompt</button></div><p class="p-when">Paste into a lightweight chat before invoking an expensive slide, media, or multi-file build; replace [deliverable type], [audience and goal], and [constraints].</p><p class="prompt-text">Do not generate the final artifact yet. Maintain one complete plain-text blueprint for [deliverable type] aimed at [audience and goal] under these constraints: [constraints]. Ask up to 5 concrete 0-10 questions if any trade-off is unclear. Only when I say &#x27;lock blueprint&#x27;, output the clean one-shot prompt for a fresh execution run. If the rendered output misses, we will fix the blueprint and re-run instead of hand-patching the output.</p></div></div></details></details>
@@ -2641,9 +2461,9 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
         <p>In a <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">randomized study published in July 2025</a>, Model Evaluation &amp; Threat Research (METR), an independent research group, followed 16 experienced developers doing 246 tasks on open-source projects they knew well. The developers expected AI to cut their time by 24%. After the work, they estimated a 20% saving.</p>
         <p>The measured time went <strong>up by 19%</strong>. The 95% confidence interval ranged from 2% to 39% longer. From an estimated 20% less time to a measured 19% more is a gap of <strong>39 percentage points</strong>.</p>
 
-        <p>The tools have changed since that trial. In a <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>, METR had data from 57 developers and more than 800 tasks. The estimates went the other way, with 18% less time for returning developers and 4% less for new ones. Both ranges of uncertainty included no change. And 30% to 50% of developers surveyed said they’d left out some tasks they didn’t want to do without AI. That made the comparison unreliable.</p>
+        <p>The tools have changed since that trial. In a <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>, METR had data from 57 developers and more than 800 tasks. The estimates went the other way, with 18% less time for returning developers and 4% less for new ones. Both confidence intervals included zero. And 30% to 50% of developers surveyed said they’d left out some tasks they didn’t want to do without AI. That made the comparison unreliable.</p>
 
-        <p>Other studies asked different questions. In a <a href="https://arxiv.org/abs/2302.06590">lab exercise</a>, developers building a web server with an assistant took 55.8% less time. In <a href="https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf#page=11">three company trials</a>, the researchers counted completed requests to merge code, called pull requests. They estimated about 26% more per week. Finishing more changes in a week doesn’t tell you the time saved on any one of them.</p>
+        <p>Other studies asked different questions. In a <a href="https://arxiv.org/abs/2302.06590">lab exercise</a>, developers building a web server with an assistant took 55.8% less time. In <a href="https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf#page=11">three company trials</a>, the researchers counted completed pull requests. They estimated about 26% more per week. Finishing more changes in a week doesn’t tell you the time saved on any one of them.</p>
 
         <p>In a <a href="https://arxiv.org/pdf/2410.12944#page=8">study at Google</a>, developers averaged 96 minutes with AI and 114 without. That’s 18 minutes saved out of 114, or <strong>15.8% less time</strong>. After adjusting for other differences between participants, the researchers got two estimates, 21% and 26%. The uncertainty around their preferred 21% estimate included no change.</p>
 
@@ -2956,14 +2776,14 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
           </table>
         </div>
 
-        <p>I was fed up with having to approve work I&#x27;d already asked for. I also expect the same software to stop before it sends an email in my name. “Always ask first” and “get on with it” are both pretty poor instructions for that job.</p>
-        <p>For a draft, I can name the exact step where I want control. The agent can write the text, open a local preview and check the links. I decide whether it goes out. My employer&#x27;s account and data stay separate from my personal projects. I handle sign-in myself.</p>
+        <p>Say I approve an email to one person. Then the agent adds somebody to the CC line. Does my approval still count?</p>
+        <p>I’d want to see the new recipient list before the message went out. A useful approval screen shows me the recipients, the text and the attachments together. Change any of them and the service should ask again.</p>
 
         <h3>Which rules can the software enforce?</h3>
         <p>Suppose you want a list of broken links. A script can check the links. It has no reason to decide what to publish. The Open Worldwide Application Security Project (OWASP), a software security nonprofit, calls this principle <em>least agency</em> in its <a href="https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/">2026 guidance on AI agents</a>. Give a program only the decisions and tools the job needs.</p>
         <p>The US National Institute of Standards and Technology (NIST) proposed <a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems">ten principles for managing agent identities</a>. The first four apply directly here. Give the agent its own identity, record who delegated the job, narrow the permission as the work passes to other agents, and make access temporary and revocable.</p>
         <p><a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler</a> calls instructions, templates and standing rules <em>guides</em>. They tell an agent what to do. She calls tests and reviews <em>sensors</em>. They help you spot a mistake. Some give the same answer each time you run them on the same input. A second reader can catch problems those tests miss.</p>
-        <p>A handbook can tell people to stay out of the payroll office. The lock on the door controls who can go in. For an agent, that lock can be an account with permission to edit drafts but no permission to publish, or a restricted environment called a sandbox that keeps private files out of reach.</p>
+        <p>Try the link check from the account the agent uses. Can it read the page? Can it deploy a replacement? For this job the first answer should be yes and the second should be no.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="User harness architecture with Layer 9 human agency at the top, computational and inferential guides before action, coding agent in the center, computational and inferential sensors after action, and a hard OS trust boundary at the bottom where best-effort hooks stop">
@@ -3065,7 +2885,7 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
         </div>
 
         <h3>What does approval cover?</h3>
-        <p>Suppose you’ve checked an email and approved sending it to one person. That settles the third item below for that message. It doesn’t let an agent put your password in a chat, sign in for you or send a copy to someone else.</p>
+        <p>Approving the message settles one decision on the list below. The agent still has no reason to see my password or use my work account.</p>
         <div class="two-col">
           <div class="card-panel">
             <h4>The Six Hard Limits</h4>
@@ -3078,28 +2898,15 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
               <li><strong>Backups and other people&rsquo;s work:</strong> Back up before irreversible deletes, and never discard in-progress edits you did not make.</li>
             </ol>
           </div>
-          <div class="card-panel amber" data-depth-only="overview">
-            <h4>Giving Screen-Driving AI Its Own Invisible Desk</h4>
-            <p>When an AI helper needs to click through a web portal, inspect a visual layout, or test a desktop app
-              while you are working on the same computer, sharing one mouse cursor turns chaotic immediately.</p>
-            <p>The clean fix is giving the AI its own invisible virtual screen in the background: it gets a separate
-              pointer, keyboard, and screenshot view without ever interrupting you. <em>(Remember: a virtual screen
-              separates clicks and focus, not files or passwords; untrusted work still needs a real security
-              sandbox.)</em></p>
-          </div>
-          <div class="card-panel amber" data-depth-min="practical">
-            <h4>Running GUI Agents Without Stealing Your Mouse</h4>
-            <p>If an agent needs to click through a web app, check a layout, or drive a desktop program like Krita (a
-              desktop drawing app) while you are typing on the same PC, sharing one cursor turns chaotic immediately.</p>
-            <p>The clean fix on Linux is an <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/"><strong>invisible nested desktop on a virtual monitor</strong></a> using Wayland
-              (Linux&rsquo;s modern display server). The agent gets its own pointer, keyboard, clipboard, and screenshot
-              capture inside that hidden display, so it can run real UI checks anytime without interrupting you.
-              <em>(Note: a virtual display isolates input and screen focus, not files or credentials; use separate
-              sandboxes for untrusted code.)</em></p>
+          <div class="card-panel amber">
+            <h4>Whose keyboard is it?</h4>
+            <p>If an agent clicks into a web form while I’m typing in a terminal, where do my next few keystrokes go?</p>
+            <p>I give the agent a separate desktop with its own pointer, keyboard focus and screenshots. That keeps the clicks apart. If both desktops run under the same account, the agent can still open my files.</p>
+            <p data-depth-min="practical">On Linux, this <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/">setup for a nested desktop</a> uses Wayland (Linux’s modern display server). Use separate accounts or a sandbox to restrict file access.</p>
           </div>
         </div>
 
-        <p>If every small edit needs your attention, the requests that matter are easy to miss. When you find an old restriction, check what it protects. Remove an accidental block on work you’ve already authorized, then check both outcomes. The draft should be ready and the message should still be unsent. See <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">the six limits</a><span data-depth-min="practical"> and the <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">catalog of agent failures</a></span>.</p>
+        <p>If the software asks me to approve every small edit, it’s easy to miss the one change I wanted to see. Try adding a recipient after approval in a test account. Check that the mail service refuses the changed message.</p>
 
         <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch5">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland &rarr;</a></p><aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
 <pre class="deep-code">1. Write complete payload to sibling temp file: STATE.yaml.tmp.&lt;pid&gt;
@@ -3121,14 +2928,13 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
       <!-- CHAPTER 6 -->
       <section>
         <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 17:27">&#9654; Listen &middot; 17:27</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>Managing fifty parallel projects comes down to three organizational habits: handle ordinary maintenance locally, put lightweight traffic guards between concurrent efforts so they cannot overwrite each other, and interrupt leadership only for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: local organs handle everyday upkeep on their own, quiet guards prevent collisions, periodic independent audits check for silent decay, and the nervous system fires a loud pain signal only when something truly threatens survival.</p></div><aside class="note osi-note"><b>Worth knowing</b>Running dozens of projects cleanly works like a healthy organism: local teams handle routine upkeep, traffic guards prevent collisions, unused work cools off in quarantine before deletion, and alarms fire only for real pain.<b class="sub-b">First step</b>Before deleting any old process or file, move it into a 14-day cooling-off quarantine so hidden dependencies surface safely.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>Worth knowing</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">First step</b>Keep background-service (daemon) logs in SQLite (a lightweight single-file database) outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
+        <div class="annotated"><div><p>A cleanup command deleted seven container images I needed for a release. I’d built all seven locally.</p><p>“Is anything running from this image?” is a question the machine can answer. “Am I going to need it for a release?” takes a bit more information.</p></div><aside class="note osi-note"><b>Worth knowing</b>An image can sit unused between releases and still be the only copy you have.<b class="sub-b">First step</b>Compare the cleanup list with the images the next release needs. Verify that you can restore or rebuild each one before deleting it.</aside></div>
 
-        <p>A cleanup command deleted seven container images I needed for a release. A container image is a packaged copy of an application and the software it needs to run. I&#x27;d built those seven locally.</p>
-        <p>“Is anything running from this image?” is a question the machine can answer. “Am I going to need it for a release?” takes a bit more information. A list of the images each release depends on gives the cleanup job something to check before it starts deleting things.</p>
+        <p>I keep dozens of repositories on one machine. I might be working on only two of them today. A cleanup job can still reach the images for all the others. Give it a list of the images each release depends on and have it check that list before deleting anything.</p>
         <p>To decide whether it’s safe to remove a file, you need to know what else uses it. The same goes for changing a line of code.</p>
-        <p>Imagine two agents working on separate copies of a project. One changes a timeout from seconds to milliseconds. The other adds a caller that passes 30, expecting half a minute. They can change different files and Git, the version control tool, will happily combine the edits. Now the caller gets thirty milliseconds.</p>
+        <p>Imagine two agents working on separate copies of a project. One changes a timeout from seconds to milliseconds. The other adds a caller that passes 30, expecting half a minute. They edit different files. Git merges the changes without a conflict. Now the caller gets thirty milliseconds.</p>
         <p>That&#x27;s why I run the combined version before I accept either agent&#x27;s account of what works.</p>
-        <p>For the cleanup, check the list of packages the next release needs. For the timeout, run the new caller with the new code and measure how long it waits. In both cases the missing information is in the part of the project that relies on the thing you’re changing.</p>
+        <p>For the cleanup, compare the proposed deletions with the release list. For the timeout, run the new caller with the new code and measure how long it waits. In both cases the missing information is in the part of the project that relies on the thing you’re changing.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinating multiple local projects without collisions">
@@ -3238,7 +3044,7 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
               <tr><td><strong>One central config for models &amp; quotas</strong></td><td>Keep your active worker model in one YAML file instead of scattering model names across 20 scripts, and pace background runs using real rolling usage windows (5-hour, weekly, monthly) instead of guessed budgets.</td></tr>
               <tr><td><strong>Pause heavy jobs while gaming or presenting</strong></td><td>Wrap heavy builds, tests, and backups in a <a href="https://lennertvhoy.github.io/Lenny_Guides/linux/gaming-coexistence-and-x3d/">Linux cgroup freezer</a> (a built-in Linux kernel feature that pauses a group of processes in place without killing them) so background work drops to 0% CPU and disk the second a full-screen game or call starts, and resumes cleanly afterward.</td></tr>
               <tr><td><strong>Simple system event logs</strong></td><td>Log Linux out-of-memory kills (from <code>journalctl</code> or <code>dmesg</code>) and key service or window events to a plain text file, turning &ldquo;it disappeared overnight&rdquo; into a single log line an agent can diagnose.</td></tr>
-              <tr><td><strong>On-demand dependency map</strong></td><td>Keep a small plain-text or YAML inventory listing which services, scripts, and container images depend on what (queried on demand, using zero background RAM) so cleanup scripts cannot delete release artifacts still in use.</td></tr>
+              <tr><td><strong>On-demand dependency map</strong></td><td>List each release and the container images it needs. A cleanup script can read this list before proposing deletions.</td></tr>
               <tr><td><strong>Encrypted backups you actually test</strong></td><td>Take a read-only filesystem snapshot (using Btrfs, ZFS, or a backup tool like <code>restic</code> or <code>Borg</code>), scan for accidental secrets, sync encrypted copies to cloud storage, and test restoring sample files into a fresh empty container using only your recovery key (walkthrough in <a href="https://lennertvhoy.github.io/Lenny_Guides/linux/backups-and-disk-survival/">Backups &amp; Disk Survival</a>).</td></tr>
               <tr><td><strong>Spoken audio summaries</strong></td><td>Turn long technical notes or study material into chaptered MP3 files you can listen to away from the desk using a <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/rocm-local-tts-and-vram/">local GPU text-to-speech script</a>.</td></tr>
             </tbody>
@@ -3290,12 +3096,13 @@ printf 'update refs/heads/integration %s %s\n' \
       <!-- CHAPTER 7 -->
       <section>
         <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends<button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 20:49">&#9654; Listen &middot; 20:49</button></h2>
-        <div class="annotated"><div><p>Imagine two towers with a shared public lobby. One tower holds your personal notes and finances. The other holds work documents, including employee, client or student records. Public information can go up either tower. There’s no bridge between them. The sealed roof represents secrets, which stay out of both search indexes.</p></div><aside class="note osi-note"><b>Worth knowing</b>A personal session should be unable to open work files. Keep the record of a send with the account that sent it.<b class="sub-b">First step</b>Before retrying a request after a crash, check what the other service can still tell you.</aside></div>
+        <div class="annotated"><div><p>Put a harmless test file in your work account. Open a personal session and ask it to read the file. If it can, putting the two projects in different folders hasn’t bought you much.</p></div><aside class="note osi-note"><b>Worth knowing</b>A personal session should be unable to open work files. Keep the record of a send with the account that sent it.<b class="sub-b">First step</b>Before retrying a request after a crash, check what the other service can still tell you.</aside></div>
 
-        <p>Separate folders help you find things. What stops a personal assistant from opening a work file? Use separate accounts or an isolated environment that can’t read the other account’s files. Check that separation with harmless sample files.</p>
-        <p>The General Data Protection Regulation (GDPR) is an EU privacy law that can apply to staff, student and client records. Keep secrets and personal records out of general search indexes. Separating accounts alone can’t settle which data you’re allowed to process.</p>
-        <p data-depth-min="practical">Give each account its own SQLite database for searching permitted notes. Owner-only permissions (<code>0600</code>) let the owner read and write the file. If both sessions run as that owner, both can open it. Use different operating system accounts or containers that can’t reach each other’s storage. Leave personal information out of the indexes entirely.</p>
-        <p>Check what crosses the public doorway. Before publishing, verify that the material can be shared and <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">remove private names, file paths and access keys</a>. Incoming email, résumés and suggested code changes can contain instructions aimed at your agent. Have a session with no file, command or network tools read them. Treat its summary as untrusted too.</p>
+        <p>Use separate accounts or isolated environments that can’t read each other’s storage. Keep secrets and personal records out of shared search indexes. Check the index too. A search result can give away the contents of a file you can no longer open.</p>
+        <p data-depth-min="practical">Give each account its own SQLite database for searching permitted notes. Owner-only permissions (<code>0600</code>) let the owner read and write the file. If both sessions run as that owner, both can open it.</p>
+        <p>Before publishing, verify that the material can be shared and <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">remove private names, file paths and access keys</a>.</p>
+        <p>Incoming email, résumés and code reviews can contain <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">instructions aimed at the agent</a>. A session with no file, command or network tools can still pass those instructions on in a summary.</p>
+        <p>For an inbox, let that session return one label, such as <code>bug</code>, <code>question</code> or <code>other</code>. Have ordinary code reject anything else. Use the label to sort the message. Read the original yourself before giving a tool-enabled agent instructions to act on it.</p>
         <p>Keep employer work in the employer’s account. Limit browser access there to reading or preparing drafts. Handle sign-in yourself and keep login codes private.</p>
 
         <h3>Did the message go through?</h3>
@@ -3478,21 +3285,7 @@ printf 'update refs/heads/integration %s %s\n' \
 
         <h3 data-depth-only="overview">Which job would save you the most time?</h3>
         <h3 data-depth-min="practical">1. Which job would save you the most time?</h3>
-        <p data-depth-only="overview">
-          Compare three tasks sitting in a queue: fixing a broken client deliverable that would cost you two hours of
-          manual work, clearing out stale files untouched for a month, and polishing wording on a report that already
-          works. The first saves hours, so it runs first while budget is healthy. The second costs almost nothing and
-          removes clutter, so it fits when budgets are tight. The third burns budget and interrupts your attention for
-          almost zero payoff, so skip it. Protect deep focus with the same discipline: a ten-minute shortcut that
-          shatters twenty-five minutes of human concentration is a net loss.
-        </p>
-        <p data-depth-min="practical">
-          Compare three real tasks sitting in a backlog: fixing a broken release build that would cost you two hours of
-          manual debugging, deleting unused build artifacts older than 30 days, and tweaking comments on a page that
-          already works. The first saves hours, so it goes first when quota is healthy. The second uses almost zero
-          tokens and removes real clutter, so it is a great fallback when quota is tight. The third costs tokens and
-          forces you to review a diff for almost no payoff, so skip it.
-        </p>
+        <p>A broken release will take you two hours to debug by hand. A cleanup script can list old build files in seconds. A third job would polish a comment that already makes sense. If there’s enough allowance, start on the release. You can run the script even when the allowance runs out. I’d skip the comment. Somebody still has to review the change.</p>
         <p>These are choices for the person who runs the queue. For example, you could reserve the last part of your subscription for work you want to do yourself. The percentages below refer to how much of the allowance you’ve <strong>used</strong>. Change the thresholds to fit your own work.</p>
         <div class="callout" data-depth-min="practical">
           <div class="c-title">Four Simple Rules for Choosing What Runs Next</div>
@@ -3575,9 +3368,7 @@ printf 'update refs/heads/integration %s %s\n' \
         </p>
         </div>
         <h3>Which job has been waiting longest?</h3>
-        <p>On November 18 the program that handed out jobs to my coding agents stopped at lunchtime. We let agents do the preparation while they waited for permission. I also raised the daily limit from six jobs to forty. By early evening we&#x27;d nearly used those up too. It took me two tries to ask why I was counting jobs in the first place. Checking a page for broken links cost me one job. Spending an hour tracking down a bug would also cost me one job.</p>
-        <p>We dropped the daily count that evening. My subscriptions already had usage limits. The program could check how much of each allowance I had left.</p>
-        <p>If I could put one thing on the dashboard for that queue, I&#x27;d put the oldest waiting job on it. I&#x27;d want to know how long it had been there and what would have to happen for it to start. If it&#x27;s waiting for my permission, I can give it. If I&#x27;ve used up my subscription allowance, I&#x27;d like to know when I can use it again.</p>
+        <p>The trouble with raising the cap from six jobs to forty in <a href="#ch1">Chapter 1</a> was that a link check still counted for as much as an hour of debugging.</p>
         <p>Suppose an email has been waiting two days for permission to send. A bug fix got the go-ahead two hours ago and still hasn’t started. Which job has been waiting longest?</p>
         <p>The email. But the email is waiting for you. The bug fix is waiting for the program.</p>
         <div class="table-wrap">
@@ -3594,8 +3385,8 @@ printf 'update refs/heads/integration %s %s\n' \
 
         <div class="callout warn">
           <div class="c-title">Did the queue start moving again?</div>
-          <p>In <a href="#ch1">Chapter 1</a>, the dashboard was green because the program was running. If an approved job has been waiting too long, follow that job through the records. Check for an accidental rehearsal mode, a daily cap or an extra request for permission.</p>
-          <p>After removing an unrequested block, watch that same job start, finish and pass its checks. An average or a falling wait time can hide a job that was dropped or relabeled. See <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Queue Scheduling</a> and the <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics Index</a>.</p>
+          <p>If an approved job has been waiting too long, follow that job through the records. Check for an accidental rehearsal mode, a daily cap or an extra request for permission.</p>
+          <p>After removing an unrequested block, watch that same job start, finish and pass its checks. An average or a falling wait time can hide a job that was dropped or relabeled.</p>
         </div>
 
         <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch8">Prioritizing work and checking the two waits in SQLite &rarr;</a></p><aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Prioritizing work and checking the two waits in SQLite"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Prioritizing work and checking the two waits in SQLite</span></div><div class="deep-body"><p><strong>1. Which approved job goes first?</strong> Estimate how many minutes the job saves you, subtract the time an interruption costs and divide by the share of the limited allowance the job uses. Use the same units for every job. In the example formula, &epsilon; is a small positive minimum cost to avoid dividing by zero for a script.</p>
@@ -3647,9 +3438,7 @@ FROM jobs;</pre>
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span>Less Scaffolding, Higher Abstraction: The Human Job at Layer 9<button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 27:16">&#9654; Listen &middot; 27:16</button></h2>
-        <p>In this guide I call the person directing the agents Layer 9. In the case of my job queue, an agent could change the code. Who got to decide when the program should stop assigning jobs?</p>
-        <p>That decision was mine. An agent could suggest a new limit. The test with the seventh job would show me whether a proposed repair also changed that decision. A faster agent would reach the same question sooner.</p>
-        <div class="annotated"><div><p>Some early coding tools needed a lot of help. People built templates, automated checks and scripts around them. The models needed help too. A job that looked like one change to you could take a dozen instructions to explain.</p><p>As tools and models improve, you can leave more of those steps to the agent. Which decisions do you want to keep? How much work can you review? And which skills do you still want to practice?</p></div><aside class="note osi-note"><b>Worth knowing</b>You still need enough knowledge of the work to spot a mistake and enough time to check what comes back.<b class="sub-b">First step</b>Try dropping one obsolete instruction this week. Keep the checks and see what changes. Start with one difficult job or two or three small ones.</aside></div>
+        <div class="annotated"><div><p>I can usually tell an agent what I dislike about a draft. It’s harder to spot a mistake in a sentence I agree with.</p><p>That’s how I got <a href='#queue-example'>a number about my own queue</a> wrong in an earlier version of this guide.</p></div><aside class="note osi-note"><b>Worth knowing</b>You can check every line of a calculation and still miss that you counted the wrong jobs.<b class="sub-b">First step</b>Take one number from a report you’re about to approve. Find the records behind it and work out who or what got counted.</aside></div>
 
         <h3>1. Which instructions can you drop?</h3>
         <p>Pick a rule in your project notes. Can you remember what went wrong before you added it? HashiCorp co-founder <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto</a> describes adding instructions in response to specific failures. If a rule is just a wish, try removing it. If the agent keeps missing a requirement even after you’ve underlined it twice, put it in a test. Keep room for judgment where you only have a preference.</p>
@@ -3705,13 +3494,13 @@ FROM jobs;</pre>
           </table>
         </div>
 
-        <p>Before you drop an old workaround, check which of these five jobs it was doing and how you’ll cover that job now.</p>
+        <p>Before deleting an instruction, check what you’d lose with it. Take a CSV import, for example.</p>
         <ol>
-          <li><strong>Human clarity of intent, taste, and non-goals:</strong> stronger models still cannot guess trade-offs you have not decided.</li>
-          <li><strong>Independent, artifact-based verification:</strong> even capable models rationalize passing tests or claim they inspected files they only glimpsed in search snippets.</li>
-          <li><strong>Lean context hygiene and resetting stuck loops:</strong> bigger windows still suffer from attention dilution and dead-end anchoring.</li>
-          <li><strong>Explicit hard boundaries:</strong> secrets, work and personal data isolation, and approval before irreversible external actions.</li>
-          <li><strong>Repeatable rule-based checks before paying an AI:</strong> never pay a language model to do a check that a simple deterministic script or checklist handles repeatably for free.</li>
+          <li><strong>Who chose the trade-off?</strong> If a faster import may skip a bad row, decide whether losing that row is acceptable.</li>
+          <li><strong>Did anyone open the result?</strong> Run the importer and compare the table with the original file.</li>
+          <li><strong>What does a fresh session need?</strong> Give it the failing row and the error. Leave out guesses you’ve ruled out.</li>
+          <li><strong>Which files can the agent read?</strong> Give it a sample it can use without access to customer records or credentials. Decide separately who can publish the result.</li>
+          <li><strong>Could a script do the check?</strong> If every input row needs a matching output row, compare their IDs on each run.</li>
         </ol>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -3807,7 +3596,7 @@ FROM jobs;</pre>
 </figure></div></div><figcaption><span class="label">Fig. 9</span>As the tools improve, revisit old workarounds. The five habits on the left help you check a draft. The steps on the right take you from that draft to a decision.</figcaption></figure>
 
         <h3>2. What can a draft tell you?</h3>
-        <p>An agent that stops the queue after six jobs has added a rule nobody asked for. Sometimes the opposite happens. Looking back through the <span data-depth-only="overview">version history</span><span data-depth-min="practical">Git history</span> of my projects, I can see that most of the time the agent built exactly what I asked for. Seeing it was how I found out I wanted something else.</p>
+        <p>Looking back through the Git history of my projects, I can see how often the agent built exactly what I asked for. Seeing it was how I found out I wanted something else.</p>
         <p data-depth-only="overview">My website had seven tabs, one for each of seven projects. Seeing them side by side, I realized the labels made sense to me because I knew the projects. Someone looking for a guide would have to guess which tab to open. I replaced them with three tabs called Guides, Interactive Labs and Tools.</p>
         <ul data-depth-min="practical">
           <li>
@@ -3836,232 +3625,83 @@ FROM jobs;</pre>
             prose and had to be cut.
           </li>
         </ul>
-        <p>Try a rough draft before spending a week on instructions. Look for the first place you’d change something. Try the change, cut what you don’t need and write down the decision where the next session can find it. You might get to draft four in an afternoon.</p>
+        <p>When you’re unsure about a design, ask for a rough version you can use. Find the first place you get stuck. Change that part and try again. Put the decision in the project files so the next session can find it.</p>
         <p>Seeing the menu was enough to decide which labels I preferred. What if the draft contains a number and it looks right too?</p>
 
         <h4 id="queue-example">What did the 92% measure?</h4>
         <p>I give an AI agent my notes, quotes and short lines in roughly the order I want them. It puts them together. If I disagree with a draft, I can point to the exact sentence I want changed. What happens when I agree with it?</p>
         <p>If a sentence sounds right, it’s easy to leave it alone. Here’s one that survived several rounds of editing. An earlier version of this guide said that 92% of the jobs I’d approved had never started.</p>
-        <p>The arithmetic was easy to check. The program that handed out jobs to my coding agents listed 76 as ready. It also marked 70 of those “ask first”. Divide 70 by 76 and you get 92% after rounding.</p>
+        <p>The arithmetic was easy to check. The scheduler marked 70 of 76 ready jobs “ask first”. Divide 70 by 76 and you get 92% after rounding.</p>
         <p>So 92% of the jobs marked ready also said “ask first”. How many of the 70 jobs had I approved?</p>
         <p>I couldn’t tell. All I had was a snapshot of the queue. Some jobs genuinely needed my permission. To check the original sentence, you’d have to start with the approval records, then look up the history of each approved job. Even then, a job that hadn’t started by lunchtime might have run that afternoon.</p>
         <p>Try writing down what each number counts before doing the division. To check the old claim, the number on the bottom would have to be the number of approved jobs. The 76 counted jobs the program called ready.</p>
 
         <h3>3. How much work can you check?</h3>
         <p>It takes seconds to divide 70 by 76. Finding the records that tell you which jobs ran can take much longer. Now imagine three agents handing you three finished changes at once.</p>
-        <p data-depth-only="overview">One has drafted a report. A second has checked the numbers and a third has updated the instructions. If the figures are wrong, you need to know what else has to change. You might only type 17 words to explain the problem. From across the room that can look like “just prompting”.</p>
-        <p data-depth-only="overview">Formatting slides, filling in a template or copying data between sheets used to leave a quiet stretch between decisions. With those jobs gone, you may spend the entire afternoon working out what matters, finding subtle mistakes in polished drafts and deciding what to cut. That can be more tiring than doing the routine work by hand.</p>
-        <p data-depth-only="overview">Try one difficult job or two or three small ones at a time. If you’re switching between four progress windows every thirty seconds, close a few. Use that time to see how one result affects the others or take a break. Set aside time to review the finished work together.</p>
-        <div data-depth-min="practical">
-        <p>
-          When two or three agents are writing code, running tests, and updating docs while you monitor streams,
-          research an edge case, connect a discovery from one branch into another, or type a 17-word redirect, it can
-          look strangely quiet from the outside. People trained to equate visible typing with productivity often
-          dismiss orchestration and handoff design as &ldquo;not real work&rdquo; or &ldquo;just prompting.&rdquo; Even
-          experienced engineers sometimes feel an odd guilt when their hands leave the keyboard for ten minutes.
-        </p>
-        <p>
-          In practice, <strong>working at Layer 9 all day is often more cognitively exhausting than writing code by
-          hand.</strong> Traditional coding has built-in low-effort breathers: wiring boilerplate, fixing imports,
-          renaming variables, waiting for a build. Those routine stretches gave your brain quiet recovery intervals
-          between hard design calls. When agents absorb the boilerplate, you are left with wall-to-wall high-resolution
-          judgment: framing ambiguous problems, holding the whole architecture in your head, spotting subtle lies in
-          confident diffs, and deciding what deserves to be cut.
-        </p>
-        <p>Switching between four scrolling terminals every thirty seconds makes it hard to keep your place. Try these four habits when several jobs are running.</p>
-        </div>
+        <p>One has drafted a report. A second has checked the arithmetic. A third has updated the instructions based on the report. When you discover that the report counts the wrong jobs, how much of the other two changes can you keep?</p>
+        <p>Formatting a report or fixing imports used to leave a few quiet minutes between decisions. With agents doing those jobs you can spend a whole afternoon reviewing one difficult change after another. Try one difficult job or two or three small ones at a time. Leave time to test the changes together.</p>
         <ul data-depth-min="practical">
-          <li>
-            <strong>Use run time for active synthesis, not passive watching.</strong> While bounded streams execute, do
-            the work no single worker can do: read primary docs, think through the next design trade-off, shape the next
-            clean handoff, or look across streams for hidden connections. Often an insight in Stream A silently changes
-            a requirement in Stream B, or a clean pattern from one repo solves a headache in another. You are the only
-            actor holding the whole map.
-          </li>
-          <li>
-            <strong>Respect your human WIP (Work In Progress) limit.</strong> Your machine and quota might run six
-            parallel agents, but your brain cannot hold six deep mental models at once. For most people, the honest
-            limit is <strong>one deep architectural stream</strong> or <strong>two to three well-scoped parallel
-            streams</strong>. Push past that and finished branches land together as a <em>verification crunch</em> that
-            tempts you to skim diffs and rubber-stamp work you no longer understand.
-          </li>
-          <li>
-            <strong>Know when to interrupt mid-flight vs. let a stream finish.</strong> Interrupt immediately when an
-            agent edits outside scoped files, loops on a broken diagnosis, or burns quota down an obvious dead end.
-            Otherwise, resist micromanaging: jot your follow-up thought into a quick scratch note so you do not lose it,
-            let the stream reach its choke point, and judge the complete diff calmly.
-          </li>
-          <li>
-            <strong>Separate thinking blocks, review blocks, and real breaks.</strong> Batch reviews instead of letting
-            every finished subagent yank your attention, keep routine alerts quiet (Chapter 8), and step away from the
-            screen between heavy review cycles. A tired Layer-9 operator turns into a rubber stamp.
-          </li>
+          <li><strong>While the agents work, check what they share.</strong> If one branch changes the unit for timeouts, find the callers on the other branches.</li>
+          <li><strong>Limit work in progress.</strong> Before you open another branch, decide when you’ll read the diff and run the combined version.</li>
+          <li><strong>Interrupt when it matters.</strong> Stop an agent that edits the wrong files or keeps trying a fix you’ve ruled out. Save smaller comments for the review.</li>
+          <li><strong>Set aside time for review.</strong> Group routine updates. If you catch yourself skimming every change, take a break before accepting the next one.</li>
         </ul>
 
         <h3>4. Which skills do you want to keep practicing?</h3>
-        <div data-depth-only="overview">
-        <p>
-          People once translated instructions into binary by hand. An assembler took over that job. Higher-level languages then let programmers leave more of the details to a compiler. A spreadsheet changed what a bookkeeper did on paper. At every step people had reasons to miss an old craft and an opportunity to tackle bigger problems.
-        </p>
-        <p>
-          A spreadsheet formula gives you a way to repeat a calculation. Give an agent the same request twice and you can get two different answers. You still need enough experience to notice when an answer doesn’t make sense. A person who knows how jobs get approved can ask what the 76 actually counted.
-        </p>
-        </div>
-        <div data-depth-min="practical">
-        <p>
-          As models grow more capable, real lower-level work <em>is</em> lost, and people naturally mourn it. Every
-          prior jump up computing&rsquo;s abstraction ladder triggered the exact same grief. When a Princeton student
-          wrote an early assembler to stop hand-translating binary, John von Neumann scolded him for wasting a
-          scientific computer on &ldquo;clerical work.&rdquo; In the 1950s, Fortran pioneer John Backus watched the
-          assembly-language &ldquo;priesthood&rdquo; mock compilers as arrogant until optimizing compilers beat
-          hand-packed registers. Writing Unix in C (1973), adding garbage collection in Java (1995), and treating cloud
-          servers as disposable &ldquo;cattle, not pets&rdquo; (2012) each looked like ruining real craft from one rung
-          below, and each unlocked much larger problems one rung above.
-        </p>
-        <p>
-          Coding agents add one sharp twist noted by software architect Martin Fowler: every earlier abstraction stayed
-          deterministic, whereas AI moves us both <strong>up</strong> and <strong>sideways into
-          non-determinism</strong>. It crushes what Fred Brooks called <em>accidental complexity</em> (syntax,
-          boilerplate, unfamiliar APIs) while exposing <em>essential complexity</em> (deciding what the system should
-          actually do and proving it works). And Donald Knuth&rsquo;s warning still holds: climbing higher does not
-          mean lower layers are worthless, because when an abstraction leaks, you still need enough grounding to spot a
-          bluff and debug underneath it.
-        </p>
-        </div>
-        <p>“We are animals typing on keyboards.” It sounds odd because the keyboard feels so ordinary. Writing is only about 5,000 years old. The QWERTY keyboard dates to the 1870s. We’ve had a lot less time to get used to a coding agent.</p>
-        <p>Neuroscientist Stanislas Dehaene calls one way we learn <em>neuronal recycling</em>. Existing circuits in the outer layer of the brain, the neocortex, take on new tasks such as recognizing letters and numbers. We learn to coordinate what we see with the movements of our hands. Philosopher Andy Clark calls us <em>natural-born cyborgs</em>. In <a href="https://pubmed.ncbi.nlm.nih.gov/19931547/">an experiment with computer mice</a>, the area people treated as within reach could extend to the screen.</p>
-        <p>Giving up a task doesn’t decide what you’ll practice in its place. If the agent writes all the tests, when will you practice finding the one case it missed? Three parts of your own experience can help you choose.</p>
-        <ul>
-          <li>
-            <strong>Having a reason to act.</strong> Your time, reputation, livelihood and curiosity can all be at stake. You can decide a problem is worth working on before anyone asks. The program running the queue doesn’t have to live with the consequences of leaving it stuck.
-          </li>
-          <li>
-            <strong>Making connections.</strong> A conversation last year can come back to you when a client gets stuck today. You might spot the same problem in three projects before you can explain the connection. Memories of people, feelings and actions can meet in ways a keyword search misses. In <a href="https://www.nature.com/articles/nature02223">one experiment</a>, more than twice as many people discovered a hidden rule after sleeping as after staying awake.
-          </li>
-          <li>
-            <strong>Feeling the consequences.</strong> You’ve felt a clumsy tool waste an afternoon or watched a room go quiet. Neuroscientist Antonio Damasio used the term <em>somatic markers</em> for bodily signals that can influence a decision. Philosopher Hubert Dreyfus wrote about skills acquired by acting in the world. A text model can describe the frustration. You’ve had to use the tool.
-          </li>
-        </ul>
+        <p>If you let an agent write all your tests, when do you practice finding the case it missed?</p>
+        <p>Take three jobs from the queue. For each one, find the request, the approval if there was one, and the first attempt to run it. Pick a time to stop counting. If you can’t tell whether a job had permission by then, mark it unknown. Now compare your three answers with the output of the agent’s query.</p>
+        <p>The query might run without errors and return exactly the number you expected. Working through those three jobs by hand gives you a chance to find out why.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Task difficulty uses human completion time. Rough estimates of information rates in behavior, speech and vision measure different things. You still decide what to make and how to check it.">
-  <defs>
-    <marker id="aNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
-    </marker>
-    <marker id="aTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
-    </marker>
-  </defs>
-
-  <rect x="0" y="0" width="760" height="296" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="23" font-family="Noto Sans, sans-serif" font-size="11.4" font-weight="700" fill="#0F172A">Figure 10 · As tools take over more of the work, what do people contribute?</text>
-  <text x="16" y="37" font-family="Noto Sans, sans-serif" font-size="8.0" fill="#475569">People can miss an old craft as tools change. State the goal clearly and check the result by looking at the changes and running the work.</text>
-
-  <!-- Left panel: Abstraction Ladder + Bandwidth Asymmetry -->
-  <rect x="16" y="48" width="352" height="234" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="28" y="66" font-family="Noto Sans, sans-serif" font-size="9.0" font-weight="700" fill="#1E3A5F">A. How the work and the information we handle change</text>
-
-  <!-- Ladder rungs (top = highest abstraction) -->
-  <rect x="28" y="76" width="328" height="32" rx="4" fill="#1E3A5F"/>
-  <text x="40" y="90" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" font-weight="700" fill="#FBBF24">NOW · HIGHER ABSTRACTION &amp; INTENT</text>
-  <text x="40" y="102" font-family="Noto Sans, sans-serif" font-size="7.2" fill="#E2E8F0">Problem framing, boundaries, cross-stream synthesis &amp; taste</text>
-
-  <rect x="28" y="114" width="328" height="28" rx="4" fill="#FFFBEB" stroke="#D97706"/>
-  <text x="40" y="127" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.4" font-weight="700" fill="#92400E">CODING AGENTS · RESULTS CAN VARY. CHECK EACH RUN.</text>
-  <text x="40" y="137" font-family="Noto Sans, sans-serif" font-size="7.1" fill="#78350F">Hours of human work describe task difficulty. Agent runtime can differ.</text>
-
-  <rect x="28" y="148" width="328" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
-  <text x="40" y="163" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#334155">High-level languages, garbage collection, cloud &amp; frameworks</text>
-
-  <rect x="28" y="177" width="328" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="40" y="192" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#64748B">Plugboards → machine code → assembly → Fortran / C</text>
-
-  <!-- Each rate uses a different measurement or simplifying assumption. -->
-  <rect x="28" y="207" width="328" height="64" rx="4" fill="#EFF6FF" stroke="#3B82F6"/>
-  <text x="38" y="219" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.6" font-weight="700" fill="#1E3A5F">ROUGH ESTIMATES IN BITS PER SECOND</text>
-  <g font-family="Noto Sans, sans-serif" font-size="7.4" fill="#1E293B">
-    <text x="38" y="231">Behavior varies by task. The estimate of 10 sets no hard limit.</text>
-    <text x="38" y="242">Typing 6–15 English characters a second gives 6–15 at about 1 bit each.</text>
-    <text x="38" y="253">Speech across 17 languages averages about 39, including some redundancy.</text>
-    <text x="38" y="264">Extrapolating from guinea pigs gives about 10 million for the human retina.</text>
+<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three fictional jobs marked ready at noon. A was approved at 11:10 and started at 12:20. B was awaiting a decision at noon. C has no approval history. Only A is known to have been approved by noon.">
+  <rect x="1" y="1" width="758" height="278" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <g font-family="Noto Sans, sans-serif">
+    <text x="18" y="24" font-size="12" font-weight="700" fill="#0F172A">Figure 10 · Which jobs had approval at noon?</text>
+    <text x="18" y="41" font-size="9" fill="#475569">Worked example with three fictional jobs. Each one was marked ready at noon.</text>
+    <rect x="16" y="54" width="356" height="208" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="388" y="54" width="356" height="208" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <g font-size="10" font-weight="700">
+      <text x="30" y="75" fill="#1E3A5F">A. What the records say</text>
+      <text x="402" y="75" fill="#0F766E">B. What can we count?</text>
+    </g>
+    <g fill="#EFF6FF">
+      <rect x="28" y="87" width="332" height="48" rx="4"/>
+      <rect x="28" y="144" width="332" height="48" rx="4"/>
+      <rect x="28" y="201" width="332" height="48" rx="4"/>
+    </g>
+    <g fill="#1E3A5F" font-size="10" font-weight="700">
+      <text x="40" y="106">A · Bug fix</text>
+      <text x="40" y="163">B · Send an invoice</text>
+      <text x="40" y="220">C · Update a page</text>
+    </g>
+    <g fill="#334155" font-size="9">
+      <text x="40" y="123">Approved at 11:10. Started at 12:20.</text>
+      <text x="40" y="180">Permission requested at 11:30. Still pending at noon.</text>
+      <text x="40" y="237">The approval history is missing.</text>
+    </g>
+    <rect x="400" y="87" width="332" height="48" rx="4" fill="#F0FDFA" stroke="#99D8CF"/>
+    <rect x="400" y="144" width="332" height="48" rx="4" fill="#F0FDFA" stroke="#99D8CF"/>
+    <rect x="400" y="201" width="332" height="48" rx="4" fill="#FFFBEB" stroke="#FCD083"/>
+    <g font-size="10" font-weight="700">
+      <text x="412" y="106" fill="#115E59">One confirmed approval</text>
+      <text x="412" y="163" fill="#115E59">One pending decision</text>
+      <text x="412" y="220" fill="#92400E">One unknown</text>
+    </g>
+    <g font-size="9">
+      <text x="412" y="123" fill="#134E4A">At noon A had waited 50 minutes. It ran later.</text>
+      <text x="412" y="180" fill="#134E4A">B was waiting for a person to decide.</text>
+      <text x="412" y="237" fill="#78350F">The ready label alone tells us nothing about approval for C.</text>
+    </g>
   </g>
-
-  <!-- Right panel: What Humans Contribute -->
-  <rect x="382" y="48" width="362" height="234" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="394" y="66" font-family="Noto Sans, sans-serif" font-size="9.0" font-weight="700" fill="#0F766E">B. What Humans Contribute: Today &amp; Further Ahead</text>
-
-  <!-- Box 1: Today's 3 Biological Edges -->
-  <rect x="394" y="76" width="338" height="86" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
-  <text x="404" y="92" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" font-weight="700" fill="#0F766E">TODAY'S THREE HUMAN EDGES</text>
-  <text x="404" y="108" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#134E4A"><tspan font-weight="700">1. Agency:</tspan> real stakes, curiosity, choosing what ought to exist</text>
-  <text x="404" y="123" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#134E4A"><tspan font-weight="700">2. Associative memory:</tspan> cross-linking lived life &amp; unrelated domains</text>
-  <text x="404" y="138" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#134E4A"><tspan font-weight="700">3. Embodiment:</tspan> physical friction, social stakes &amp; gut-check salience</text>
-  <text x="404" y="153" font-family="Noto Sans, sans-serif" font-size="7.1" font-style="italic" fill="#0F766E">A plastic neocortex adapts rapidly: stop guarding yesterday's keyboard.</text>
-
-  <!-- Connector arrow -->
-  <line x1="563" y1="162" x2="563" y2="181" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#aNavy)"/>
-  <text x="572" y="175" font-family="Noto Sans, sans-serif" font-size="7.1" font-style="italic" fill="#475569">Even when AI improves on those...</text>
-
-  <!-- Box 2: Further Ahead -->
-  <rect x="394" y="184" width="338" height="86" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/>
-  <text x="404" y="200" font-family="JetBrainsMono Nerd Font, monospace" font-size="7.7" font-weight="700" fill="#92400E">WHAT SURVIVES EVEN FURTHER AHEAD</text>
-  <text x="404" y="216" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F"><tspan font-weight="700">1. Normative authorship:</tspan> deciding what ought to matter (not just is)</text>
-  <text x="404" y="231" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F"><tspan font-weight="700">2. Accountable authority:</tspan> real veto &amp; skin in the game (not blame sponge)</text>
-  <text x="404" y="246" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F"><tspan font-weight="700">3. Constitutive goods:</tspan> teaching, care, sport, art &amp; posing new questions</text>
-  <text x="404" y="261" font-family="Noto Sans, sans-serif" font-size="7.1" font-style="italic" fill="#92400E">Refuse passive cognitive debt: climb higher and keep your own map alive.</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 10</span>Moving from hand-written instructions to agents changes what you practice. The two information rates describe different activities. Neither measures how many changes you can safely review.</figcaption></figure>
-
-        <h3>5. Would faster typing help?</h3>
-        <p>Suppose three changes are waiting for review. In one, you’ve spotted a misplaced column and you know exactly where it belongs. In another, you’re still trying to work out whether 92% is right. Pointing or dictating might save time on the first. For the second you need the records.</p>
-        <p>Models can produce thousands of words a minute. If you type 50 to 80 words a minute on a keyboard with a layout from the 1870s, it’s tempting to ask whether a direct connection to the brain would close the gap. It helps to separate three estimates that sound as if they should agree.</p>
-        <ul>
-          <li><strong>Signals from the eye.</strong> Researchers <a href="https://doi.org/10.1016/j.cub.2006.05.056">measured nerve cells in guinea pig retinas</a>. Extrapolating to the human eye gave an estimate of about ten million bits per second traveling to the brain.</li>
-          <li><strong>One sequence of decisions.</strong> In 2024, Caltech researchers <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11758279/">Jieyu Zheng and Markus Meister</a> suggested a rough figure of ten bits per second for human behavior. A bit here is the information in a choice between two equally likely options. Estimates for fluent typing, roughly 6 to 15 bits a second, depend on how much of the next word you can predict.</li>
-          <li><strong>Speech.</strong> An estimate across 17 languages came to about 39 bits per second. It still counts some predictable information. The ten-bit estimate is a rough comparison across tasks. It sets no speed limit for speaking, thinking or reviewing code.</li>
-        </ul>
-        <p>For something you already know how to explain, try one of these ways to get it across.</p>
-        <ul>
-          <li>
-            <strong>Voice mode and text-to-speech (TTS):</strong> Speaking runs closer to 130 to 160 words per minute
-            than 60 on a keyboard, making live voice mode and dictation ideal for thinking aloud, reviewing plans, or
-            working away from the desk. On the return path, <strong>TTS</strong> (synthesized spoken audio) turns long
-            agent summaries and status reports into hands-free listening while your eyes stay on code, diagrams, or
-            the room around you.
-          </li>
-          <li>
-            <strong>Camera, screen vision, and gesture or gaze input:</strong> Pointing a camera at a whiteboard
-            sketch, handwritten notebook, or hardware rig&mdash;or sharing a live window&mdash;conveys spatial context
-            in one frame instead of three paragraphs of typed explanation. Combined with lightweight webcam or
-            trackpad gestures and eye-gaze tracking, you can approve, scroll, or point at what you mean without
-            hunting through menus.
-          </li>
-          <li>
-            <strong>Writing without a keyboard.</strong> A wristband can measure electrical activity in muscles, a technique called surface electromyography (EMG). In <a href="https://www.nature.com/articles/s41586-025-09255-w">a handwriting experiment</a>, researchers decoded about 21 words a minute from hand movements. Quiet input like this could be useful when speaking aloud would disturb someone.
-          </li>
-        </ul>
-        <p>A brain-computer interface (BCI) reads or stimulates neural activity. For people living with paralysis, being able to move a cursor or communicate can be the point of the device. Examples from 2025 and 2026 include a <a href="https://sumner.wiki/bci-scaling">reported Neuralink cursor score of 11.3 bits per second</a> and a <a href="https://finance.yahoo.com/news/synchron-debuts-first-thought-controlled-120000638.html">Synchron demonstration of direct iPad control</a>. Cursor targets measure a different task again.</p>
-        <p>Researchers at Stanford and the <a href="https://www.ucsf.edu/news/2023/08/425986/how-artificial-intelligence-gave-paralyzed-woman-her-voice-back">University of California, San Francisco</a> have also worked on devices that turn attempted speech into words. In a separate <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12360486/">study of imagined speech</a>, word error rates ranged from 26% to 54% for two participants using a large vocabulary.</p>
-        <p>Back at your desk, try a short shared brief and a side-by-side preview. You can point to the misplaced column in a second. Put the approval records next to the claim about the queue and you can also check whether the figures support it. An easier way to give instructions helps most once you know what you want to say.</p>
+</figure></div></div><figcaption><span class="label">Fig. 10</span>Three example jobs at noon. Only one has a recorded approval by then. A later start can change the answer to “Did it run?” without changing what was knowable at noon.</figcaption></figure>
 
         <h4>What if you wanted to play the game?</h4>
-        <p>Suppose machines get better at taking initiative, making connections and acting in the physical world. Would adding a person to the team always improve the result? It depends on why the person was there.</p>
-        <p><strong>To win.</strong> Deep Blue beat Garry Kasparov in 1997. In 2005, people and chess programs played together in teams known as centaurs. <a href="https://cse.buffalo.edu/~regan/chess/fidelity/FreestyleStudy.html">Teams could beat both people and computers playing alone</a>. Engines such as Stockfish and AlphaZero have since become much stronger. You can’t assume that a person will always improve the engine’s choice of move.</p>
-        <p><strong>To play or learn.</strong> If you sat down because you enjoy deciding what to risk when the clock is running, having the engine play for you defeats the purpose. You might still want it to analyze the game afterward. <a href="https://www.chess.com/terms/chess-stats">Chess.com reached 200 million registered members in 2025</a>. In Go, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10041097/">researchers examined 5.8 million professional moves over 71 years</a>. After strong programs became available, players tried more original moves and the researchers’ measure of decision quality improved.</p>
-        <p><strong>To make something yourself.</strong> A photograph could replace a small painted likeness for someone who wanted a record of a face. <a href="https://www.metmuseum.org/pt/essays/american-portrait-miniatures-of-the-nineteenth-century">Demand for portrait miniatures fell</a>. Painters kept exploring what a painting could do, in Impressionism and later in abstraction. Someone who wants to learn to paint a face still needs to pick up a brush.</p>
-        <p>Before you delegate, separate three decisions.</p>
-        <ol>
-          <li>
-            <strong>What’s worth doing?</strong> Philosopher David Hume distinguished what <em>is</em> from what <em>ought</em> to be. A program can calculate how many jobs will fit in a budget. The people affected have to decide which work matters and which compromises they can live with. That choice is sometimes called <em>normative authorship</em>.
-          </li>
-          <li>
-            <strong>Who can say no?</strong> A <a href="https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/">training slide attributed to IBM in 1979</a> argued that a computer can’t be held accountable for a management decision. It won’t face the class or go bankrupt. If a person carries the blame, they need enough information to understand the decision and the power to stop it. Researcher Madeleine Elish calls the person who gets the blame without that control a <em>moral crumple zone</em>.
-          </li>
-          <li>
-            <strong>Which parts do you want to do yourself?</strong> Teaching, caring for someone, leading a team, playing sport, making art or asking a new question can matter precisely because you do them. Philosophers call these <em>constitutive goods</em>. The gap between what you can deliver with an agent and what you can still explain is one way to think about <em>cognitive debt</em>. Keep practicing the parts you want to understand. For the queue, that can mean letting the agent write the query and working through three example jobs yourself.
-          </li>
-        </ol>
+        <p>If you’re trying to win a game of chess, you might want the engine to pick the move. If you sat down because you enjoy deciding what to risk when the clock is running, that same move can spoil the game. You might still want the analysis afterward.</p>
+        <p>In Go, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10041097/">researchers examined 5.8 million professional moves over 71 years</a>. After strong programs became available, players tried more original moves and the researchers’ measure of decision quality improved.</p>
+        <p data-depth-min="practical">In 2005, chess players and engines competing together in teams known as centaurs <a href="https://cse.buffalo.edu/~regan/chess/fidelity/FreestyleStudy.html">could beat people and computers playing alone</a>. That result says little about whether you could improve a current engine’s choice of move. It also says nothing about whether you want to play.</p>
+        <p>There’s a harder case. Suppose you’re the person who has to explain why an approved job never ran. Can you see the approval records? Can you stop the release? Researcher Madeleine Elish calls the person who gets the blame without the control a <a href="https://doi.org/10.17351/ests2019.260"><em>moral crumple zone</em></a>.</p>
+        <p>I’d let an agent write the query. I still want to be able to pick a job and work out for myself whether it belongs in the count.</p>
 
         <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch9">Primary Empirical Sources &amp; Research Citations &rarr;</a></p><aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
 <ul class="deep-cite-list">
@@ -4069,9 +3709,9 @@ FROM jobs;</pre>
   <li><a href="https://metr.org/time-horizons/">METR’s task duration estimates</a> use expert completion time at a modeled 50% success rate. Compare the roughly four minutes for GPT-4 and twelve hours for Claude Opus 4.6 in the revised series with <a href="https://bsky.app/profile/metr.org/post/3mfdebn667k2a">the earlier estimate of 14.5 hours</a>, whose uncertainty interval spanned 6 to 98 hours.</li>
   <li>Wharton’s work on <a href="https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/">step-by-step prompting</a> and <a href="https://gail.wharton.upenn.edu/research-and-insights/playing-pretend-expert-personas/">expert roles</a> tested different interventions. The 20% to 80% extra response time applies to the first.</li>
   <li>Compare <a href="https://www.microsoft.com/en-us/research/publication/freehand-the-bitter-lesson-comes-to-agent-harnesses/">Microsoft Research’s Freehand study</a> with <a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools">Vercel’s internal trial</a>. At Vercel, removing 80% of the tools took success from four tasks out of five to five out of five. Average times were 274.8 and 77.4 seconds.</li>
-  <li><strong>Dehaene, S. (2009) &amp; Clark, A. (2003):</strong> <em>Reading in the Brain</em> (neuronal recycling hypothesis for cortical repurposing) and <em>Natural-Born Cyborgs</em> (tool-extended body schema and human-tool coupling).</li>
-  <li><strong>Wagner, U., Gais, S., Haider, H., Verleger, R., &amp; Born, J. (2004):</strong> &ldquo;Sleep inspires insight,&rdquo; <em>Nature</em>, 427, 352&ndash;355. Controlled finding that offline sleep consolidation more than doubled hidden-rule discovery.</li>
-  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11758279/">Zheng and Meister, 2024, <em>Neuron</em></a>, on information in behavior, typing and speech. The estimate for signals from the eye comes from <a href="https://doi.org/10.1016/j.cub.2006.05.056">Koch and colleagues, 2006</a>.</li>
+
+
+
   <li><strong>Shin, M., Kim, J., van Opheusden, B., &amp; Griffiths, T. L. (2023):</strong> &ldquo;Superhuman artificial intelligence can improve human decision-making by increasing novelty,&rdquo; <em>Proceedings of the National Academy of Sciences (PNAS)</em> (5.8 million professional Go moves across 71 years).</li>
   <li><a href="https://doi.org/10.17351/ests2019.260">Elish, 2019</a>, on responsibility without control. A <a href="https://www.hbs.edu/ris/download.aspx?name=24-013.pdf">Harvard Business School field experiment</a> examined when people rely too heavily on AI. A <a href="https://arxiv.org/abs/2506.08872">2025 MIT Media Lab preprint</a> studied essay writing, recall and brain activity recorded with scalp electrodes (electroencephalography, or EEG). Neither study measures how much of a particular code change you understand.</li>
 </ul>
@@ -4081,21 +3721,23 @@ FROM jobs;</pre>
 
         <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">Turtles All the Way Down</a> &middot; <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Local Agent (Field Notes)</a></p>
 
-        <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 9</div><div class="pc-q"><p>Your machine and quota can easily run six parallel coding agents at once, and your backlog has six independent tasks. Why is launching all six right now usually a mistake, even with stronger models?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>If all six finish together, will you have time to check each change against its requirement? Try one difficult task or two or three well-defined ones and review them before starting more. A rough estimate of information in human behavior can’t set your personal limit. Skimming work you can’t explain leaves you responsible for decisions you barely had a chance to check.</p></div></details></div>
+        <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 9</div><div class="pc-q"><p>Your machine and quota can easily run six parallel coding agents at once, and your backlog has six independent tasks. Why is launching all six right now usually a mistake, even with stronger models?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>If all six finish together, will you have time to check each change against its requirement? Try one difficult task or two or three well-defined ones and review them before starting more. Skimming work you can’t explain leaves you responsible for decisions you barely had a chance to check.</p></div></details></div>
       </section>
 
       <!-- CHAPTER 10: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
         <h2 id="ch10"><span class="n">10</span>Your First AI-Assisted Project<span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="10" aria-label="Listen to Chapter 10 starting at 35:16">&#9654; Listen &middot; 35:16</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>Set aside half an hour for a job small enough to check yourself. A name with a comma in it will do.</p></div><aside class="note osi-note"><b>Worth knowing</b>You can try this with one piece of work in a classroom, office or software team before buying tools or changing a policy.<b class="sub-b">First step</b>Pick a recurring task. Write down what success looks like in three sentences. Decide how you’ll check it yourself.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Start with one small task. You can try the example below in a project you own. The five steps take you from a description of the job to a test you can run again and a note for the next session.</p></div><aside class="note osi-note"><b>Worth knowing</b>Try one job before changing how you run fifty projects. Allow about half an hour for a small fix, data cleanup or feature.<b class="sub-b">First step</b>Choose a project you already keep in Git and a result you can check yourself.</aside></div>
+        <div class="annotated" data-depth-only="overview"><div><p>Set aside half an hour for a job small enough to check yourself. A name with a comma in it will do.</p></div><aside class="note osi-note"><b>Worth knowing</b>A converter can produce the right number of rows and put a name in the wrong column.<b class="sub-b">First step</b>Write down the two cell values you expect before asking an agent to build the converter.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Start with one small task. You can try the example below in a project you own. The five steps take you from a description of the job to a test you can run again and a note for the next session.</p></div><aside class="note osi-note"><b>Worth knowing</b>A converter can produce the right number of rows and put a name in the wrong column.<b class="sub-b">First step</b>Choose a project you already keep in Git and a result you can check yourself.</aside></div>
 
         <h3>Try it on a file you can check by eye</h3>
-        <p>Here&#x27;s a small job you can give a coding agent. Make a file with two columns, name and city. Put “Van den Berg, Sam” in the name column and “Ghent” in the other. Save it as a comma-separated text file. The comma in the name means the file needs quotation marks around that field.</p>
+        <p>Save these two lines as <code>people.csv</code>.</p>
         <pre><code>name,city
 "Van den Berg, Sam",Ghent</code></pre>
-        <p>Ask the agent to write and save a small program that converts a comma-separated file into a table. It should keep the column headings and the contents of each cell. Ask for a test and the command to run the converter again on another file.</p>
-        <p>Run it on this file. Before you read the agent’s report, open the table. Which column is Sam in?</p>
-        <p>A check that counts rows can pass even when Sam ends up in the city column. There should be two cells in the data row. The name cell should contain “Van den Berg, Sam”, including the comma. The city cell should contain “Ghent”. Add a second row with no comma in the name and run the converter again. Both rows should work.</p>
+        <p>Ask a coding agent to turn the CSV into a table, preserving the headings and the contents of every cell. Ask for a test and the command to run the converter on another file.</p>
+        <p>Open the table before reading the agent’s report. Which column is Sam in?</p>
+        <p>A row count can pass even if Sam ends up in the city column. Check that the data row has exactly two cells. The first should contain <code>Van den Berg, Sam</code>, including the comma. The second should contain <code>Ghent</code>. Add a row with no comma in the name and check that too.</p>
+        <p><strong>Now break the converter on purpose.</strong> In a disposable copy, replace the CSV parser with a split on every comma, such as <code>line.split(",")</code> in Python. Run the same test. The row count still matches, but Sam’s row now has three fields. Check that the test fails on that row. Restore the parser and run it again. It should pass.</p>
+        <p>That’s the <a href="#ch4">mutation test from Chapter 4</a>. Even if the agent got the converter right on its first try, you now know whether the test would catch this mistake.</p>
         <p>For a first check, give a fresh reviewer just the converter and the original requirement to preserve each cell. Keep Sam’s row and the tests back for a moment. See which names the reviewer tries. Then hand over the tests and the rest of the changes for a full review. Leave out the first agent’s explanation throughout.</p>
 
         <div class="checklist-card" data-depth-only="overview">
@@ -4192,24 +3834,23 @@ next: "Give a fresh reviewer the requirement and the changes"</pre>
           <h3>Reusable Monday-Morning Checklist</h3>
           <ul>
             <li><strong>Before starting:</strong> Are the goal, non-goals, and exact test command written in <code>PROJECT.md</code> and <code>AGENTS.md</code>?</li>
-            <li><strong>During work:</strong> Are you within your human WIP limit (1 deep or 2&ndash;3 scoped streams), resetting stuck loops after attempt two, and keeping quotas below 90%?</li>
+            <li><strong>During work:</strong> Can you review all the work in progress? If two fixes have failed, what evidence would you give a fresh session? How much allowance remains?</li>
             <li><strong>Before trusting green tests:</strong> Did the real app run, and did a deliberate planted bug make the test suite fail?</li>
             <li><strong>Before pushing or sending,</strong> did a fresh reviewer compare the change with the request? Could a newcomer follow the public text? Did you scan for secrets and check for work or personal data? Verify permission for this action. The other limits in <a href="#ch5">Chapter 5</a> still apply.</li>
             <li><strong>Before closing:</strong> Did you turn any recurring surprise into a one-line rule or test, delete unneeded scaffolding, and save verified facts to disk?</li>
           </ul>
         </div>
-        <p>Go back to the program that hands out jobs. After six jobs, it should still start an approved bug fix if there’s enough allowance left. It should still wait for permission to send an email. Both decisions belong to the person who gave it the work.</p>
+        <p>The converter can count every row and still put Sam in the wrong column. My scheduler could report a healthy queue without handing out a job. When an agent says the checks passed, ask which mistake would have turned one of them red.</p>
         <p data-depth-min="practical">The first prompt covers steps 1 and 2. The second covers the build and the deliberate error in steps 3 and 4. Finish step 4 with the <a href="#p-blind-diff-review">independent review prompt in Chapter 4</a>. Then use the last prompt for step 5.</p>
-        <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Run the Five-Step Exercise</summary><div class="prompt-item" id="p-ex-step1-scope"><div class="prompt-head"><span class="p-label">Steps 1–2 · Scope, Test &amp; Minimal Plain Files</span><button class="copy-prompt-btn" type="button" data-prompt="Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.">Copy prompt</button></div><p class="p-when">Paste before writing code on a small 30-minute task; replace [repository path], [task description], and [verify command].</p><p class="prompt-text">Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.</p></div><div class="prompt-item" id="p-ex-step3-build"><div class="prompt-head"><span class="p-label">Steps 3–4 · Build and test a deliberate mistake</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and AGENTS.md first. Implement only the agreed change. Run the real test command. Introduce a temporary boundary error in a disposable copy. Check that the test fails for the right reason, then restore the code and check that it passes. Inspect git status, git diff HEAD and new files for unexpected changes, unrequested dry-run switches, bare || true, weaker assertions and leaked paths. Show the test output. Prepare the requirement and actual changes separately for a fresh reviewer. Leave out private material and your explanation.">Copy prompt</button></div><p class="p-when">Use this in the working session. Finish step 4 in a fresh session with the Chapter 4 prompt Check the Change Against the Request.</p><p class="prompt-text">Read PROJECT.md and AGENTS.md first. Implement only the agreed change. Run the real test command. Introduce a temporary boundary error in a disposable copy. Check that the test fails for the right reason, then restore the code and check that it passes. Inspect git status, git diff HEAD and new files for unexpected changes, unrequested dry-run switches, bare || true, weaker assertions and leaked paths. Show the test output. Prepare the requirement and actual changes separately for a fresh reviewer. Leave out private material and your explanation.</p></div><div class="prompt-item" id="p-ex-step5-close"><div class="prompt-head"><span class="p-label">Step 5 · Log Outcome &amp; Close Cleanly</span><button class="copy-prompt-btn" type="button" data-prompt="Check git status and inspect the relevant change. If it is committed, verify that [commit ID or pending] identifies this work. Otherwise write commit pending. If LOG.md and STATE.yaml are used here, append a five-line dated entry to LOG.md with the commit status, verification command and result, a trap to avoid next time and whether an external push or publication is authorized. Update STATE.yaml to [next concrete step]. If something went wrong twice, add one rule to AGENTS.md. Leave out disproved guesses and show the final changes.">Copy prompt</button></div><p class="p-when">Paste after tests and blind review pass to record verified facts and update any recurring rule; replace [commit ID or pending] and [next concrete step].</p><p class="prompt-text">Check git status and inspect the relevant change. If it is committed, verify that [commit ID or pending] identifies this work. Otherwise write commit pending. If LOG.md and STATE.yaml are used here, append a five-line dated entry to LOG.md with the commit status, verification command and result, a trap to avoid next time and whether an external push or publication is authorized. Update STATE.yaml to [next concrete step]. If something went wrong twice, add one rule to AGENTS.md. Leave out disproved guesses and show the final changes.</p></div></details>
+        <details class="prompt-box"><summary class="prompt-kicker label">Prompts You Can Copy · Run the Five-Step Exercise</summary><div class="prompt-item" id="p-ex-step1-scope"><div class="prompt-head"><span class="p-label">Steps 1–2 · Scope, Test &amp; Minimal Plain Files</span><button class="copy-prompt-btn" type="button" data-prompt="Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.">Copy prompt</button></div><p class="p-when">Paste before writing code on a small 30-minute task; replace [repository path], [task description], and [verify command].</p><p class="prompt-text">Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.</p></div><div class="prompt-item" id="p-ex-step3-build"><div class="prompt-head"><span class="p-label">Steps 3–4 · Build and test a deliberate mistake</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and AGENTS.md first. Implement only the agreed change. Run the real test command. In a disposable copy, introduce one error. For the CSV example, replace the parser with a split on every comma and inspect the row containing Van den Berg, Sam. Check that the test fails for the right reason, then restore the code and check that it passes. Inspect git status, git diff HEAD and new files for unexpected changes, unrequested dry-run switches, bare || true, weaker assertions and leaked paths. Show the test output. Prepare the requirement and actual changes separately for a fresh reviewer. Leave out private material and your explanation.">Copy prompt</button></div><p class="p-when">Use this in the working session. Finish step 4 in a fresh session with the Chapter 4 prompt Check the Change Against the Request.</p><p class="prompt-text">Read PROJECT.md and AGENTS.md first. Implement only the agreed change. Run the real test command. In a disposable copy, introduce one error. For the CSV example, replace the parser with a split on every comma and inspect the row containing Van den Berg, Sam. Check that the test fails for the right reason, then restore the code and check that it passes. Inspect git status, git diff HEAD and new files for unexpected changes, unrequested dry-run switches, bare || true, weaker assertions and leaked paths. Show the test output. Prepare the requirement and actual changes separately for a fresh reviewer. Leave out private material and your explanation.</p></div><div class="prompt-item" id="p-ex-step5-close"><div class="prompt-head"><span class="p-label">Step 5 · Log Outcome &amp; Close Cleanly</span><button class="copy-prompt-btn" type="button" data-prompt="Check git status and inspect the relevant change. If it is committed, verify that [commit ID or pending] identifies this work. Otherwise write commit pending. If LOG.md and STATE.yaml are used here, append a five-line dated entry to LOG.md with the commit status, verification command and result, a trap to avoid next time and whether an external push or publication is authorized. Update STATE.yaml to [next concrete step]. If something went wrong twice, add one rule to AGENTS.md. Leave out disproved guesses and show the final changes.">Copy prompt</button></div><p class="p-when">Paste after tests and blind review pass to record verified facts and update any recurring rule; replace [commit ID or pending] and [next concrete step].</p><p class="prompt-text">Check git status and inspect the relevant change. If it is committed, verify that [commit ID or pending] identifies this work. Otherwise write commit pending. If LOG.md and STATE.yaml are used here, append a five-line dated entry to LOG.md with the commit status, verification command and result, a trap to avoid next time and whether an external push or publication is authorized. Update STATE.yaml to [next concrete step]. If something went wrong twice, add one rule to AGENTS.md. Leave out disproved guesses and show the final changes.</p></div></details>
 
         <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates &amp; Checklists</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Hands-On Labs &amp; Checklists</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a></p>
       </section>
 
       <aside class="colophon-card" id="writing-correction" aria-label="Correction">
         <div class="c-title">Correction to the original opening, December 17</div>
-        <p>An earlier version of this guide claimed that AI helpers “quietly froze 92% of authorized work”.</p>
-        <p>The 92% was the share of jobs marked “ready” that also said “ask first” (70 of 76). Some required permission. The count alone tells us neither which jobs had approval nor what ran later.</p>
-        <p>The claim about the queue had survived several rounds of editing with AI and a check for stock phrases. When I shared the guide on Reddit, a reader quoted the description of the agents as “well-meaning AI helpers”. We discussed which AI model had written the opening. A reader suggested Claude. I replied that I’d used Gemini.</p>
-        <p>You could settle which model wrote the opening and still have no idea which jobs had approval. For that you’d need the approval records.</p>
+        <p>I was wrong to say that agents froze 92% of approved work. <a href="#queue-example">Chapter 9 shows what I counted.</a></p>
+        <p>On Reddit, a reader picked out “well-meaning AI helpers”. Someone guessed Claude had written the opening. I’d used Gemini.</p>
+        <p>You could settle which model wrote the opening and still have no idea which jobs had approval.</p>
       </aside>
     </article></main></body></html>
