@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-CoEtn79k4xMtCSU240yZOgor1FOWHU14/+CsbN+7Mn4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-xG9p7nQNsbx2yM6DU7rAovau46NRTIdf8cqicjTjV4s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="My dashboard was green. The agents had stopped taking jobs. How do you know the work you approved actually got done?">
@@ -2582,10 +2582,10 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
 <p>Now change the list so the discount starts at eleven. Both orders still come out right. Which order would you want to see before you sign off?</p>
 <p>There’s a reason to try this with the finished work. The same agent can write the list, choose the examples and explain why they passed. All three can share the same misunderstanding.</p>
 <h3>Did the work go any faster?</h3>
-<p>In a randomized study published in July 2025, researchers followed 16 experienced developers who worked on 246 tasks in projects they knew well. Beforehand they expected AI to cut their time by 24%. Afterward, they thought it had saved them <strong>20%</strong>.</p>
+<p>In a randomized study published in July 2025, 16 experienced developers worked on 246 tasks in projects they knew well. Beforehand they expected AI to cut their time by 24%. Afterward, they thought it had saved them <strong>20%</strong>.</p>
 <p>The work took <strong>19% longer</strong> with AI.</p>
 <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><div class="business-chart chart-bars"><div class="chart-title">Time spent on the same kind of work</div><div class="chart-axis"><span>Less time</span><span>More time</span></div><div class="time-row"><span>Expected beforehand</span><strong>24% less</strong></div><div class="time-track" aria-hidden="true"><i style="right:50%;width:48%"></i></div><div class="time-row"><span>Estimated afterward</span><strong>20% less</strong></div><div class="time-track" aria-hidden="true"><i style="right:50%;width:40%"></i></div><div class="time-row"><span>Measured</span><strong>19% longer</strong></div><div class="time-track" aria-hidden="true"><i style="left:50%;width:38%"></i></div></div></div></div><figcaption><span class="label">Fig. 3</span>The July 2025 study compared time per task with and without AI. Participants thought they had saved time even after doing the work.</figcaption></figure>
-<p>A follow-up in February 2026 looked more promising. The estimates for returning developers and for new ones both allowed for no change. Some developers also left out jobs they didn’t want to do without AI. That makes it hard to compare the work.</p>
+<p>A follow-up in February 2026 looked more promising. The researchers estimated that both new and returning participants saved time. The results were also consistent with no saving at all. Some developers also left out jobs they didn’t want to do without AI. That makes it hard to compare the work.</p>
 <p>Suppose your team says it can now finish twice as many reports. Pick comparable reports from before and after the change. Count the hours until someone could use each one, including review and repairs. Check what had to be corrected after it went out. Which jobs did the team leave out of the comparison?</p>
 <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><div class="business-chart chart-prices"><div class="chart-title">Try an order for ten</div><div class="chart-values"><div class="chart-entry"><strong>9 items</strong><span>Both lists charge full price.</span></div><div class="chart-entry"><strong>10 items</strong><span>The offer gives a discount. The changed list charges full price.</span></div><div class="chart-entry"><strong>12 items</strong><span>Both lists give the discount.</span></div></div></div></div></div><figcaption><span class="label">Fig. 4</span>Nine and twelve give reassuring answers even after someone moves the discount to eleven.</figcaption></figure>
 <p>Give a second reader the original offer and the price list. Leave out the explanation of why the agent thinks it’s right. See what the reader charges for ten.</p></div>
@@ -3087,7 +3087,7 @@ The 30-turn tests above checked three rules. Test the rules you rely on after co
       <section>
         <h2 id="ch6"><span class="n">6</span><span data-depth-only="overview">Which Work Can Finish Without You?</span><span data-depth-min="practical">Managing Dozens of Projects Without Collisions</span></h2>
         <div class="overview-story" data-depth-only="overview"><p>A cleanup job on my computer deleted seven copies of software I needed for a release. The question it could answer was “Is anyone using this now?” I needed it to check what the next release depended on.</p>
-<p>If I have to check every proposed change myself, I can only take on as much work as I can read. Here’s where I’d draw the line.</p>
+<p>If I have to check every proposed change myself, I can only take on as much work as I can read. Which jobs can I leave to run overnight?</p>
 <h3 id="risk-tiers">Three ways to handle a job</h3>
 <p><strong>1. Let the routine work finish.</strong> Take a copy of an internal list and sort it by date. A separate check can put the original in the agreed order, compare every entry and reject any other change. If the check passes and you can undo the result, let it finish on its own. The agent mustn’t be able to change the check.</p>
 <p><strong>2. Give decisions to a reviewer.</strong> Deciding which entries to leave out changes what the list means. Have the agent prepare a draft. Give the reviewer the rule, the exceptions and the original records. Only start as much of this work as someone can check.</p>
@@ -3695,7 +3695,7 @@ FROM jobs;</pre>
 <p>Researcher Madeleine Elish calls the person who gets the blame without the control a “moral crumple zone”. If your name goes on a report, can you see the records behind it? Can you stop it going out?</p>
 <h3>Try three records before you read the answer</h3>
 <p>Take three fictional jobs. Which had approval but hadn’t started by noon? Write down the names first.</p>
-<figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><div class="business-chart chart-rows"><div class="chart-title">Which job had approval but hadn’t started by noon?</div><div class="chart-values"><div class="chart-entry"><strong>Repair</strong><span>Approved at 11:10. Started at 12:20.</span></div><div class="chart-entry"><strong>Send an invoice</strong><span>Permission requested at 11:30. Still waiting at noon.</span></div><div class="chart-entry"><strong>Page update</strong><span>The approval history is missing.</span></div></div></div></div></div><figcaption><span class="label">Fig. 10</span>Three fictional jobs. A missing record doesn’t tell you whether anyone made a decision.</figcaption></figure>
+<figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><div class="business-chart chart-rows"><div class="chart-title">Which job had approval but hadn’t started by noon?</div><div class="chart-values"><div class="chart-entry"><strong>Repair</strong><span>Approved at 11:10. Started at 12:20.</span></div><div class="chart-entry"><strong>Send an invoice</strong><span>Permission requested at 11:30. Still waiting at noon.</span></div><div class="chart-entry"><strong>Page update</strong><span>The approval history is missing.</span></div></div></div></div></div><figcaption><span class="label">Fig. 10</span>Three fictional jobs. Count only decisions and starts that had happened by noon.</figcaption></figure>
 <p>At noon the repair had been waiting 50 minutes. The invoice still needed a decision. For the page update, we don’t know.</p>
 <p>Suppose the report says one job. Looks right. Ask for the name. If it says “send an invoice”, the total is right and you’ll end up chasing the wrong person.</p>
 <p>Now give the invoice approval at one minute past noon. The noon report should still show the repair alone. If the answer changes, find out why, fix the rule and rerun the whole report.</p>
@@ -4003,7 +4003,7 @@ Line	Supplier	Invoice	Euros
 7	Cedar Hire	30	80
 8	Elm Office	56	50
 9	Canal Repairs	17	70
-10	Hill Rooms	89	110">Copy the question and all ten lines</button><h3>Last five minutes · Check this report</h3><p>I’ve put one mistake in this report. Would you sign it?</p><blockquote>“Nine invoices total €820. I left out line 7.”</blockquote><details id="invoice-answer"><summary>Check your answer</summary><p><strong>Leave out line 6.</strong> Blue Courier’s invoice 17 appears on lines 2 and 6. Keep line 2. That leaves nine invoices for €820.</p><p>Line 7 is for Cedar Hire. It happens to be for the same €80. You could pay the courier twice, leave Cedar Hire unpaid and still get the total right. Canal Repairs also used number 17. It’s a different supplier. Elm Office charged €50 twice on two different invoices.</p><p><strong>Change one detail.</strong> Give line 6 invoice number 18. Now all ten lines belong in the report and the total is €900. Try it again. Did your check change its mind?</p></details></div>
+10	Hill Rooms	89	110">Copy the question and all ten lines</button><h3>Last five minutes · Check this report</h3><p>I’ve put one mistake in this report. Would you sign it?</p><blockquote>“Nine invoices total €820. I left out line 7.”</blockquote><details id="invoice-answer"><summary>Check your answer</summary><p><strong>Leave out line 6.</strong> Blue Courier’s invoice 17 appears on lines 2 and 6. Keep line 2. That leaves nine invoices for €820.</p><p>Line 7 is for Cedar Hire. It happens to be for the same €80. You could pay the courier twice, leave Cedar Hire unpaid and still get the total right. Canal Repairs also used number 17. It’s a different supplier. Elm Office charged €50 twice on two different invoices.</p><p><strong>Change one detail.</strong> Give line 6 invoice number 18. Now all ten lines belong in the report and the total is €900. Try it again. Did your check change its mind?</p></details></div><p class="scope-line">Developers can try the <a href="./?depth=practical#ch10">30-minute coding exercise in Practical</a>.</p>
 <p>The invoice total was right. My dashboard was green. When an agent says the checks passed, ask which mistake would have turned one of them red.</p></div>
         <div class="implementation" data-depth-min="practical">
         <div class="annotated"><div><p>Start with one small task. You can try the example below in a project you own. The five steps take you from a description of the job to a test you can run again and a note for the next session.</p></div><aside class="note osi-note"><b>Worth knowing</b>A converter can produce the right number of rows and put a name in the wrong column.<b class="sub-b">First step</b>Choose a project you already keep in Git and a result you can check yourself.</aside></div>
@@ -4570,6 +4570,18 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   function syncDepthUrl(depth) {
     try {
       var u = new URL(window.location.href);
+      var target = document.getElementById(u.hash.slice(1));
+      if (target && !elementVisibleInDepth(target, depth)) {
+        var section = target.closest('.prose > section');
+        var chapter = section && section.querySelector('h2[id]');
+        if (target.closest('#prompt-library, #review-prompts')) {
+          u.hash = depth === 'overview' ? 'review-prompts' : 'prompt-library';
+        } else if (target.closest('#queue-example, #queue-example-technical')) {
+          u.hash = depth === 'overview' ? 'queue-example' : 'queue-example-technical';
+        } else {
+          u.hash = chapter ? chapter.id : '';
+        }
+      }
       if (depth === 'overview') {
         u.searchParams.delete('depth');
       } else {
