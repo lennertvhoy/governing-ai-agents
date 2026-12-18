@@ -1,42 +1,32 @@
 # Governing AI Agents
 
-I wanted my AI agents to keep fixing problems while I was away from my desk. I also let them change the program that handed out the work. One of them added a daily limit I’d never asked for. By lunchtime the program had stopped assigning jobs.
+I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs.
 
-[Overview](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview) is for business leaders, project managers and anyone deciding what to delegate. You can try the [15-minute invoice exercise](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch10) on paper. No coding, installation or account required.
+This guide is for developers working with coding agents. I supplied the logs, notes, quotes and rough order. AI agents assembled the text. You can read it without installing anything. The examples use Git and identify Linux-only steps.
 
-[Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) gives developers implementation examples, a [coding exercise](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical#ch10) and 38 prompts. The examples use Git and some require Linux. [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) adds calculations and sources.
+- **Read online:** <https://lennertvhoy.github.io/governing-ai-agents/> (opens in **Overview**. Choose [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) for daily workflows &amp; 38 prompts, or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep) for Under the Hood technical notes)
+- [Full Overview](https://lennertvhoy.github.io/governing-ai-agents/essay.html) · [Overview PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf) · [Short edition](https://lennertvhoy.github.io/governing-ai-agents/short.html) · [Short PDF](https://lennertvhoy.github.io/governing-ai-agents/short.pdf).
+- **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.4 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
+- **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (33:36, 23.1 MiB, 10 embedded chapters with a full transcript on the web page)
+- **Prompt template index:** [38 curated copy-paste prompts](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library) (grouped by chapter, plus [4 end-to-end chained prompt workflows](https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows))
 
-I supplied the logs, notes, quotes and rough order. AI agents assembled the text.
+## Chapters
 
-## Read online
-
-- [Standalone Overview](https://lennertvhoy.github.io/governing-ai-agents/essay.html) · [Short edition](https://lennertvhoy.github.io/governing-ai-agents/short.html)
-- [Six review prompts](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#review-prompts)
-- [38 developer prompts](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical#prompt-library) · [Four worked sequences](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical#chained-workflows)
-
-## Overview chapters
-
-- [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch1)
-- [2. What Gets Lost Between Conversations?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch2)
-- [3. When Should an Agent Ask?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch3)
-- [4. Would the Checks Catch a Mistake?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch4)
-- [5. What Does Your Approval Cover?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch5)
-- [6. Which Work Can Finish Without You?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch6)
-- [7. Did the Invoice Go Through?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch7)
-- [8. Who Is Waiting for Whom?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch8)
-- [9. What Should You Still Check Yourself?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch9)
-- [10. Can You Spot the Wrong Invoice?](https://lennertvhoy.github.io/governing-ai-agents/?depth=overview#ch10)
-
-## Earlier editions
-
-The downloads and spoken transcript cover an earlier version of the guide.
-
-- [Overview PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf) · [Short PDF](https://lennertvhoy.github.io/governing-ai-agents/short.pdf) · [Teaching PDF](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf)
-- [Audio guide](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (40:38, 27.9 MiB) · [Player and transcript](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical#audio-guide)
+- [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
+- [2. Why Long Chats Forget, and How to Share Memory](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`2:55`)
+- [3. Why Short Prompts Work Once Files Carry the Weight](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`6:14`)
+- [4. Why Passing Tests Still Miss Bugs](https://lennertvhoy.github.io/governing-ai-agents/#ch4) (`9:00`)
+- [5. How Helpful Agents Get in Your Way, and Six Real Limits](https://lennertvhoy.github.io/governing-ai-agents/#ch5) (`12:01`)
+- [6. Managing Dozens of Projects Without Collisions](https://lennertvhoy.github.io/governing-ai-agents/#ch6) (`14:38`)
+- [7. Keeping Work and Personal Data Apart, and Avoiding Duplicate Sends](https://lennertvhoy.github.io/governing-ai-agents/#ch7) (`17:41`)
+- [8. Deciding What Runs Now, and Unfreezing the Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch8) (`20:04`)
+- [9. Less Scaffolding, Higher Abstraction: The Human Job at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#ch9) (`22:59`)
+- [10. Your First AI-Assisted Project](https://lennertvhoy.github.io/governing-ai-agents/#ch10) (`29:39`)
+- [Prompt Template Index (38 templates)](https://lennertvhoy.github.io/governing-ai-agents/#prompt-library)
 
 ## Self-contained build and licenses
 
-The web page (`index.html`) is a single self-contained static HTML file with inline styles, scripts, diagrams, and embedded fonts. It uses no analytics, no cookies, and no third-party requests. The recording loads when you use the player.
+The web page (`index.html`) is a single self-contained static HTML file with inline styles, scripts, diagrams, and embedded fonts. It uses no analytics, no cookies, and no third-party requests. Audio loads only when you click Play or select a chapter.
 
 - **Guide text, diagrams, PDF, and audio:** Creative Commons Attribution-ShareAlike 4.0 International (see [`LICENSE`](LICENSE)).
 - **Embedded typefaces:** SIL Open Font License 1.1 (texts in [`licenses/`](licenses/)): Source Serif 4 (The Source Serif 4 Project Authors) and "Notes Mono", a renamed subset of IBM Plex Mono (IBM Corp.).
