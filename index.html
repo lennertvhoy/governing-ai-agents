@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-HMj9MNrgYuvzypbYWYPp+V7YKeEn/9r1PJMcKniheDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-b9OfDwkE5bXBRr3PGcTOlg01WGnDdwspJolYFBWYeig='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -1970,7 +1970,7 @@ dialog.fig-spotlight::backdrop {
           <div class="depth-ladder" role="radiogroup" aria-label="Reading depth">
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">
               <span class="depth-tier-head"><span class="depth-tier-name">01 &middot; Overview</span><span class="depth-tier-tag">Default</span></span>
-              <span class="depth-tier-desc">Written for any thoughtful leader or reader (no tech background needed). Big ideas, human stories, 11 clear diagrams, and all 38 copy-paste prompts.</span>
+              <span class="depth-tier-desc">Written for any curious reader (no coding background needed). Big ideas, human stories, 11 clear diagrams, and all 38 copy-paste prompts.</span>
               <span class="depth-tier-next">Want hands-on playbooks? Switch to Practical &rarr;</span>
             </button>
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="false" tabindex="-1">
@@ -1996,7 +1996,7 @@ dialog.fig-spotlight::backdrop {
         </div>
         <div class="byline label">
           <span>10 chapters &middot; 11 diagrams &middot; 38 copy-paste prompts</span>
-          <span id="byline-read-time">~30&ndash;35 min overview (executive narrative, 11 diagrams &amp; 38 prompts; engineering tables in Practical) &middot; 28 min audio</span>
+          <span id="byline-read-time">~30&ndash;35 min overview (plain-English narrative, 11 diagrams &amp; 38 prompts; engineering tables in Practical) &middot; 28 min audio</span>
         </div>
       </div>
     </div>
@@ -4800,7 +4800,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       </div>
 
       <aside class="overview-end-card" data-depth-only="overview" aria-label="Additional reading depths">
-        <div class="c-title">You Just Read the Executive Overview (Default)</div>
+        <div class="c-title">You Just Read the Overview (Default)</div>
         <p>
           Nothing was left out of this guide: alongside the narrative, 11 diagrams, and 38 copy-paste prompts above, every hands-on engineering workflow, decision table, 5 durable multi-agent patterns, starter file template, 8 active-recall checks, and 7 Under the Hood technical panels live one click away:
         </p>
@@ -4946,7 +4946,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   // URL param (?depth=), localStorage persistence (lvh-depth), and smart anchor fallback
   var DEPTH_ORDER = ['overview', 'practical', 'deep'];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~30–35 min read (big ideas + 11 diagrams + 38 prompts)", "stickyTime": "~30–35 min", "bylineTime": "~30–35 min overview (executive narrative, 11 diagrams & 38 prompts; engineering tables in Practical) · 28 min audio", "hint": "Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any thoughtful leader (no engineering background needed). Switch to Practical for hands-on workflows & engineering tables."}, "practical": {"label": "Practical", "heroTime": "~55–65 min prose · ~75–90 min w/ prompts", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min practical guide (+ 38 prompt templates; ~75–90 min total) · 28 min audio", "hint": "Full hands-on guide: daily coding-agent habits, decision tables, workflows, OWASP/NIST trust rules, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~65–75 min prose · ~85–100 min total", "stickyTime": "~65–75 min", "bylineTime": "~65–75 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~85–100 min total) · 28 min audio", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, hook trust boundaries, math, and primary paper citations."}};
+  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~30–35 min read (big ideas + 11 diagrams + 38 prompts)", "stickyTime": "~30–35 min", "bylineTime": "~30–35 min overview (plain-English narrative, 11 diagrams & 38 prompts; engineering tables in Practical) · 28 min audio", "hint": "Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any curious reader (no coding background needed). Switch to Practical for hands-on workflows & engineering tables."}, "practical": {"label": "Practical", "heroTime": "~55–65 min prose · ~75–90 min w/ prompts", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min practical guide (+ 38 prompt templates; ~75–90 min total) · 28 min audio", "hint": "Full hands-on guide: daily coding-agent habits, decision tables, workflows, OWASP/NIST trust rules, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~65–75 min prose · ~85–100 min total", "stickyTime": "~65–75 min", "bylineTime": "~65–75 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~85–100 min total) · 28 min audio", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, hook trust boundaries, math, and primary paper citations."}};
   var heroDepthBar = document.getElementById('hero-depth-bar');
   var stickyDepth = document.getElementById('depth-sticky');
   var heroDepthTime = document.getElementById('hero-depth-time');
