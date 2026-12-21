@@ -2195,14 +2195,14 @@ dialog.fig-spotlight::backdrop {
           Every idea in this guide makes more sense once you adopt one underlying mental model. In technology, the
           classic seven-layer stack runs from physical hardware (Layer 1) up to everyday software applications
           (Layer 7), and technicians have joked for decades that <strong>Layer 8 is the human</strong>. With AI agents,
-          that stack shifts up one rung: <strong>you move to Layer 9, and your AI workers become Layer 8.</strong> They
+          that stack shifts up one rung: <strong>you move to Layer 9, and your AI workers become Layer 8</strong> (<a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a> sits directly below them to enforce permissions and checks). They
           sit between your intent and the tools below, turning plain goals into drafts, analyses, software, and checks.
         </p>
         <p data-depth-min="practical">
           Every technique in this guide makes more sense once you adopt one underlying mental model. In networking and
           IT, the classic seven-layer stack runs from physical hardware (Layer 1) up to software applications
           (Layer 7), and engineers have joked for decades that <strong>Layer 8 is the human</strong>. With coding
-          agents, that stack shifts up one rung: <strong>you move to Layer 9, and your agents become Layer 8.</strong>
+          agents, that stack shifts up one rung: <strong>you move to Layer 9, and your agents become Layer 8</strong> (<a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a> sits directly below them to enforce permissions and checks).
           They sit between your intent and the rest of the machine, translating plain goals into code, configs, tests,
           and deployments down on Layers 1&ndash;7.
         </p>
@@ -2487,7 +2487,7 @@ dialog.fig-spotlight::backdrop {
           the dashboard every morning. Its health probes checked whether background services were alive and whether
           recent runs had crashed, and every probe was green. The program had handed out no jobs since lunch.
           Of the 76 jobs marked ready, <strong>70 also said &ldquo;ask first&rdquo; (92%)</strong>. Some needed permission.
-          The list alone couldn’t tell me which jobs had approval or which ones ran later.
+          The list alone couldn’t tell me which jobs had approval or which ones ran later (<a href="https://lennertvhoy.github.io/layer-8-5/#lab-queue">Layer 8.5 Queue Explorer</a>).
         </p>
         <p data-depth-only="overview">
           Nobody had broken into the machine, and the AI models had not suddenly failed. Over several weeks, different
@@ -3027,7 +3027,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
             <strong>10 out of 100</strong> overall. If the two checks were truly independent, only about
             <strong>2 mistakes out of 100</strong> would slip past both (20% &times; 10%). If <strong>5 mistakes</strong>
             slip past both in practice, they share blind spots, often because the original requirement itself was vague.
-            Do not assume two different AI brands are independent; test whether they actually catch different errors.
+            Do not assume two different AI brands are independent; test whether they actually catch different errors (<a href="https://lennertvhoy.github.io/layer-8-5/#ch5">Layer 8.5 Check-Diff Lab</a>).
           </p>
         </div>
 
@@ -3542,7 +3542,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
         <p>
           Stronger models do not fix this on their own. When you wrap a capable model in rigid, outdated guardrails and
           approval stops, the harness turns into a cage that slows good work down and breeds approval fatigue.
-          Keep your <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">six real limits</a> explicit and delete everything else that blocks approved local execution<span data-depth-min="practical"> (full catalog of failure modes in <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>)</span>.
+          Keep your <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">six real limits</a> explicit and delete everything else that blocks approved local execution (<a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Layer 8.5 kernel limits</a>)<span data-depth-min="practical"> (full catalog of failure modes in <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>)</span>.
         </p>
 
         <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch5">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland &rarr;</a></p><aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
@@ -3735,7 +3735,7 @@ printf 'update refs/heads/integration %s %s\n' \
           Work and Personal. In any organization handling HR, client, or student records under <strong>GDPR</strong> (EU
           privacy law), relying on employees or AI tools to &ldquo;just be careful&rdquo; fails under deadline pressure.
           Physical separation works because personal sessions simply cannot open the Work Tower&rsquo;s storage at all,
-          and secrets plus personally identifiable information (PII) stay out of general search indexes completely.
+          and secrets plus personally identifiable information (PII) stay out of general search indexes completely (<a href="https://lennertvhoy.github.io/layer-8-5/#lab-lease">Layer 8.5 Taint Leases</a>).
         </p>
         <p>
           Keep two checks at the doors: <strong>before publishing</strong>, scrub private names, internal paths, and
@@ -4103,7 +4103,7 @@ SELECT COUNT(*) AS verified_completions_24h
           co-founder Mitchell Hashimoto applies a ruthless deletion discipline to AI rules: every rule in your standing
           instructions should trace back to an actual repeated failure, and anything merely aspirational gets deleted.
           Anthropic&rsquo;s own engineering guidance draws the complementary operational line: <em>if you keep adding
-          emphasis to a written rule and the AI still misses it, move that invariant into an automated check; if you
+          emphasis to a written rule and the AI still misses it, move that invariant into an automated check (<a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a>); if you
           have a rigid check for a mere preference, delete it and let the model decide.</em>
         </p>
         <p>
