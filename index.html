@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-QP/B8YAhqhNrh9R7Mx2olULci13GRf32tQyZ0mNk8yA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-M6XkE2AVM+ePgbqbT7LRgl2H9wScv2Y3yZkFT8chTRU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -1058,7 +1058,7 @@ table.field-table {
 .copy-prompt-btn { justify-content: center; flex-shrink: 0; min-width: calc(6ch + 1.5rem + 0.5em + 2px); }
 .prompt-head .copy-prompt-btn { min-width: calc(11ch + 1.5rem + 0.85em + 2px); }
 .copy-prompt-btn[data-copied] { color: var(--foam); border-color: var(--foam); }
-#copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#reader-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .copy-prompt-btn:hover { border-color: var(--foam); color: var(--foam); background: var(--foam-soft); }
 .prompt-text { margin: 0 !important; font-family: var(--mono); font-size: 0.83rem; line-height: 1.52; color: var(--ink); white-space: pre-wrap; overflow-wrap: break-word; }
 
@@ -4885,7 +4885,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   </div>
 </div>
 
-<div id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="reader-status" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
 <script>
@@ -4910,6 +4910,9 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
+  // Announce changes already visible in the controls without covering the article.
+  var readerStatus = document.getElementById('reader-status');
+
   // Toast
   var toast = document.getElementById('toast');
   var toastTimer = null;
@@ -4931,7 +4934,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('lvh-theme', next); } catch (e) {}
-      showToast(next === 'dark' ? 'Warm Mocha (Dark)' : 'Paper (Light)');
+      readerStatus.textContent = next === 'dark' ? 'Warm Mocha (Dark)' : 'Paper (Light)';
     });
   }
 
@@ -5064,9 +5067,9 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     }
     updateProgress();
     updateStickyDepth();
-    if (changed && opts.toast !== false) {
+    if (changed && opts.announce !== false) {
       var meta = DEPTH_META[next];
-      showToast(opts.toastMsg || (meta ? (meta.label + ' view') : next));
+      readerStatus.textContent = meta ? meta.label + ' view' : next;
     }
   }
 
@@ -5114,7 +5117,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     if (ev.key === 'lvh-theme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
       document.documentElement.setAttribute('data-theme', ev.newValue);
     } else if (ev.key === 'lvh-depth' && DEPTH_RANK.hasOwnProperty(ev.newValue)) {
-      setDepth(ev.newValue, { anchor: true, persist: false, toast: false });
+      setDepth(ev.newValue, { anchor: true, persist: false, announce: false });
     }
   });
 
@@ -5168,14 +5171,13 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   document.querySelectorAll('.copy-prompt-btn').forEach(function (btn) {
     var label = btn.textContent;
     var reset;
-    var status = document.getElementById('copy-status');
     btn.addEventListener('click', function () {
-      status.textContent = '';
+      readerStatus.textContent = '';
       copyText(btn.getAttribute('data-prompt') || '', 'Prompt copied', function (msg) {
         clearTimeout(reset);
         btn.textContent = 'Copied';
         btn.setAttribute('data-copied', '');
-        status.textContent = msg;
+        readerStatus.textContent = msg;
         reset = setTimeout(function () {
           btn.textContent = label;
           btn.removeAttribute('data-copied');
@@ -5214,7 +5216,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       var msg = req === 'deep'
         ? 'Switched to Deep Dive view to show Under the Hood technical notes.'
         : 'Switched to Practical view to show coding workflows and prompt templates.';
-      setDepth(req, { anchor: false, persist: true, toast: false });
+      setDepth(req, { anchor: false, persist: true, announce: false });
       showDepthNotice(msg, prev);
     }
     var drawer = el.closest ? el.closest('details.prompt-drawer') : null;
