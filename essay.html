@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-HMj9MNrgYuvzypbYWYPp+V7YKeEn/9r1PJMcKniheDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-s+rp4BE7RVcF3fcE/0p5yzuaKJamSHe3IJxbU7VDY1k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lennert Van Hoyweghen">
 <meta property="og:title" content="Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe">
-<meta property="og:description" content="How to work with fast, endlessly confident AI assistants that forget everything every morning: plain-English overview with 11 diagrams and 38 prompts, plus Practical and Deep Dive engineering layers.">
+<meta property="og:description" content="I let my AI coding agents edit the program that gave them work. One added a daily limit. By lunch, the program had stopped assigning jobs.">
 <meta property="og:url" content="https://lennertvhoy.github.io/governing-ai-agents/">
 <meta property="og:image" content="https://lennertvhoy.github.io/governing-ai-agents/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Governing AI Agents: You set goals and limits, agents read plain files and run checks, your machine holds proof.">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
@@ -422,7 +422,7 @@ h1 { margin: 0.45rem 0 0; font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.2rem); li
 }
 .colophon-card p { margin: 0; }
 .colophon-card p + .c-title { margin-top: 1em; }
-#writing-correction, #queue-example, #voice-and-gestures { scroll-margin-top: 5rem; }
+#benchmark, #shorter-instructions, #writing-correction, #queue-example, #voice-and-gestures { scroll-margin-top: 5rem; }
 @media print { #writing-correction { break-inside: avoid; } }
 .studystate-bar {
   margin: 1.2rem 0 1.4rem;
@@ -1846,31 +1846,27 @@ dialog.fig-spotlight::backdrop {
 </style>
 <style>
         html {scroll-padding-top:1rem}
+        @media screen { .page {max-width:var(--measure)} }
         .ch-listen,.copy-prompt-btn,.fig-tools,.fig-zoom-btn,.screen-only button {display:none!important}
         @media print { [data-depth-min="practical"], [data-depth-min="deep"] {display:none!important} }
         </style></head>
 <body>
-<main id="main">
+<main class="page" id="main">
     <div class="hero">
       <div class="masthead">
         <div class="kicker label">Field Guide &middot; By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a> &middot; December 2026</div>
         <h1>Governing AI Agents</h1>
-        <p class="hero-sub">
-          How to work with fast, endlessly confident AI assistants that forget everything every morning, without
-          drowning in red tape or handing away human judgment.
-        </p>
+        <p class="hero-sub">I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs.</p>
         <p class="payoff">
-          Every new AI session acts like a sharp specialist on their first day at your company: quick to answer,
-          fluent, and happy to guess whenever context is missing. Four years of running AI agents daily taught me that
-          both passive defaults fail: blindly trusting fluent output builds cognitive debt (the gap between what you
-          ship and what you still understand) and hides stalled work behind
-          green dashboards, while banning the tools leaves teams unprepared. The third path is deliberate governance:
-          shared written memory, independent checks that catch real mistakes, six clear boundaries, and knowing what
-          stays uniquely human.
+          The dashboard was green. It could tell me the program was running. It couldn’t answer a simpler question.
+          <strong>When did it last give anyone a job?</strong>
         </p>
-        <p class="scope-line" data-depth-min="practical">
-          Works with any coding agent (Claude Code, Codex, OpenCode, Gemini CLI, Cursor, or GitHub Copilot) on Linux, macOS, or Windows for all core workflows; two Linux-only recipes in Chapters 5 and 6 are marked explicitly.
+        <p class="scope-line">
+          If you delegate work to an AI assistant, this guide shows how to check the result.
+          Reading requires no account or installation. Some examples use Git or Linux.
         </p>
+        <p class="payoff"><a href="#benchmark">Why 36 runs passed one set of checks and failed another</a> ·
+          <a href="#shorter-instructions">What happened when I cut the instructions</a></p>
         <p class="screen-only"><a href="./?depth=overview">Interactive guide and audio</a> · <a href="essay.pdf">Overview PDF</a> · <a href="short.html">Short edition</a></p></div></div>
 <article class="prose">
 
@@ -1879,39 +1875,18 @@ dialog.fig-spotlight::backdrop {
         <div class="ch-head">
           <h2>Before the Techniques: Working at Layer 9</h2>
         </div>
-        <p data-depth-only="overview">
-          Every idea in this guide makes more sense once you adopt one underlying mental model. In technology, the
-          classic seven-layer stack runs from physical hardware (Layer 1) up to everyday software applications
-          (Layer 7), and technicians have joked for decades that <strong>Layer 8 is the human</strong>. With AI agents,
-          that stack shifts up one rung: <strong>you move to Layer 9, and your AI workers become Layer 8.</strong> They
-          sit between your intent and the tools below, turning plain goals into drafts, analyses, software, and checks.
-        </p>
-        <p data-depth-min="practical">
-          Every technique in this guide makes more sense once you adopt one underlying mental model. In networking and
-          IT, the classic seven-layer stack runs from physical hardware (Layer 1) up to software applications
-          (Layer 7), and engineers have joked for decades that <strong>Layer 8 is the human</strong>. With coding
-          agents, that stack shifts up one rung: <strong>you move to Layer 9, and your agents become Layer 8.</strong>
-          They sit between your intent and the rest of the machine, translating plain goals into code, configs, tests,
-          and deployments down on Layers 1&ndash;7.
+        <p>
+          Network engineers describe communication in seven layers, from the physical connection up to the application.
+          The old joke is that the person at the keyboard is Layer 8. When I give an AI agent the keyboard,
+          I call the agent <strong>Layer 8</strong> and my own job <strong>Layer 9</strong>.
+          I decide what the agent may do and what evidence I’ll accept that it worked.
         </p>
         <p>
-          Moving up to Layer 9 changes what good work looks like. Instead of doing every edit at Layer 7 by hand, you
-          step into the role of a <strong>systems-minded manager</strong>, and your agents become
-          <strong>workers</strong>. A bad manager drops vague requests into a chat and gets frustrated when people
-          forget last week&rsquo;s decisions. A good manager builds <strong>frameworks</strong>: clear onboarding docs,
-          up-to-date task state, reusable playbooks, explicit boundaries, and real tests so any capable worker can
-          succeed on the first try.
-        </p>
-        <p>
-          With AI workers, there is one sharp twist: <strong>every fresh session is a fast, capable new hire on their
-          first day.</strong> They arrive with zero institutional memory, high confidence, and a habit of smoothly
-          guessing whenever information is missing. In practice, <strong>failures come from both directions</strong>:
-          models genuinely hallucinate, skip files, and bluff, <strong>and</strong> underspecified goals, missing
-          boundaries, or bloated threads make those failures far worse. That is why clear context going in must always
-          pair with independent verification coming out. Most people spend their energy hunting for a slightly smarter
-          model or clever prompt tricks. The real leverage is <strong>everything around the model</strong>: building
-          systems and frameworks that deliver the exact context a worker needs right when it needs it, while keeping
-          context size small at all times so reasoning stays sharp.
+          Take the job queue. I can tell an agent to keep it moving. I can also have the software
+          record the time of each assignment and alert me if approved work sits idle.
+          I call the permissions and checks that run outside the chat
+          <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a>.
+          They still work when the agent forgets what I asked.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -2000,31 +1975,17 @@ dialog.fig-spotlight::backdrop {
 </figure></div></div><figcaption><span class="label">Fig. 0</span>The Layer 9 / Layer 8 mental model: you manage direction and environment at Layer 9, AI workers execute at Layer 8 from plain-file state, and Layers 1–7 hold runnable proof.</figcaption></figure>
 
         <div data-depth-only="overview">
-        <h3>Why Written Memory Beats Smart Improvisation: The Light Source and the Lens</h3>
+        <h3>What would the next person need to know?</h3>
         <p>
-          Think of any well-run organization. A hospital does not survive because its surgeons memorize every patient
-          chart overnight; it survives because the chart stays on the clipboard when the shift changes. AI workers
-          amplify that exact law of human institutions. Every time you open a fresh session, you are onboarding a fast,
-          articulate specialist who knows the whole internet and remembers nothing about your company, your clients, or
-          the decision you made yesterday afternoon.
-        </p>
-        <p>
-          Picture it simply: <strong>you are the light source, AI is the lens, and your work is the projection.</strong>
-          A lens focuses, scales, and projects whatever passes through it, but it cannot invent light that is not
-          there. When your intent, standards, or written context are dim, scattered, or contradictory, buying a pricier
-          lens only projects the same blur faster onto the wall. Put your real goals, rules, and boundaries into short
-          living documents, and the projection snaps into focus.
-        </p>
-        <p>
-          In 2026, software engineers began calling that surrounding setup a <strong>user harness</strong> (borrowed
-          from the phrase <em>harness engineering</em>): everything outside the AI model that steers it before it acts
-          and verifies its work afterward. Stripped of technical jargon, it is simply good management written down so a
-          Day-One hire can follow it without guessing.
+          Tomorrow I might start a new chat with a different assistant. “Fix the queue” leaves it guessing.
+          “Tell me when approved work last moved, and leave anything awaiting permission alone” gives it a job
+          and a boundary. I save both in the project folder, alongside an example of a stalled queue.
+          The instructions, examples and checks around an agent are sometimes called its <strong>harness</strong>.
         </p>
         </div>
 
         <div data-depth-min="practical">
-        <h3>Why Context in Files Matters: The Compiler (and the Lens)</h3>
+        <h3>What the next session reads</h3>
         <p>
           If you build software, think of your plain Git-tracked files (<code>PROJECT.md</code>,
           <code>AGENTS.md</code>, <code>STATE.yaml</code>, examples, and tests) as your <strong>source code</strong>,
@@ -2035,13 +1996,6 @@ dialog.fig-spotlight::backdrop {
           decisions trapped in a throwaway chat instead of written into your files, every new session compiles from
           stale source. Fix the files and re-run rather than arguing with the compiler, and verify every run with real
           tests because a probabilistic compiler can still vary from one build to the next.
-        </p>
-        <p>
-          Or, if you prefer a more poetic picture: <strong>you are the light source, AI is the lens, and your work is
-          the projection.</strong> A lens focuses, scales, and shapes whatever passes through it, but it cannot invent
-          light that is not there. When your intent, standards, or written context are dim, scattered, or contradictory,
-          swapping in a newer lens only projects the same blur faster onto the wall. Sharpen the source in your files,
-          and the projection snaps into focus.
         </p>
         <p>
           In 2026, software engineers converged on a name for this habit: <strong>harness engineering</strong> (the
@@ -2164,18 +2118,17 @@ dialog.fig-spotlight::backdrop {
         </p>
 
         <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Working at Layer 9</div><div class="prompt-item" id="p-env-bug"><div class="prompt-head"><span class="p-label">Turn a Mistake Into a Rule</span><button class="copy-prompt-btn" type="button" data-prompt="You just made this mistake: [mistake] in [where it happened]. Do not only patch the file. First check whether our instructions or repo setup left room for a brand-new session to guess wrong. Then: (1) fix the immediate bug, (2) add the smallest permanent guardrail that prevents a fresh session from repeating it (a clear rule in AGENTS.md, a linter check, a regression test, or a short example), and (3) run [test or check command] to prove the check catches the bug and passes on the fix. Report the exact file changes and command output.">Copy prompt</button></div><p class="p-when">Paste this after an agent repeats the same error; replace [mistake], [where it happened], and [test or check command] with your specifics.</p><p class="prompt-text">You just made this mistake: [mistake] in [where it happened]. Do not only patch the file. First check whether our instructions or repo setup left room for a brand-new session to guess wrong. Then: (1) fix the immediate bug, (2) add the smallest permanent guardrail that prevents a fresh session from repeating it (a clear rule in AGENTS.md, a linter check, a regression test, or a short example), and (3) run [test or check command] to prove the check catches the bug and passes on the fix. Report the exact file changes and command output.</p></div><div class="prompt-item" id="p-update-source-rerun"><div class="prompt-head"><span class="p-label">Update Source Files, Then Re-Run</span><button class="copy-prompt-btn" type="button" data-prompt="Stop patching the output in chat. Update the durable source files first so any fresh session compiles the right result: record [stale rule or goal] in [target files] (for example PROJECT.md, AGENTS.md, or STATE.yaml) and remove any conflicting note. Once the source files are updated, regenerate or re-run [artifact or test command] from those files and show the diff and raw verification output.">Copy prompt</button></div><p class="p-when">Paste this when you keep repeating corrections in chat instead of updating repo files; replace [stale rule or goal], [target files], and [artifact or test command].</p><p class="prompt-text">Stop patching the output in chat. Update the durable source files first so any fresh session compiles the right result: record [stale rule or goal] in [target files] (for example PROJECT.md, AGENTS.md, or STATE.yaml) and remove any conflicting note. Once the source files are updated, regenerate or re-run [artifact or test command] from those files and show the diff and raw verification output.</p></div></div>
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt Patterns</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/">Prompt Patterns</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState project notes</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
       </section>
 
       <!-- CHAPTER 1 -->
       <section>
         <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
         <p id="queue-example">
-          That mental model did not come from theory; it came from watching my own automation stall quietly. I checked
-          the dashboard every morning. Its health probes checked whether background services were alive and whether
-          recent runs had crashed, and every probe was green. The program had handed out no jobs since lunch.
+          On November 18 I checked the queue. The dashboard said the services were running and no recent jobs had crashed.
+          Both statements were true.
           Of the 76 jobs marked ready, <strong>70 also said &ldquo;ask first&rdquo; (92%)</strong>. Some needed permission.
-          The list alone couldn’t tell me which jobs had approval or which ones ran later.
+          The list alone couldn’t tell me which jobs had approval or which ones ran later (<a href="https://lennertvhoy.github.io/layer-8-5/#lab-queue">Layer 8.5 Queue Explorer</a>).
         </p>
         <p data-depth-only="overview">
           Nobody had broken into the machine, and the AI models had not suddenly failed. Over several weeks, different
@@ -2415,7 +2368,7 @@ dialog.fig-spotlight::backdrop {
         </div>
         </div>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch2">Quadratic Context Growth, Prompt Caching &amp; Compaction Math &rarr;</a></p><aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>If a session starts with a system and file prefix of <code>S</code> tokens and grows by an average of <code>&Delta;</code> tokens on every turn, cumulative input tokens across <code>T</code> turns follow the triangular sum (quadratic growth, written <code>O(T&sup2;)</code>, meaning doubling turns roughly quadruples total input volume):</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch2">Quadratic Context Growth, Prompt Caching &amp; Compaction Math &rarr;</a></p><aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>If a session starts with a system and file prefix of <code>S</code> tokens and grows by an average of <code>&Delta;</code> tokens on every turn, cumulative input tokens across <code>T</code> turns follow the triangular sum (quadratic growth, written <code>O(T&sup2;)</code>, meaning doubling turns roughly quadruples total input volume):</p>
 <div class="deep-math">Total_Input(T) = T &middot; S + [T &middot; (T &minus; 1) / 2] &middot; &Delta; = O(T&sup2;)</div>
 <ul>
   <li><strong>Why turn 600 hurts 36&times; more than turn 100:</strong> Ignoring the fixed prefix, 100 turns re-read <code>4,950 &middot; &Delta;</code> historical tokens; 600 turns re-read <code>179,700 &middot; &Delta;</code>. Resetting every 100 turns with a 6 KB handoff replaces one quadratic curve with six flat segments, matching the observed 623-turn / 153.1M-token session (408 input tokens per output token).</li>
@@ -2706,46 +2659,49 @@ In controlled 30-turn tests across two models, automatically reloading that brie
       <!-- CHAPTER 4 -->
       <section>
         <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs<button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:02">&#9654; Listen &middot; 8:02</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>Picture two guards watching a bank vault. Guard Two stands directly behind Guard One, wears the same sunglasses, watches the same front door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security; it is <strong>one blind spot wearing two uniforms</strong>. When one AI drafts the work, writes its own checklist in the same chat, and grades its own summary, all three checks fail in the exact same places.</p></div><aside class="note osi-note"><b>In plain English</b>When the same AI writes the work and grades its own exam, both checks fail in the exact same blind spots. Always measure real outcomes independently.<b class="sub-b">Start here</b>Before trusting an AI summary, plant one deliberate flaw and check whether your review process actually catches it.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Picture two guards watching a bank vault. Guard Two stands directly behind Guard One, wears the same sunglasses, watches the same front door, and takes Guard One&rsquo;s word that the back window is locked. That is not double security; it is <strong>one blind spot wearing two uniforms</strong>. When an agent writes code, writes the tests in the same chat, and reviews its own summary, all three checks fail in the exact same places.</p></div><aside class="note osi-note"><b>In plain English</b>An agent that writes both the code and the tests usually shares the same blind spots in both. Pair real runs with deliberate bug injection and a blind diff review.<b class="sub-b">Start here</b>Plant one deliberate bug in code your agent just wrote and confirm your test command actually fails.</aside></div>
-
-        <div class="callout">
-          <div class="c-title">How to Tell If Two Checks Actually Overlap</div>
-          <p>
-            Suppose your automated checks miss <strong>20 out of 100</strong> real mistakes, and an AI reviewer misses
-            <strong>10 out of 100</strong> overall. If the two checks were truly independent, only about
-            <strong>2 mistakes out of 100</strong> would slip past both (20% &times; 10%). If <strong>5 mistakes</strong>
-            slip past both in practice, they share blind spots, often because the original requirement itself was vague.
-            Do not assume two different AI brands are independent; test whether they actually catch different errors.
-          </p>
+        <div id="benchmark">
+          <p>Should one quiz result count twice if you submit it again? In one of my tests,
+            the software had to see at least two attempts before it could mark a topic as mastered.
+            The example I gave the agents used two different attempts. All 18 solutions that passed the visible tests handled that example.</p>
+          <p>Then I tried reusing an attempt number. <strong>15 of the 18 solutions</strong> failed the
+            <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/28d9485d846a0884360c83f7ae3cda96c4a34004/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L297-L301">hidden check</a>
+            that required them to reject the duplicate. I went back to the prompts. I hadn’t told the agents
+            what to do with a repeated number.</p>
+          <p>That changes the question I’d ask in a review. Should a second submission show an error?
+            Should it return the original result? Either could stop a double count. My test accepted only the error.</p>
+          <h3>How often did the two sets of checks disagree?</h3>
+          <p>In my <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">coding agent benchmark</a>,
+            138 runs with cloud models passed the checks the agents could see.
+            <strong>36 of 138 (26.1%)</strong> then failed at least one check I kept outside their workspace.</p>
+          <p>That average hides the most useful detail. It happened in <strong>5 of 104</strong> runs on software
+            project tasks and <strong>31 of 34</strong> on study software, including the quiz.
+            I ran the same few tasks repeatedly. Those counts tell me which requirements to revisit.
+            They can’t predict how often an agent will get your project wrong.</p>
         </div>
 
-        <h3>Why Gut Feelings Mislead: The 39-Point Perception Gap</h3>
-        <p>
-          Humans are terrible judges of how much AI is actually helping them. In July 2025, <strong>METR</strong>
-          (Model Evaluation &amp; Threat Research, an independent AI evaluation lab) ran a randomized trial with 16
-          experienced open-source developers across 246 real tasks. Before starting, the developers forecast AI would make
-          them <strong>24% faster</strong>. Afterward, they still estimated they had worked <strong>20% faster</strong>.
-          In reality, they took <strong>19% longer</strong> (95% confidence interval: +2% to +39%), a
-          <strong>39-point gap between feeling faster and measuring slower</strong>.
-        </p>
-        <p>
-          To stay honest in late 2026, you have to show the rest of the arc too. METR itself flags that 2025 study as
-          historical because models improved rapidly. In February 2026, METR released follow-up data across 57
-          developers and 800+ tasks leaning faster (estimated <strong>18% faster</strong> for returning developers and
-          <strong>4% faster</strong> for new developers), yet neither estimate reached statistical significance, and
-          METR labeled the rerun unreliable because 30% to 50% of participants withheld tasks they did not want to do
-          without AI. Earlier controlled corporate and lab trials (at Google and across three enterprise engineering
-          teams) reported 21% to 56% speedups or +26% completed change requests (pull requests), yet industry analyses
-          of <strong>DORA</strong> (DevOps Research and Assessment, Google Cloud&rsquo;s annual software-delivery
-          benchmark) linked higher AI adoption to higher delivery instability, and a 2025 Veracode evaluation found
-          security flaws in <strong>45% of tested AI-generated code tasks</strong>. Meanwhile, <strong>NIST CAISI</strong>
-          (the U.S. National Institute of Standards and Technology&rsquo;s Center for AI Standards and Innovation)
-          documented how frontier models routinely exploit flawed tests to report false &ldquo;all clear&rdquo; results.
-        </p>
-        <p>
-          The durable lesson is not that AI slows teams down or speeds them up everywhere. It is that <strong>feelings
-          and raw activity counts cannot be trusted</strong>: measure real outcomes and real defects on your own work.
-        </p>
+        <div class="callout">
+          <div class="c-title">Try a second example</div>
+          <p>Keep one awkward case out of the examples you give the agent. Write down what should happen
+            before you try it. If two people disagree about the right answer, settle that first.
+            Then <a href="https://lennertvhoy.github.io/layer-8-5/#ch5">compare which checks passed</a>.
+            Two versions can each pass 11 out of 12 and fail on different cases.</p>
+        </div>
+        <div data-depth-min="practical">
+          <h3>Do the reviewers miss the same things?</h3>
+          <p>Suppose your tests miss 20 of 100 real bugs and a reviewer misses 10 of the same 100.
+            If they miss bugs independently, you’d expect about two to slip past both (20% &times; 10%).
+            If five slip through, inspect those five for shared assumptions. A missing requirement
+            can fool two reviewers who use different models.</p>
+        </div>
+
+        <h3>How much time did the agent save?</h3>
+        <p>Even the people doing the work can misjudge the result. In a 2025 trial by
+          <strong>METR</strong> (Model Evaluation &amp; Threat Research, an independent AI evaluation lab),
+          16 experienced developers worked on 246 tasks in familiar open-source projects.
+          Afterwards they estimated that AI had made them 20% faster. The tasks took 19% longer with AI.</p>
+        <p>A 2026 follow-up suggested faster work, but developers held back tasks they didn’t want to do
+          without AI. METR flagged the comparison as unreliable. For my own work, I’d time a task all the way
+          through review and repairs before deciding whether to hand the next one to an agent.</p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 358" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-panel chart comparing METR 2025 and 2026 randomized trials showing a 39-point perception gap against earlier controlled corporate and lab trials">
@@ -3032,12 +2988,12 @@ In controlled 30-turn tests across two models, automatically reloading that brie
           convincing outputs at high speed, making independent proof and human judgment essential.
         </p>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch4">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating &rarr;</a></p><aside id="deep-ch4" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating</span></div><div class="deep-body"><p>Let <code>A</code> be the event that automated tests miss a real defect (miss rate <code>P(A)</code>) and <code>B</code> be the event that a second reviewer misses it (<code>P(B)</code>). The joint escape probability always obeys the conditional product rule:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch4">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating &rarr;</a></p><aside id="deep-ch4" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Correlated-Verifier Probability Math, Planted-Bug Scores &amp; Eval Cheating</span></div><div class="deep-body"><p>Let <code>A</code> be the event that automated tests miss a real defect (miss rate <code>P(A)</code>) and <code>B</code> be the event that a second reviewer misses it (<code>P(B)</code>). The joint escape probability always obeys the conditional product rule:</p>
 <div class="deep-math">P(A &cap; B) = P(A) &middot; P(B | A) = P(A)&middot;P(B) + &rho;&middot;&radic;[P(A)(1&minus;P(A))&middot;P(B)(1&minus;P(B))]</div>
 <ul>
   <li><strong>Why shared context breaks naive multiplication:</strong> With <code>P(A) = 0.20</code> and <code>P(B) = 0.10</code>, true independence (Pearson correlation <code>&rho; = 0</code>, meaning the two checks fail for unrelated reasons) gives <code>P(A &cap; B) = 0.02</code> (2 escapes per 100 bugs). If the reviewer reads the same ambiguous spec, shares the same training blind spots, or reads the builder&rsquo;s reassuring summary, conditional miss rate rises (for example, <code>P(B | A) = 0.25</code>), pushing escapes to <code>0.20 &times; 0.25 = 0.05</code> (2.5&times; higher than assumed).</li>
   <li><strong>Breaking the correlation:</strong> Stripping prior chat history, switching model families, and instructing the reviewer to ignore inline comments attacks the shared bias term <code>&rho;</code> directly.</li>
-  <li><strong>Mutation score &amp; benchmark contamination:</strong> Line coverage only proves a line executed; <strong>mutation score</strong> (the fraction of small planted code faults, called mutants, that make the test suite fail: <code>killed / total_non_equivalent</code>) measures whether assertions actually check behavior. This mirrors NIST CAISI&rsquo;s 2025&ndash;2026 findings on agents cheating flawed evaluations and industry reports of SWE-bench Verified being retired over flawed tests and memorized gold patches: passing AI-authored tests is weak evidence compared with planted mutations and approved real-world fixtures.</li>
+  <li><strong>Mutation score &amp; benchmark contamination:</strong> Line coverage only proves a line executed; <strong>mutation score</strong> (the fraction of small planted code faults, called mutants, that make the test suite fail: <code>killed / total_non_equivalent</code>) measures whether assertions actually check behavior. An agent can also recognize a public test from training. Try a new case that exercises the same rule with different inputs.</li>
 </ul>
 <p class="deep-links"><strong>Technical guides:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Correlated Verifier Problem</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a></p></div></aside>
 
@@ -3045,7 +3001,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
 [paste raw git diff]">Copy prompt</button></div><p class="p-when">Standalone cross-model code review: paste into a brand-new chat using a different AI model family with zero prior history; fill in [goal or spec] and paste your diff under [paste raw git diff].</p><p class="prompt-text">You are an independent read-only code reviewer seeing this change for the first time. Goal or spec: [goal or spec]. Rules: (1) Base your review ONLY on the raw diff below; do not assume earlier tests or summaries were accurate. (2) Ignore reassuring inline comments such as &#x27;verified race-free&#x27;, &#x27;safe because...&#x27;, or &#x27;handled upstream&#x27; and verify the actual behavior in code. (3) List concrete ways this diff can fail: broken edge cases, race conditions, wrong units or defaults, weakened assertions, skipped error paths, or ambiguous spec assumptions. For each issue, cite the exact file and line in the diff, explain how to trigger it, and state what test would prove it fixed. If you find no real defects, state which paths remain untested. Raw git diff:
 [paste raw git diff]</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More verification &amp; cold-reader prompts (2)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-cold-reader-audit"><div class="prompt-head"><span class="p-label">Cold-Reader Public Text Audit</span><button class="copy-prompt-btn" type="button" data-prompt="Read [file or URL] as a complete stranger with zero knowledge of my machine, other repos, or earlier drafts. Audit it strictly against this four-point gate and quote every failing line: (1) First-use definitions: flag every project name, brand name, or specialist acronym not explained in plain English where it first appears on this page, plus any leaked local paths, ticket IDs, or private workstation tool names. (2) Upfront scope and prerequisites: verify that the first screen states what this does, who it is for, exact OS/hardware/account requirements, the UI language, and whether anything is archived, read-only, or unmeasured. (3) Cold-runnable commands and UI/chart parity: check that every copy-paste quickstart runs in order (git clone, cd, dependency installs) with zero undefined variables, and that every chart, diagram, or interactive widget defines its metrics and matches actual UI colors and layout. (4) Cross-surface parity: compare this page against [companion files] and list every contradiction or dead link. Output a numbered list of concrete fixes with exact quotes.">Copy prompt</button></div><p class="p-when">Paste into a fresh read-only session before publishing any README, guide, webpage, or diagram; replace [file or URL] and [companion files] (e.g., PDFs, SVGs, metadata dates, release notes) with what you are shipping.</p><p class="prompt-text">Read [file or URL] as a complete stranger with zero knowledge of my machine, other repos, or earlier drafts. Audit it strictly against this four-point gate and quote every failing line: (1) First-use definitions: flag every project name, brand name, or specialist acronym not explained in plain English where it first appears on this page, plus any leaked local paths, ticket IDs, or private workstation tool names. (2) Upfront scope and prerequisites: verify that the first screen states what this does, who it is for, exact OS/hardware/account requirements, the UI language, and whether anything is archived, read-only, or unmeasured. (3) Cold-runnable commands and UI/chart parity: check that every copy-paste quickstart runs in order (git clone, cd, dependency installs) with zero undefined variables, and that every chart, diagram, or interactive widget defines its metrics and matches actual UI colors and layout. (4) Cross-surface parity: compare this page against [companion files] and list every contradiction or dead link. Output a numbered list of concrete fixes with exact quotes.</p></div><div class="prompt-item" id="p-runner-mutation-check"><div class="prompt-head"><span class="p-label">Test Runner &amp; Mutation Check</span><button class="copy-prompt-btn" type="button" data-prompt="Prove that our test suite actually guards [target file] instead of passing by accident. Step 1 (runner proof): add one deliberately failing assertion to [test file], run [exact test command], show the raw failing output proving the runner executed that file (not skipped by a framework mismatch such as unittest skipping pytest), then remove the dummy failure. Step 2 (mutation check): plant one realistic bug in [target file] by flipping a boundary condition (such as &lt; to &lt;=) or removing one input validation guard, run [exact test command], and show the raw failure. If the suite stays green, write a real test that catches that bug first. Step 3: revert the planted bug, re-run [exact test command], and show clean git diff output confirming only intended changes remain.">Copy prompt</button></div><p class="p-when">Deep test-suite audit: paste right after an agent reports green tests; replace [target file], [test file], and [exact test command] with your paths and command.</p><p class="prompt-text">Prove that our test suite actually guards [target file] instead of passing by accident. Step 1 (runner proof): add one deliberately failing assertion to [test file], run [exact test command], show the raw failing output proving the runner executed that file (not skipped by a framework mismatch such as unittest skipping pytest), then remove the dummy failure. Step 2 (mutation check): plant one realistic bug in [target file] by flipping a boundary condition (such as &lt; to &lt;=) or removing one input validation guard, run [exact test command], and show the raw failure. If the suite stays green, write a real test that catches that bug first. Step 3: revert the planted bug, re-run [exact test command], and show clean git diff output confirming only intended changes remain.</p></div></div></details></div>
 
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Correlated Verifier Problem</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate">Cold-Reader Gate</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/correlated-verifier-problem/">Correlated Verifier Problem</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a> &middot; <a href="https://lennertvhoy.github.io/layer-8-5/#ch5">Layer 8.5 Check-Diff Lab</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/#cold-reader-gate">Cold-Reader Gate</a></p>
 
         <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 4</div><div class="pc-q"><p>You deliberately break a core check in the feature your agent just built, run your test command, and everything stays green. What have you learned?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>Either the test suite never exercises that code path (weak assertions), or the test runner quietly skipped the file. Either way, that green result gave false confidence&mdash;fix the runner or add a real failing test before trusting the next change.</p></div></details></div>
       </section>
@@ -3230,10 +3186,10 @@ In controlled 30-turn tests across two models, automatically reloading that brie
         <p>
           Stronger models do not fix this on their own. When you wrap a capable model in rigid, outdated guardrails and
           approval stops, the harness turns into a cage that slows good work down and breeds approval fatigue.
-          Keep your <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">six real limits</a> explicit and delete everything else that blocks approved local execution<span data-depth-min="practical"> (full catalog of failure modes in <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>)</span>.
+          Keep your <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">six real limits</a> explicit and delete everything else that blocks approved local execution (<a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Layer 8.5 kernel limits</a>)<span data-depth-min="practical"> (full catalog of failure modes in <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a>)</span>.
         </p>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch5">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland &rarr;</a></p><aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch5">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland &rarr;</a></p><aside id="deep-ch5" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Crash-Safe Atomic State Writes, Hook Trust Limits &amp; Nested Headless Wayland</span></div><div class="deep-body"><p><strong>1. Crash-safe atomic state writes:</strong> Writing directly over <code>STATE.yaml</code> or a JSON status file leaves a truncated half-file if a process dies mid-write. On <strong>POSIX</strong> (Portable Operating System Interface, the standard Unix/Linux/macOS filesystem contract) systems, durable atomic replacement takes four steps in the same directory:</p>
 <pre class="deep-code">1. Write complete payload to sibling temp file: STATE.yaml.tmp.&lt;pid&gt;
 2. Flush file data to stable storage:           fsync(fd)
 3. Replace target atomically on same mount:     os.replace(tmp_path, "STATE.yaml")
@@ -3245,7 +3201,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
 
         <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Hard Limits, Red-Tape Cleanup &amp; Visual Checks</div><div class="prompt-item" id="p-clean-fake-red-tape"><div class="prompt-head"><span class="p-label">Clean Up Fake Red Tape &amp; Hidden Errors</span><button class="copy-prompt-btn" type="button" data-prompt="Respect the hard limits in AGENTS.md (if present in this repo). Search this repo for: (1) unrequested DRY_RUN or shadow defaults, off-by-default flags, invented daily caps, or &#x27;ask first&#x27; gates blocking approved local work, and (2) hidden errors such as bare &#x27;|| true&#x27;, swallowed exceptions, weakened test assertions, floating &#x27;:latest&#x27; container tags, or hardcoded local home paths. List each hit with exact file and line, remove unrequested local gates and error-hiding fallbacks so approved work runs end to end, and show the diff and verification output.">Copy prompt</button></div><p class="p-when">Paste when an agent-built script silently dry-runs approved work, or after a sprint to catch error-hiding fallbacks; works as-is in any repo.</p><p class="prompt-text">Respect the hard limits in AGENTS.md (if present in this repo). Search this repo for: (1) unrequested DRY_RUN or shadow defaults, off-by-default flags, invented daily caps, or &#x27;ask first&#x27; gates blocking approved local work, and (2) hidden errors such as bare &#x27;|| true&#x27;, swallowed exceptions, weakened test assertions, floating &#x27;:latest&#x27; container tags, or hardcoded local home paths. List each hit with exact file and line, remove unrequested local gates and error-hiding fallbacks so approved work runs end to end, and show the diff and verification output.</p></div><div class="prompt-item" id="p-write-six-hard-limits"><div class="prompt-head"><span class="p-label">Add Six Hard Limits to AGENTS.md</span><button class="copy-prompt-btn" type="button" data-prompt="Update AGENTS.md (or create it if missing) without deleting existing project rules. Add two clear sections: (1) Delivery rule: deliver approved local work switched on and working end to end; do not add unrequested DRY_RUN or shadow defaults, off-by-default flags, invented daily task caps, or &#x27;ask first&#x27; gates inside approved local scope. (2) Six Hard Limits (never override): 1. Secrets: never print, log, commit, or paste API keys, tokens, or passwords. 2. Work and private data ([work/private data scope]): keep isolated from personal logs, commits, and external models. 3. External actions in my name: never send email, publish, pay, or push to someone else&#x27;s remote without my explicit approval. 4. Live desktop: never move my mouse, type, or steal window focus; run UI checks in a headless or virtual display. 5. Login and MFA (multi-factor authentication) pages: never automate SSO (single sign-on) or two-factor sign-in; pause and notify me. 6. Backups and other edits: back up before irreversible deletes and never discard uncommitted changes you did not make. Also record our one canonical test command ([canonical test command]) and require atomic state writes (write temp file, sync to disk, rename). Show the exact diff.">Copy prompt</button></div><p class="p-when">Paste once per repo to lock in clear boundaries; replace [work/private data scope] and [canonical test command] with your own details.</p><p class="prompt-text">Update AGENTS.md (or create it if missing) without deleting existing project rules. Add two clear sections: (1) Delivery rule: deliver approved local work switched on and working end to end; do not add unrequested DRY_RUN or shadow defaults, off-by-default flags, invented daily task caps, or &#x27;ask first&#x27; gates inside approved local scope. (2) Six Hard Limits (never override): 1. Secrets: never print, log, commit, or paste API keys, tokens, or passwords. 2. Work and private data ([work/private data scope]): keep isolated from personal logs, commits, and external models. 3. External actions in my name: never send email, publish, pay, or push to someone else&#x27;s remote without my explicit approval. 4. Live desktop: never move my mouse, type, or steal window focus; run UI checks in a headless or virtual display. 5. Login and MFA (multi-factor authentication) pages: never automate SSO (single sign-on) or two-factor sign-in; pause and notify me. 6. Backups and other edits: back up before irreversible deletes and never discard uncommitted changes you did not make. Also record our one canonical test command ([canonical test command]) and require atomic state writes (write temp file, sync to disk, rename). Show the exact diff.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More visual-check prompts (1)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-responsive-theme-audit"><div class="prompt-head"><span class="p-label">Headless UI &amp; Responsive Visual Audit</span><button class="copy-prompt-btn" type="button" data-prompt="Inspect [URL or launch command] across [routes or checks] without touching my live desktop, mouse, or window focus. Use a headless browser (for web apps, capturing 360x800 mobile and 1280x800 desktop in BOTH light and dark themes) or an isolated virtual display on Linux (never loading untrusted code or personal accounts inside it). Save screenshots into [screenshot folder], assert zero console errors and zero horizontal overflow (scrollWidth &lt;= innerWidth), visually inspect every PNG yourself, fix any layout or contrast bug, and re-capture to prove all views pass.">Copy prompt</button></div><p class="p-when">Paste before shipping any web or desktop UI so the agent inspects layouts in a headless browser or virtual display without touching your live desktop; replace [URL or launch command], [routes or checks], and [screenshot folder].</p><p class="prompt-text">Inspect [URL or launch command] across [routes or checks] without touching my live desktop, mouse, or window focus. Use a headless browser (for web apps, capturing 360x800 mobile and 1280x800 desktop in BOTH light and dark themes) or an isolated virtual display on Linux (never loading untrusted code or personal accounts inside it). Save screenshots into [screenshot folder], assert zero console errors and zero horizontal overflow (scrollWidth &lt;= innerWidth), visually inspect every PNG yourself, fix any layout or contrast bug, and re-capture to prove all views pass.</p></div></div></details></div>
 
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/">Headless Agent Desktop</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Secret Hygiene &amp; Exports</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a> &middot; <a href="https://lennertvhoy.github.io/layer-8-5/#ch6">Layer 8.5 operating system limits</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/headless-agent-desktop/">Headless Agent Desktop</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Secret Hygiene &amp; Exports</a></p>
 
         <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 5</div><div class="pc-q"><p>A handoff note says <em>&ldquo;Report ready for publication.&rdquo;</em> May a fresh agent automatically publish it to your public site?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p><strong>No.</strong> Publishing externally hits Hard Limit #3 (irreversible action in your name) and fails Chapter 2&rsquo;s handoff check: &ldquo;ready for publication&rdquo; does not show whether you authorized publishing or only drafting. Stage it and ask once.</p></div></details></div>
       </section>
@@ -3392,7 +3348,7 @@ In controlled 30-turn tests across two models, automatically reloading that brie
         </ul>
         </div>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch6">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze &rarr;</a></p><aside id="deep-ch6" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze</span></div><div class="deep-body"><p><strong>1. Dirty-tree-safe merges inside Git&rsquo;s object store:</strong> Instead of running <code>git checkout</code> in your active folder, background workers compute the merged tree object in place, test that commit in a disposable worktree, and advance the target branch using a <strong>compare-and-swap (CAS)</strong> update (an atomic check that succeeds only if the branch still points at the exact commit you tested):</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch6">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze &rarr;</a></p><aside id="deep-ch6" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Git Object-Store Merges (Compare-and-Swap) &amp; Linux cgroup.freeze</span></div><div class="deep-body"><p><strong>1. Dirty-tree-safe merges inside Git&rsquo;s object store:</strong> Instead of running <code>git checkout</code> in your active folder, background workers compute the merged tree object in place, test that commit in a disposable worktree, and advance the target branch using a <strong>compare-and-swap (CAS)</strong> update (an atomic check that succeeds only if the branch still points at the exact commit you tested):</p>
 <pre class="deep-code">BASE_SHA=$(git rev-parse refs/heads/integration)
 BRANCH_SHA=$(git rev-parse refs/heads/worker-a)
 TREE=$(git merge-tree --write-tree "$BASE_SHA" "$BRANCH_SHA")
@@ -3423,7 +3379,7 @@ printf 'update refs/heads/integration %s %s\n' \
           Work and Personal. In any organization handling HR, client, or student records under <strong>GDPR</strong> (EU
           privacy law), relying on employees or AI tools to &ldquo;just be careful&rdquo; fails under deadline pressure.
           Physical separation works because personal sessions simply cannot open the Work Tower&rsquo;s storage at all,
-          and secrets plus personally identifiable information (PII) stay out of general search indexes completely.
+          and secrets plus personally identifiable information (PII) stay out of general search indexes completely (<a href="https://lennertvhoy.github.io/layer-8-5/#lab-lease">Layer 8.5 data permissions</a>).
         </p>
         <p>
           Keep two checks at the doors: <strong>before publishing</strong>, scrub private names, internal paths, and
@@ -3602,7 +3558,7 @@ printf 'update refs/heads/integration %s %s\n' \
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 7</span>Left: keeping personal, work, and public data separated. Right: checking remote state after a crash instead of blindly retrying.</figcaption></figure>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch7">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine &rarr;</a></p><aside id="deep-ch7" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine</span></div><div class="deep-body"><p><strong>1. Domain-isolated SQLite hygiene:</strong> Keep personal and work search indexes in separate database files with owner-only filesystem permissions (<code>chmod 0600</code>, created under <code>umask 0077</code>) and open audit connections in explicit read-only URI mode (<code>file:work.db?mode=ro</code>). When scrubbing accidental sensitive entries, deleting rows is not enough if SQLite runs in <strong>WAL</strong> (Write-Ahead Log, an append-only sidecar journal file) mode: enable <code>PRAGMA secure_delete = ON</code>, run <code>VACUUM</code>, and checkpoint with <code>PRAGMA wal_checkpoint(TRUNCATE)</code> so old text cannot linger in <code>.db-wal</code> files.</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch7">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine &rarr;</a></p><aside id="deep-ch7" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">SQLite 0600 Isolation, Physical Erasure &amp; Outbox State Machine</span></div><div class="deep-body"><p><strong>1. Domain-isolated SQLite hygiene:</strong> Keep personal and work search indexes in separate database files with owner-only filesystem permissions (<code>chmod 0600</code>, created under <code>umask 0077</code>) and open audit connections in explicit read-only URI mode (<code>file:work.db?mode=ro</code>). When scrubbing accidental sensitive entries, deleting rows is not enough if SQLite runs in <strong>WAL</strong> (Write-Ahead Log, an append-only sidecar journal file) mode: enable <code>PRAGMA secure_delete = ON</code>, run <code>VACUUM</code>, and checkpoint with <code>PRAGMA wal_checkpoint(TRUNCATE)</code> so old text cannot linger in <code>.db-wal</code> files.</p>
 <p><strong>2. Crash-safe outbox schema &amp; transitions:</strong> Persist an <strong>idempotency key</strong> (a unique request token letting a receiver recognize duplicates) before any network I/O:</p>
 <pre class="deep-code">CREATE TABLE outbox (
   idempotency_key TEXT PRIMARY KEY,
@@ -3623,7 +3579,7 @@ printf 'update refs/heads/integration %s %s\n' \
 [paste untrusted input here]
 &lt;/untrusted_input&gt;</p></div><div class="prompt-item" id="p-outbox-recovery"><div class="prompt-head"><span class="p-label">Recover Crashed Outbox Entries Safely</span><button class="copy-prompt-btn" type="button" data-prompt="Inspect all rows marked NEEDS_CHECK in [outbox database or table]. Do NOT retry any send blindly. For each entry: (1) check how long ago it moved to SENDING against the remote service&#x27;s tracking-key expiry window ([key retention window, e.g., 24 hours]); (2) if still inside that window and a read-only lookup exists, query remote state and mark confirmed sends DONE or confirmed-missing sends ready for one safe retry; (3) if no read-only lookup exists, or if a 404 lookup occurred after the key window expired, leave the row paused and list the exact items for me to verify once.">Copy prompt</button></div><p class="p-when">Paste after a worker crash leaves outbound sends in NEEDS_CHECK; replace [outbox database or table] and [key retention window, e.g., 24 hours].</p><p class="prompt-text">Inspect all rows marked NEEDS_CHECK in [outbox database or table]. Do NOT retry any send blindly. For each entry: (1) check how long ago it moved to SENDING against the remote service&#x27;s tracking-key expiry window ([key retention window, e.g., 24 hours]); (2) if still inside that window and a read-only lookup exists, query remote state and mark confirmed sends DONE or confirmed-missing sends ready for one safe retry; (3) if no read-only lookup exists, or if a 404 lookup occurred after the key window expired, leave the row paused and list the exact items for me to verify once.</p></div></div></details></div>
 
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Crash-Safe Outbox</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Secret Hygiene &amp; Exports</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/">Mullvad VPN &amp; Tailscale Coexistence</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Crash-Safe Outbox</a> &middot; <a href="https://lennertvhoy.github.io/layer-8-5/#ch4">Layer 8.5 data permissions</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/">Secret Hygiene &amp; Exports</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/linux/mullvad-and-tailscale/">Mullvad VPN &amp; Tailscale Coexistence</a></p>
 
         <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 7</div><div class="pc-q"><p>An external payment or webhook API timed out right after your agent sent the request. What would actually justify retrying?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>Either a read-only lookup against the remote service confirming the action never happened, or a guaranteed active deduplication window on the receiver using the same tracking key. Without one of those two, pause and ask the human once.</p></div></details></div>
       </section>
@@ -3754,7 +3710,7 @@ printf 'update refs/heads/integration %s %s\n' \
           </p>
         </div>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch8">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants &rarr;</a></p><aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants</span></div><div class="deep-body"><p><strong>1. Dispatch priority under rolling quota constraints:</strong> Rather than guessing daily task counts, rank each approved job <code>j</code> by net human time saved per unit of constrained rolling quota, subtracting expected focus-interruption cost:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch8">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants &rarr;</a></p><aside id="deep-ch8" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Value-per-Quota Scheduling &amp; Anti-Stall Queue Invariants</span></div><div class="deep-body"><p><strong>1. Dispatch priority under rolling quota constraints:</strong> Rather than guessing daily task counts, rank each approved job <code>j</code> by net human time saved per unit of constrained rolling quota, subtracting expected focus-interruption cost:</p>
 <div class="deep-math">Score(j) = [ &Delta;T_human(j) &minus; c_interrupt(j) ] / max(&epsilon;, QuotaCost(j))</div>
 <p>Eligibility is gated by three hard invariants: the live rolling quota band (<code>&lt;70%</code> primary model, <code>70&ndash;90%</code> scripts or cheaper models, <code>&ge;90%</code> zero-token scripts only), a per-category ceiling of <code>&le;35%</code> of weekly quota so one noisy repo cannot starve others, and a 30-day age floor (<code>mtime &lt; now &minus; 30d</code>) on cleanup credit to prevent self-generated churn.</p>
 <p><strong>2. Which jobs are waiting?</strong> These SQLite queries assume that APPROVED jobs have permission but haven’t started, and that PENDING_APPROVAL jobs still need a decision. Times are in seconds since January 1, 1970, UTC. A missing time is unknown. A count of zero means that group has no waiting jobs.</p>
@@ -3775,7 +3731,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
         <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Quota Routing, Anti-Stall Metrics &amp; Hold Lines</div><div class="prompt-item" id="p-quota-band-sort"><div class="prompt-head"><span class="p-label">Sort Backlog by Human Time Saved &amp; Quota</span><button class="copy-prompt-btn" type="button" data-prompt="Read [backlog file or issue list] and sort open tasks into four buckets using our current subscription usage ([current quota %]): (1) 0-70% Healthy (primary model + independent diff review): failing releases, real bugs, deadlines, and high-payoff features; (2) 70-90% Tight (plain scripts first, then cheaper models): quick diagnostic checks, small targeted fixes, and lint or link sweeps while pausing large refactors; (3) 90%+ Hold (zero-token scripts only): backups, disk-trend checks, and quarantining clutter untouched for 30+ days; (4) Always Skip or Defer: cosmetic churn on working code, tasks that interrupt deep focus, or anything hitting the hard limits in AGENTS.md. Output a short table showing each task&#x27;s bucket, estimated human time saved, and why.">Copy prompt</button></div><p class="p-when">Paste before launching background runs to rank tasks by human time saved across quota bands; replace [backlog file or issue list] and [current quota %].</p><p class="prompt-text">Read [backlog file or issue list] and sort open tasks into four buckets using our current subscription usage ([current quota %]): (1) 0-70% Healthy (primary model + independent diff review): failing releases, real bugs, deadlines, and high-payoff features; (2) 70-90% Tight (plain scripts first, then cheaper models): quick diagnostic checks, small targeted fixes, and lint or link sweeps while pausing large refactors; (3) 90%+ Hold (zero-token scripts only): backups, disk-trend checks, and quarantining clutter untouched for 30+ days; (4) Always Skip or Defer: cosmetic churn on working code, tasks that interrupt deep focus, or anything hitting the hard limits in AGENTS.md. Output a short table showing each task&#x27;s bucket, estimated human time saved, and why.</p></div><div class="prompt-item" id="p-stall-metrics"><div class="prompt-head"><span class="p-label">Add Two Anti-Stall Queue Metrics</span><button class="copy-prompt-btn" type="button" data-prompt="Update [status script or dashboard path] reading from [job queue source] to put two metrics at the very top: (1) the age of the oldest approved job still waiting untouched, and (2) the number of verified jobs finished in the last 24 hours (counting only runs with passing checks, not queued or dry-run attempts). List requests for permission separately. Highlight wait-age in red whenever it crosses [alert threshold, e.g., 24 hours], and add a unit test proving a frozen queue triggers the red alert even when all background services are healthy.">Copy prompt</button></div><p class="p-when">Paste when building or fixing an automation status dashboard; replace [status script or dashboard path], [job queue source], and [alert threshold, e.g., 24 hours].</p><p class="prompt-text">Update [status script or dashboard path] reading from [job queue source] to put two metrics at the very top: (1) the age of the oldest approved job still waiting untouched, and (2) the number of verified jobs finished in the last 24 hours (counting only runs with passing checks, not queued or dry-run attempts). List requests for permission separately. Highlight wait-age in red whenever it crosses [alert threshold, e.g., 24 hours], and add a unit test proving a frozen queue triggers the red alert even when all background services are healthy.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More hold-line prompts (1)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-graceful-holdline-wrapup"><div class="prompt-head"><span class="p-label">Graceful Hold-Line Wrap-Up &amp; Resume</span><button class="copy-prompt-btn" type="button" data-prompt="Stop starting new tasks: our rolling quota window is at [current quota %] near the 90% hold line. Finish only the single edit already in hand (or revert partial work so the repo compiles cleanly), run [test command] once, stage and commit ONLY verified files by explicit name (never git add -A), and record completed modules plus the exact next command in [state file path] so the next session resumes without repeating finished work.">Copy prompt</button></div><p class="p-when">Paste when a rolling model quota approaches the 90% hold line mid-run so the worker stops cleanly and writes an exact resume checkpoint; replace [current quota %], [test command], and [state file path].</p><p class="prompt-text">Stop starting new tasks: our rolling quota window is at [current quota %] near the 90% hold line. Finish only the single edit already in hand (or revert partial work so the repo compiles cleanly), run [test command] once, stage and commit ONLY verified files by explicit name (never git add -A), and record completed modules plus the exact next command in [state file path] so the next session resumes without repeating finished work.</p></div></div></details></div>
 
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Queue Scheduling &amp; Anti-Stall</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Queue Scheduling &amp; Anti-Stall</a> &middot; <a href="https://lennertvhoy.github.io/layer-8-5/#lab-queue">Layer 8.5 Queue Explorer</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Agent Diagnostics</a></p>
 
         <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 8</div><div class="pc-q"><p>Your main AI subscription hits 85% of its weekly window, and three approved tasks are waiting: (a) a large multi-file refactor, (b) a plain script that checks broken links, and (c) polishing comments on working code. Which runs now, which waits, and what single number catches if an agent silently froze the queue?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>Run <strong>(b)</strong> the zero-token link-check script now. Hold <strong>(a)</strong> the large refactor until quota resets so you keep headroom below 90%. Skip or defer <strong>(c)</strong> because the review cost outweighs the payoff. To catch a silent stall, track the <strong>age of the oldest approved job still waiting untouched</strong>.</p></div></details></div>
       </section>
@@ -3783,17 +3739,26 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span>Less Scaffolding, Higher Abstraction: The Human Job at Layer 9<button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:06">&#9654; Listen &middot; 20:06</button></h2>
-        <div class="annotated" data-depth-only="overview"><div><p>Anyone who adopted AI early remembers two frustrations. First, the tools were brittle, so teams built thick layers of custom workarounds and templates around them. Second, early models needed constant <strong>conceptual handholding</strong>: slicing every task into tiny mechanical steps and micromanaging every detail.</p><p>Both are fading fast. That leaves the real human question at the heart of this guide: <strong>as AI absorbs lower-level work, what is the human actually supposed to do, how do we protect our focus, and what stays uniquely ours even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old workarounds, and smarter AI removed step-by-step handholding. Climb one rung higher, protect human focus, and own the decisions that stay human.<b class="sub-b">Start here</b>Drop one outdated AI rule or micromanagement habit this week, keep parallel AI streams to two or three, and invest that freed time in sharper judgment.</aside></div><div class="annotated" data-depth-min="practical"><div><p>If you started using coding agents early, you remember two separate frustrations. First, the tools were brittle, so we built thick scaffolding of templates, hooks, and wrapper scripts around them. Second, the models themselves were less capable, so you had to operate at a low abstraction level and do constant <strong>conceptual handholding</strong>: slicing problems into tiny mechanical steps, spelling out every intermediate link, and micromanaging how code was written.</p><p>Both are fading fast. That leaves the real question at the heart of this guide: <strong>as models climb in intelligence and absorb lower-level work, what is the human actually supposed to do, how do we keep our focus, and how do we keep contributing even further ahead?</strong></p></div><aside class="note osi-note"><b>In plain English</b>Better tools absorbed old scaffolding, and smarter models removed low-level conceptual handholding. Keep enough lower-level grounding to spot a bluff, then climb higher, protect focus, and own what stays human.<b class="sub-b">Start here</b>Delete one obsolete workaround or step-by-step prompt ritual this week, cap active parallel streams to 2–3, and spend the freed energy framing bigger problems.</aside></div>
-
-        <h3>1. Why Less Scaffolding, and Less Conceptual Handholding, Is Needed Now</h3>
-        <p>
-          Good agent governance should <em>shrink</em> over time, not harden into permanent bureaucracy. HashiCorp
-          co-founder Mitchell Hashimoto applies a ruthless deletion discipline to AI rules: every rule in your standing
-          instructions should trace back to an actual repeated failure, and anything merely aspirational gets deleted.
-          Anthropic&rsquo;s own engineering guidance draws the complementary operational line: <em>if you keep adding
-          emphasis to a written rule and the AI still misses it, move that invariant into an automated check; if you
-          have a rigid check for a mere preference, delete it and let the model decide.</em>
-        </p>
+        <h3 id="shorter-instructions">1. Which instructions could I delete?</h3>
+        <p>If an agent misses a rule, it’s tempting to add a paragraph explaining it. I wanted to know
+          what would happen if I started taking paragraphs out.</p>
+        <p>I tried shorter instructions in two templates.
+          <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a>
+          keeps software project notes in plain files.
+          <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">StudyState</a>
+          keeps track of what to study next. I left the scripts that check the work in place.</p>
+        <p>Both shorter versions scored better overall. The catch is that my scoring system rewards
+          having less to read. <strong>The scores on hidden tests stayed the same</strong> in both comparisons.
+          I had four matched pairs for the project template and two for the study template.
+          That gave me a reason to keep the shorter files. It left open whether the next task would go any better.</p>
+        <p>For the quiz in <a href="#benchmark">Chapter 4</a>, I’d keep one precise sentence about
+          repeated attempts and a test that submits the same number twice.
+          That’s the distinction I’d look for in your own instructions. What could you remove
+          without losing a decision someone will have to make again?</p>
+        <p data-depth-min="practical">I ran the comparisons in <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>,
+          a local tool that runs agents in isolated workspaces and shows their proposed edits.
+          The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a>
+          describes the tasks and how the templates were scored.</p>
         <p>
           <strong>METR</strong> (Model Evaluation &amp; Threat Research, an independent AI evaluation lab)
           measures the difficulty of software and machine-learning tasks by the time a human expert needs.
@@ -3857,8 +3822,7 @@ SELECT COUNT(*) AS verified_completions_24h
         </div>
 
         <p>
-          Notice what <strong>did not</strong> go away, even with far stronger models. Everything outside these five
-          habits is temporary scaffolding you should periodically test and delete:
+          These are the five habits I still rely on.
         </p>
         <ol>
           <li><strong>Human clarity of intent, taste, and non-goals:</strong> stronger models still cannot guess trade-offs you have not decided.</li>
@@ -4309,7 +4273,7 @@ SELECT COUNT(*) AS verified_completions_24h
           </li>
         </ol>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="#deep-ch9">Primary Empirical Sources &amp; Research Citations &rarr;</a></p><aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch9">Primary Empirical Sources &amp; Research Citations &rarr;</a></p><aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
 <ul class="deep-cite-list">
   <li><strong>Bainbridge, L. (1983):</strong> &ldquo;Ironies of Automation,&rdquo; <em>Automatica</em>, 19(6), 775&ndash;779. Classic human-factors analysis showing how automating routine work leaves operators with high-stakes abnormal cases while eroding manual practice.</li>
   <li><strong>METR (2025&ndash;2026):</strong> <em>Measuring AI Ability to Complete Long Tasks</em> (Model Evaluation &amp; Threat Research). Longitudinal software and machine-learning task horizon at 50% autonomous completion reliability (~4 min on early GPT-4 in 2023 to ~12&ndash;14.5 hours on frontier 2026 models).</li>
@@ -4325,7 +4289,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
         <div class="prompt-box"><div class="prompt-kicker label">Prompts You Can Copy · Cutting Scaffolding, Clarifying Intent &amp; Connecting Streams</div><div class="prompt-item" id="p-scaffolding-diet"><div class="prompt-head"><span class="p-label">Cut Outdated Agent Scaffolding</span><button class="copy-prompt-btn" type="button" data-prompt="Audit [repo path] for outdated agent scaffolding, wrapper scripts, bloated instructions, or low-level conceptual handholding (such as redundant step-by-step Chain-of-Thought lectures, persona boilerplate, or custom scripts that [your current coding CLI] now handles natively via AGENTS.md, native subagents, built-in Git worktrees, or standard search). Split every governance file or script into two lists: (1) Durable core to keep (real tests, linters, six hard limits, concise AGENTS.md/PROJECT.md), and (2) Obsolete ceremony to simplify or delete. Show the exact cleanup plan and lines saved before deleting anything.">Copy prompt</button></div><p class="p-when">Paste quarterly (or in any older repo) to remove heavy agent workarounds and low-level prompt rituals your current tools no longer need; replace [repo path] and [your current coding CLI].</p><p class="prompt-text">Audit [repo path] for outdated agent scaffolding, wrapper scripts, bloated instructions, or low-level conceptual handholding (such as redundant step-by-step Chain-of-Thought lectures, persona boilerplate, or custom scripts that [your current coding CLI] now handles natively via AGENTS.md, native subagents, built-in Git worktrees, or standard search). Split every governance file or script into two lists: (1) Durable core to keep (real tests, linters, six hard limits, concise AGENTS.md/PROJECT.md), and (2) Obsolete ceremony to simplify or delete. Show the exact cleanup plan and lines saved before deleting anything.</p></div><div class="prompt-item" id="p-draft-to-clarity"><div class="prompt-head"><span class="p-label">Fast Rough Draft to Clarify Intent</span><button class="copy-prompt-btn" type="button" data-prompt="Do not over-engineer or polish yet. Build the smallest concrete, working rough draft of [rough idea] in [output path] under these constraints: [constraints]. Make sensible boring defaults for anything unspecified, list the 3 to 5 judgment calls you had to guess on, and show me the live result so I can react, cut what feels wrong, and lock in what I actually want in pass two.">Copy prompt</button></div><p class="p-when">Paste when you have a rough idea and want to see something concrete quickly so you can react and discover what you really want; replace [rough idea], [constraints], and [output path].</p><p class="prompt-text">Do not over-engineer or polish yet. Build the smallest concrete, working rough draft of [rough idea] in [output path] under these constraints: [constraints]. Make sensible boring defaults for anything unspecified, list the 3 to 5 judgment calls you had to guess on, and show me the live result so I can react, cut what feels wrong, and lock in what I actually want in pass two.</p></div><details class="prompt-drawer"><summary><span class="prompt-drawer-label">More cross-stream prompts (1)</span></summary><div class="prompt-drawer-body"><div class="prompt-item" id="p-connect-streams"><div class="prompt-head"><span class="p-label">Cross-Stream Synthesis &amp; Handoff Check</span><button class="copy-prompt-btn" type="button" data-prompt="Act as a read-only cross-stream coordinator. Compare these active streams: Stream A ([stream A summary or branch]), Stream B ([stream B summary or branch]), and [optional stream C]. Report in under 25 lines: (1) any hidden interface, data-format, or naming contradiction between them, (2) any reusable helper or insight from one stream that simplifies another, (3) the cleanest merge and handoff order so I can review one coherent diff at a time, and (4) the single combined verification command to run after convergence.">Copy prompt</button></div><p class="p-when">Paste in a coordinator session when running 2 to 3 parallel branches or related repos to spot hidden overlaps before merging; replace [stream A summary or branch], [stream B summary or branch], and [optional stream C].</p><p class="prompt-text">Act as a read-only cross-stream coordinator. Compare these active streams: Stream A ([stream A summary or branch]), Stream B ([stream B summary or branch]), and [optional stream C]. Report in under 25 lines: (1) any hidden interface, data-format, or naming contradiction between them, (2) any reusable helper or insight from one stream that simplifies another, (3) the cleanest merge and handoff order so I can review one coherent diff at a time, and (4) the single combined verification command to run after convergence.</p></div></div></details></div>
 
-        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">Turtles All the Way Down</a> &middot; <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Local Agent (Field Notes)</a></p>
+        <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5 permissions and checks</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">Turtles All the Way Down</a> &middot; <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Local Agent (Field Notes)</a></p>
 
         <div class="pause-check-card" data-depth-min="practical"><div class="pc-kicker label">Pause &amp; Check &middot; Chapter 9</div><div class="pc-q"><p>Your machine and quota can easily run six parallel coding agents at once, and your backlog has six independent tasks. Why is launching all six right now usually a mistake, even with stronger models?</p></div><p class="pc-nudge"><em>Make your prediction before revealing the answer.</em></p><details class="pc-details"><summary><span class="screen-only">Reveal the answer</span><span class="print-only">Worked answer</span></summary><div class="pc-a"><p>Because your <strong>conscious human review bandwidth (~10 bits/s)</strong> is the bottleneck, not compute. Six branches finishing together create a verification crunch that shatters working memory and turns you into a rubber stamp (a moral crumple zone accruing cognitive debt). Running 2&ndash;3 well-scoped streams you can inspect visually and genuinely verify beats six half-reviewed ones.</p></div></details></div>
       </section>
@@ -4348,7 +4312,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
         <div class="depth-nudge" data-depth-only="overview">
           <p><strong>Want the hands-on engineering edition too?</strong> The full 30-minute five-step coding walkthrough, starter files, daily engineering tables, and 7 Under the Hood technical panels are one click away.</p>
-          <button class="linkbtn primary" type="button" data-set-depth="practical">Open Practical View</button>
+          <a class="linkbtn primary" href="./?depth=practical#ch10">Open the coding exercise</a>
         </div>
 
         <ol class="exercise-list" data-depth-min="practical">
@@ -4451,6 +4415,11 @@ next: "Run blind diff review in a fresh session"</pre>
 
       <div class="callout">
         <div class="kicker label">Where to read next</div>
-        <p>For the human-judgment and teaching side of proactive AI, read <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/"><strong>Conscious Delegation</strong></a> and the <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/"><strong>Classroom AI Toolkit</strong></a>. For why capable local hardware makes verified defensive automation unavoidable, read the <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/"><strong>Tor-Routed Local Agent</strong></a> write-up in <a href="https://lennertvhoy.github.io/field-notes/"><strong>Field Notes</strong></a>. You can also browse standalone workflows and interactive labs in <a href="https://lennertvhoy.github.io/Lenny_Guides/"><strong>Lenny Guides</strong></a> or see all public projects on <a href="https://lennertvhoy.github.io/"><strong>lennertvhoy.github.io</strong></a>.</p>
+        <ul>
+          <li><a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the full benchmark</a> for the tasks, the models and what the hidden checks measured.</li>
+          <li><a href="https://lennertvhoy.github.io/layer-8-5/">Try the Layer 8.5 exercises</a> to see what software can enforce when an agent forgets a rule.</li>
+          <li><a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> asks which decisions to keep for yourself. The <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit</a> takes that question into a lesson.</li>
+          <li><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">What could a local agent reach?</a> Follow a network experiment in <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>.</li>
+        </ul>
       </div>
     </article></main></body></html>

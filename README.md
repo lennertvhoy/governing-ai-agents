@@ -5,6 +5,7 @@ Practical notes on sharing project memory across tools, checking the work of cod
 I supplied the logs, notes, quotes and rough order. AI agents assembled the text.
 
 - [Read the guide](https://lennertvhoy.github.io/governing-ai-agents/) in Overview, [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep).
+- [Why 36 of 138 cloud runs failed hidden checks](https://lennertvhoy.github.io/governing-ai-agents/#benchmark) and [what happened with shorter instructions](https://lennertvhoy.github.io/governing-ai-agents/#shorter-instructions). These examples were added after the recording. [Read the full benchmark](https://lennertvhoy.github.io/field-notes/harness-benchmark/).
 - [Full Overview](https://lennertvhoy.github.io/governing-ai-agents/essay.html) · [Overview PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf) · [Short edition](https://lennertvhoy.github.io/governing-ai-agents/short.html) · [Short PDF](https://lennertvhoy.github.io/governing-ai-agents/short.pdf).
 - **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.3 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (27:56, 19.2 MiB, 10 embedded chapters with a full transcript on the web page)
