@@ -1,11 +1,15 @@
 # Governing AI Agents
 
-Practical notes on sharing project memory across tools, checking the work of coding agents and keeping control of what they can do. You can read the guide without an account. Some developer examples use Git or Linux.
+An AI agent is a program that uses artificial intelligence to choose its next action. To govern it, decide what it may do on its own, when it must ask permission and how you’ll check the result yourself.
+
+To fix a bug, let the agent edit files and run tests in a copy of your program. You decide whether to release the fix. Run the copy with the input that broke the original. Do you get the result you expected?
+
+This guide shows how to share project notes across tools, set permissions and check an agent’s work. Reading requires no account or installation. Some coding examples use Git for version control or run on Linux.
 
 I supplied the logs, notes, quotes and rough order. AI agents assembled the text.
 
 - [Read the guide](https://lennertvhoy.github.io/governing-ai-agents/) in Overview, [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep).
-- [Why 36 of 138 cloud runs failed hidden checks](https://lennertvhoy.github.io/governing-ai-agents/#benchmark) and [what happened with shorter instructions](https://lennertvhoy.github.io/governing-ai-agents/#shorter-instructions). These written examples supplement the recording. [Read the full benchmark](https://lennertvhoy.github.io/field-notes/harness-benchmark/).
+- [Why 36 of 138 cloud runs failed hidden checks](https://lennertvhoy.github.io/governing-ai-agents/#benchmark) and [what happened with shorter instructions](https://lennertvhoy.github.io/governing-ai-agents/#shorter-instructions). Both examples are in the written guide. The recording is optional. [Read the full benchmark](https://lennertvhoy.github.io/field-notes/harness-benchmark/).
 - [Full Overview](https://lennertvhoy.github.io/governing-ai-agents/essay.html) · [Overview PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf) · [Short edition](https://lennertvhoy.github.io/governing-ai-agents/short.html) · [Short PDF](https://lennertvhoy.github.io/governing-ai-agents/short.pdf).
 - **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.3 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
 - **Spoken audio guide:** [governing-ai-agents-audio-guide.mp3](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-audio-guide.mp3) (27:56, 19.2 MiB, 10 embedded chapters with a full transcript on the web page)
@@ -13,7 +17,7 @@ I supplied the logs, notes, quotes and rough order. AI agents assembled the text
 
 ## Chapters
 
-- [Before the Techniques: Working at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
+- [Who decides what the agent can do?](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
 - [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
 - [2. Why Long Chats Forget, and How to Share Memory](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`2:17`)
 - [3. Why Short Prompts Work Once Files Carry the Weight](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`5:32`)
