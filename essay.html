@@ -2175,7 +2175,7 @@ dialog.fig-spotlight::backdrop {
         <div class="annotated" data-depth-only="overview"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210, roughly <strong>four times the reading for twice the work</strong>. Even when providers discount repeated text on the bill, old dead ends and discarded ideas still clutter the model&rsquo;s attention.</p></div><aside class="note osi-note"><b>In plain English</b>A long chat can bury an instruction or lose it in a summary. Keep lasting truth in short shared documents and start fresh sessions often.<b class="sub-b">Start here</b>Before starting a long AI thread, write a one-page brief of the goal and hard rules so you can reset cleanly anytime.</aside></div><div class="annotated" data-depth-min="practical"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>A chat can keep repeating old text or lose a decision in a summary. Keep durable project truth in small plain files instead of long chat threads.<b class="sub-b">Start here</b>Start light with AGENTS.md and PROJECT.md; add STATE.yaml and LOG.md once work spans multiple sessions.</aside></div>
 
         <p data-depth-only="overview">
-          In one real session on my desk, a 623-turn marathon chat re-read <strong>153.1 million input tokens</strong>
+          In one real session on my desk, a 623-turn chat processed <strong>153.1 million input tokens</strong>
           (the text chunks AI models bill and read by), roughly 408 units read for every 1 unit written. In another
           incident, launching 11 parallel AI helpers on an expensive model drained a five-hour usage budget from 11% to
           89% in 70 minutes. A fresh chat with a short handoff every 100 to 120 turns can reduce repeat reading.
@@ -2264,10 +2264,10 @@ dialog.fig-spotlight::backdrop {
     <line x1="566" y1="65" x2="736" y2="65" stroke="#E2E8F0"/>
     <text x="566" y="79">Start each session with an 800-token brief.</text>
     <text x="566" y="91">Add 785 tokens per turn. Read the brief</text>
-    <text x="566" y="103">and every block added so far each time.</text>
+    <text x="566" y="103">and all blocks, including the newest one.</text>
     <text x="566" y="119" font-weight="700" fill="#B91C1C">One session · n turns</text>
     <text x="566" y="132" font-family="monospace">C(n) = 800n + 785n(n + 1)/2</text>
-    <text x="566" y="144">10 turns read 55 blocks. 20 read 210.</text>
+    <text x="566" y="144">10 turns read 55 blocks, 45 of them repeats.</text>
     <text x="566" y="156">C(623) ≈ 153.1M by design.</text>
     <text x="566" y="174" font-weight="700" fill="#0F766E">Fresh session every 120 turns</text>
     <text x="566" y="187" font-family="monospace">5 × C(120) + C(23) ≈ 29.2M</text>
@@ -2282,12 +2282,13 @@ dialog.fig-spotlight::backdrop {
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 1</span>The log recorded 153.1 million input tokens in 623 turns. Both curves are calculated. Restarting every 120 turns gives 29.2 million in this model. Nobody repeated the job to measure a saving.</figcaption></figure>
 
-        <h3>Plain Files That Scale With the Project (Not Heavy Ceremony)</h3>
-        <p data-depth-only="overview">
-          Organizations make two opposite mistakes with institutional memory. Some leave critical decisions trapped
-          inside private chat threads that vanish the moment someone switches tools. Others drown a simple project in
-          bureaucracy. My own early workflow template ballooned to 546 files and roughly doubled administrative
-          overhead while real work still broke, so we deleted <strong>470 of those files</strong> down to a lean core.
+        <h3>What belongs in the project folder?</h3>
+        <p>
+          My early project template grew to 546 files across several configurations.
+          I still had to tell agents which files to read first. We cut <strong>470 files</strong>.
+          <span data-depth-min="practical">You can see the current layout in
+          <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>,
+          a template for sharing project notes and checks between sessions.</span>
         </p>
         <p data-depth-only="overview">
           Most projects need only two tiny living documents: one short <strong>goal sheet</strong> (what we are
@@ -2298,13 +2299,6 @@ dialog.fig-spotlight::backdrop {
           what is actually authorized, and open a clean session.
         </p>
         <div data-depth-min="practical">
-        <p>
-          Do not leave your project&rsquo;s memory trapped inside one vendor&rsquo;s chat history, and do not bury a
-          small repo in bureaucracy either. Earlier iterations of my own workflow template
-          (<a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a>) ballooned to 546
-          files across multiple profiles and added 1.7&times; to 2.4&times; bookkeeping overhead while real user journeys
-          still broke. We cut <strong>470 of those files</strong> down to a minimal core.
-        </p>
         <p>
           For a small repository, two tiny files usually do the job: <code>AGENTS.md</code> for your rules and exact
           test commands, and <code>PROJECT.md</code> for the goal and what is out of scope. Modern coding CLIs
@@ -2368,10 +2362,12 @@ dialog.fig-spotlight::backdrop {
         </div>
         </div>
 
-        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch2">Quadratic Context Growth, Prompt Caching &amp; Compaction Math &rarr;</a></p><aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>If a session starts with a system and file prefix of <code>S</code> tokens and grows by an average of <code>&Delta;</code> tokens on every turn, cumulative input tokens across <code>T</code> turns follow the triangular sum (quadratic growth, written <code>O(T&sup2;)</code>, meaning doubling turns roughly quadruples total input volume):</p>
-<div class="deep-math">Total_Input(T) = T &middot; S + [T &middot; (T &minus; 1) / 2] &middot; &Delta; = O(T&sup2;)</div>
+        <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch2">Quadratic Context Growth, Prompt Caching &amp; Compaction Math &rarr;</a></p><aside id="deep-ch2" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Quadratic Context Growth, Prompt Caching &amp; Compaction Math"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Quadratic Context Growth, Prompt Caching &amp; Compaction Math</span></div><div class="deep-body"><p>Suppose every turn adds a block of <code>&Delta;</code> tokens. Each time, the model reads the same opening brief of <code>S</code> tokens, all earlier blocks and the new block. Figure 1 counts all three. Over <code>T</code> turns, the total input is:</p>
+<div class="deep-math">T &middot; S + &Delta; &middot; T(T + 1) / 2</div>
+<p>To count only the history read again, leave out the brief and the new block on each turn.</p>
 <ul>
-  <li><strong>Why turn 600 hurts 36&times; more than turn 100:</strong> Ignoring the fixed prefix, 100 turns re-read <code>4,950 &middot; &Delta;</code> historical tokens; 600 turns re-read <code>179,700 &middot; &Delta;</code>. Resetting every 100 turns with a 6 KB handoff replaces one quadratic curve with six flat segments, matching the observed 623-turn / 153.1M-token session (408 input tokens per output token).</li>
+  <li><strong>One turn.</strong> Turn 100 reads 99 earlier blocks. Turn 600 reads 599. That’s about <strong>6.05 times</strong> as much history on that turn.</li>
+  <li><strong>The whole conversation.</strong> Add the earlier blocks across turns and you get <code>T(T &minus; 1) / 2</code>. The first 100 turns reread 4,950 blocks in total. The first 600 reread 179,700, about <strong>36.3 times</strong> as many. These are counts of repeated input, before any discounts.</li>
   <li><strong>Prefix KV-cache physics:</strong> Modern inference servers reuse a <strong>KV-cache</strong> (key-value cache, stored attention states from prior tokens) to discount unchanged leading tokens by 75% to 90%. That discount depends strictly on an identical byte prefix: editing a timestamp, system rule, or tool definition near the top invalidates the entire cached suffix, and even a 100% cache hit does not prevent attention dilution from stale turns in the middle of the context.</li>
   <li><strong>Automating post-compaction rule reload (and SQLite erasure):</strong> In CLIs that support event hooks (such as Claude Code&rsquo;s <code>settings.json</code> <code>SessionStart</code> hook filtered on <code>"compact"</code>), you can run a command that prints your short rules file (under 6 KB) to standard output so the CLI reloads it automatically after compaction:
 <pre class="deep-code">// Example ~/.claude/settings.json snippet
@@ -3794,7 +3790,7 @@ SELECT COUNT(*) AS verified_completions_24h
               </tr>
               <tr>
                 <td><strong>Constant session drift &amp; lost rules</strong></td>
-                <td>Huge multi-file repo templates (546 files across profiles), manual read-order lists, and bookkeeping ceremonies that added 1.7&times;&ndash;2.4&times; overhead.</td>
+                <td>Long lists telling agents which files to read first and several places to record the same decision.</td>
                 <td>We trimmed 470 files away. Modern CLIs auto-load <code>AGENTS.md</code> on startup; small repos start with <code>AGENTS.md</code> and runnable tests.</td>
               </tr>
               <tr>
