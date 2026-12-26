@@ -2773,7 +2773,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
           <p>Should one quiz result count twice if you submit it again? In one of my tests,
             the software had to see at least two attempts before it could mark a topic as mastered.
             The example I gave the agents used two different attempts. All 18 solutions that passed the visible tests handled that example.</p>
-          <p>Before reading on, write down every response you’d accept if the same attempt arrives twice. What should the mastery total show? Now imagine two different answers sharing a question number in an export. How many rows should survive?</p>
+          <p>Before reading on, write down every response you’d accept if the same attempt arrives twice. What should the mastery total show? Now suppose two distinct orders share a customer number. How many rows should the export keep?</p>
           <p>Then I tried reusing an attempt number. <strong>15 of the 18 solutions</strong> failed the
             <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/28d9485d846a0884360c83f7ae3cda96c4a34004/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L297-L301">hidden check</a>
             that required them to reject the duplicate. I went back to the prompts. I hadn’t told the agents
@@ -2790,14 +2790,17 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
             They can’t predict how often an agent will get your project wrong.</p>
         </div>
 
-        <div class="callout">
+        <div class="callout" id="quiz-lab">
           <div class="c-title">Try a second example</div>
-          <p id="quiz-lab">Two answers share a question number. Both must survive export in order.
-            Would a test that uses just one row catch a program that drops the second?
-            In the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">missing row lab</a>,
-            the score counts how many of eight deliberate faults the tests catch. Testing this way is called
-            <strong>mutation testing</strong>. Switch from Partial Suite (3/8) to Naive Green CI (0/8),
-            the basic continuous integration check. Run it, then enable only check 7. Can you find both answers in order?</p>
+          <p>Count a repeated quiz attempt once. Keep both orders from customer 7 in their original sequence.
+            Would a test with one order catch a program that keeps only the last order per customer?</p>
+          <p>In the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">missing row lab</a>,
+            <strong>mutation testing</strong> means planting a fault in each copy of the program.
+            The score counts how many of eight faults the tests catch.</p>
+          <p>Switch from Partial Suite (3/8) to Naive Green CI (0/8), the basic continuous integration test.
+            Add only <strong>check #7</strong> to compare both rows in order. Look for <strong>1/8</strong> under
+            <strong>Faults caught</strong>. The message confirms that #7 caught the missing first order.
+            Faulty copy M7 overwrote <code>7,a</code> with <code>7,b</code>. Seven other faults go undetected.</p>
           <p class="screen-only">For the maths behind a second check, explore
             <a href="#deep-ch4">why two reviewers can miss the same bug</a> in Deep Dive.</p>
           <p>Keep one awkward case out of the examples you give the agent. Write down what should happen
