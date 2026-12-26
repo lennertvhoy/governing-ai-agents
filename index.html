@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-uSkRICMbuab5YMQkjImkyqve4RreHg/s8I9FP6oin9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-QP/B8YAhqhNrh9R7Mx2olULci13GRf32tQyZ0mNk8yA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -1054,6 +1054,11 @@ table.field-table {
   padding: 0.38rem 0.75rem; min-height: 2rem; border: 1px solid var(--rule); border-radius: 3px;
   background: var(--paper); color: var(--ink); cursor: pointer;
 }
+/* Reserve space for both the original label and the copy result. */
+.copy-prompt-btn { justify-content: center; flex-shrink: 0; min-width: calc(6ch + 1.5rem + 0.5em + 2px); }
+.prompt-head .copy-prompt-btn { min-width: calc(11ch + 1.5rem + 0.85em + 2px); }
+.copy-prompt-btn[data-copied] { color: var(--foam); border-color: var(--foam); }
+#copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .copy-prompt-btn:hover { border-color: var(--foam); color: var(--foam); background: var(--foam-soft); }
 .prompt-text { margin: 0 !important; font-family: var(--mono); font-size: 0.83rem; line-height: 1.52; color: var(--ink); white-space: pre-wrap; overflow-wrap: break-word; }
 
@@ -4880,6 +4885,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   </div>
 </div>
 
+<div id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
 <script>
@@ -5125,7 +5131,11 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       return base;
     }
   }
-  function copyText(text, okMsg) {
+  function copyText(text, okMsg, onCopied) {
+    function success() {
+      if (onCopied) onCopied(okMsg);
+      else showToast(okMsg);
+    }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -5137,10 +5147,11 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      showToast(ok ? okMsg : 'Could not copy');
+      if (ok) success();
+      else showToast('Could not copy');
     }
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+      navigator.clipboard.writeText(text).then(success, fallback);
     } else {
       fallback();
     }
@@ -5155,8 +5166,21 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     });
   });
   document.querySelectorAll('.copy-prompt-btn').forEach(function (btn) {
+    var label = btn.textContent;
+    var reset;
+    var status = document.getElementById('copy-status');
     btn.addEventListener('click', function () {
-      copyText(btn.getAttribute('data-prompt') || '', 'Prompt copied');
+      status.textContent = '';
+      copyText(btn.getAttribute('data-prompt') || '', 'Prompt copied', function (msg) {
+        clearTimeout(reset);
+        btn.textContent = 'Copied';
+        btn.setAttribute('data-copied', '');
+        status.textContent = msg;
+        reset = setTimeout(function () {
+          btn.textContent = label;
+          btn.removeAttribute('data-copied');
+        }, 2200);
+      });
     });
   });
   var studyBtn = document.getElementById('copy-studystate-btn');
