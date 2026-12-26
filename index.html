@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-M6XkE2AVM+ePgbqbT7LRgl2H9wScv2Y3yZkFT8chTRU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-N2BAhXZNqv/eNs27l5VlNOdN9qPFUfQVgAjmIMsqxaI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -446,7 +446,7 @@ h1 { margin: 0.45rem 0 0; font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.2rem); li
 }
 .colophon-card p { margin: 0; }
 .colophon-card p + .c-title { margin-top: 1em; }
-#benchmark, #shorter-instructions, #writing-correction, #queue-example, #voice-and-gestures { scroll-margin-top: 5rem; }
+#quiz-lab, #benchmark, #shorter-instructions, #writing-correction, #queue-example, #voice-and-gestures { scroll-margin-top: 5rem; }
 @media print { #writing-correction { break-inside: avoid; } }
 .studystate-bar {
   margin: 1.2rem 0 1.4rem;
@@ -1446,449 +1446,135 @@ dialog.fig-spotlight::backdrop {
   .plib-group { margin: 0.8rem 0; }
   .plib-row { padding: 0.48rem 0.8rem; }
 }
-.lvh-eco-bar, .lvh-eco-footer {
-  --lvh-bg: #e6dfd5;
-  --lvh-surface: #fffdf8;
-  --lvh-surface-hover: #eee8df;
-  --lvh-ink: #252433;
-  --lvh-muted: #45475a;
-  --lvh-border: #d8d0c6;
-  --lvh-accent: #762f44;
-  --lvh-accent-ink: #fffdf8;
-  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lvh-eco-bar,
-  :root:not([data-theme="light"]) .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
+
+@media print { .site-head {display:none} }
+@media screen {
+  :root { --paper:#fcf9f3; --panel:#f6f1e9; --ink:#24232e; --muted:#595660; --rule:#dbd4cc;
+    --accent:#942e50; --accent-hover:#74243f; --accent-soft:#962e5010; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
+  :root[data-theme="dark"] { --paper:#141c2c; --panel:#1b263b; --ink:#f6f0eb; --muted:#c0c6d3; --rule:#37445a;
+    --accent:#f4a1b5; --accent-hover:#ffcad8; --accent-soft:#f4a1b513; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) { --paper:#141c2c; --panel:#1b263b; --ink:#f6f0eb; --muted:#c0c6d3; --rule:#37445a;
+      --accent:#f4a1b5; --accent-hover:#ffcad8; --accent-soft:#f4a1b513; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
+  }
+  .edition-links {display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:1rem}
+  .edition-links a {color:var(--accent)}
+  .site-head {box-sizing:border-box; margin:auto; max-width:61.5rem; padding:0 clamp(1.125rem,4vw,2rem);
+    display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:0 2.2rem;
+    font:500 1.05rem/1.35 "Source Serif 4",Georgia,serif}
+  .site-head a {text-decoration:none; color:var(--ink); padding:1.35rem 0}
+  .site-head .site-author {font-weight:680; letter-spacing:-.02em; font-size:1.2rem}
+  .site-head nav {display:flex; gap:2rem}
+  .site-head a[aria-current],.site-head a:hover,.site-head button:hover {color:var(--accent); text-decoration:underline; text-underline-offset:.36em}
+  .site-head button {justify-self:end; background:none; border:0; color:var(--muted); font:inherit; font-size:.92rem; padding:.75rem 0; cursor:pointer}
+  .site-head button::before {content:""; display:inline-block; width:.72em; height:.72em; vertical-align:-.025em; border-radius:50%; margin-right:.44em; border:1px solid currentColor; background:linear-gradient(90deg,currentColor 50%,transparent 50%); box-sizing:border-box}
+  @media (max-width:45rem) {
+    .site-head {grid-template-columns:1fr auto; gap:0}
+    .site-head .site-author {padding:.95rem 0 .45rem; font-size:1.08rem}
+    .site-head button {padding:.95rem 0 .45rem}
+    .site-head nav {grid-row:2; grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:0; text-align:center; font-size:1rem}
+    .site-head nav a {padding:.65rem 0 .9rem}
   }
 }
-[data-theme="dark"] .lvh-eco-bar,
-[data-theme="dark"] .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
-}
-.lvh-eco-bar {
-  position: relative;
-  z-index: 60;
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-bottom: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.35;
-  -webkit-font-smoothing: antialiased;
-}
-.lvh-eco-bar *, .lvh-eco-footer * {
-  box-sizing: border-box;
-}
-.lvh-eco-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 6px 16px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: relative;
-}
-.lvh-eco-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  flex-shrink: 0;
-}
-.lvh-eco-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--lvh-ink);
-  text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 3px 6px 3px 3px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.lvh-eco-home:hover, .lvh-eco-home:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-accent);
-}
-.lvh-eco-home.is-active {
-  color: var(--lvh-accent);
-}
-.lvh-eco-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  flex-shrink: 0;
-}
-.lvh-eco-home-short { display: none; }
-.lvh-eco-sep {
-  display: none;
-  color: var(--lvh-muted);
-  opacity: 0.65;
-}
-.lvh-eco-crumb {
-  display: none;
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
-}
-.lvh-eco-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: 1 1 auto;
-  justify-content: center;
-  min-width: 0;
-}
-.lvh-eco-links li {
-  margin: 0;
-  padding: 0;
-}
-.lvh-eco-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 9px;
-  border-radius: 6px;
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-.lvh-eco-link:hover, .lvh-eco-link:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-ink);
-}
-.lvh-eco-link.is-active {
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-  font-weight: 700;
-}
-.lvh-eco-menu {
-  position: relative;
-  flex-shrink: 0;
-}
-.lvh-eco-trigger {
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-}
-.lvh-eco-trigger::-webkit-details-marker { display: none; }
-.lvh-eco-trigger:hover, .lvh-eco-trigger:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-menu[open] .lvh-eco-trigger {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-}
-.lvh-eco-caret {
-  font-size: 10px;
-  transition: transform 140ms ease;
-}
-.lvh-eco-menu[open] .lvh-eco-caret {
-  transform: rotate(180deg);
-}
-.lvh-eco-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: min(640px, calc(100vw - 24px));
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  border: 1px solid var(--lvh-border);
-  border-radius: 10px;
-  box-shadow: var(--lvh-shadow);
-  padding: 14px;
-  z-index: 999;
-  text-align: left;
-}
-.lvh-eco-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--lvh-border);
-}
-.lvh-eco-panel-title {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--lvh-muted);
-}
-.lvh-eco-panel-home {
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.lvh-eco-panel-home:hover, .lvh-eco-panel-home:focus-visible {
-  text-decoration: underline;
-}
-.lvh-eco-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.lvh-eco-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 9px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  text-decoration: none;
-  transition: border-color 120ms ease, background-color 120ms ease;
-}
-.lvh-eco-card:hover, .lvh-eco-card:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-card.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lvh-eco-card-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-}
-.lvh-eco-card.is-active .lvh-eco-card-title {
-  color: var(--lvh-accent);
-}
-.lvh-eco-meta {
-  font-size: 11px;
-  color: var(--lvh-muted);
-  white-space: nowrap;
-}
-.lvh-eco-here {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  white-space: nowrap;
-}
-.lvh-eco-card-desc {
-  font-size: 12px;
-  color: var(--lvh-muted);
-  line-height: 1.4;
-}
-.lvh-eco-shortcuts {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--lvh-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-size: 12px;
-}
-.lvh-eco-shortcuts-label {
-  color: var(--lvh-muted);
-  font-weight: 600;
-}
-.lvh-eco-shortcut {
-  display: inline-flex;
-  align-items: center;
-  color: var(--lvh-ink);
-  text-decoration: none;
-  padding: 0.3rem 0.65rem;
-  border-radius: 5px;
-  background: var(--lvh-bg);
-  border: 1px solid var(--lvh-border);
-}
-.lvh-eco-shortcut:hover, .lvh-eco-shortcut:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-bar :focus-visible, .lvh-eco-footer :focus-visible {
-  outline: 2px solid var(--lvh-accent);
-  outline-offset: 2px;
-}
 
-/* Footer cross-site directory */
-.lvh-eco-footer {
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-top: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.45;
-  padding: 24px 16px;
-}
-.lvh-eco-footer-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-.lvh-eco-footer-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 14px;
-}
-.lvh-eco-footer-brand {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--lvh-ink);
-  text-decoration: none;
-}
-.lvh-eco-footer-brand:hover { color: var(--lvh-accent); }
-.lvh-eco-footer-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12.5px;
-}
-.lvh-eco-footer-quick a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.4rem;
-  border-radius: 5px;
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-}
-.lvh-eco-footer-quick a:hover {
-  color: var(--lvh-accent);
-  text-decoration: underline;
-}
-.lvh-eco-footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-}
-.lvh-eco-fitem {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 9px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  text-decoration: none;
-}
-.lvh-eco-fitem:hover, .lvh-eco-fitem:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-fitem.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-ftitle {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.lvh-eco-fitem.is-active .lvh-eco-ftitle {
-  color: var(--lvh-accent);
-}
-.lvh-eco-fhere {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-}
-.lvh-eco-fdesc {
-  font-size: 11.5px;
-  color: var(--lvh-muted);
-  line-height: 1.38;
-}
+@media screen {
+  .progress > div {background:var(--accent)}
+  .hero::before {display:none}
+  .masthead {max-width:none; border-top:1px solid var(--rule); padding:clamp(1.7rem,5vw,3.8rem) 0 2rem}
+  .masthead h1 {font-size:clamp(2rem,8vw,4.35rem); font-weight:650; letter-spacing:-.042em; margin:.6rem 0 1.25rem}
+  .hero-sub {margin:0; font-size:clamp(1.2rem,2vw,1.52rem); line-height:1.41}
+  .payoff {color:var(--ink); font-size:1.1rem}
+  .scope-line {font-size:.94rem}
+  .hero-paths {align-items:center; gap:.3rem 1.15rem; margin:1.25rem 0 .5rem; font-size:1rem}
+  .hero-paths a,.editions a,.editions button,.site-foot a {color:var(--accent); text-underline-offset:.2em}
+  .hero-paths a {padding:.45rem 0}
+  .hero-paths .start {font-weight:680}
+  .hero-paths a:hover,.editions a:hover {text-decoration-thickness:2px}
+  .editions {font-size:.95rem; line-height:1.6; margin:1rem 0 0}
+  .editions summary {cursor:pointer; color:var(--muted)}
+  .editions a,.editions button {display:inline-block; margin:.4rem 1rem 0 0}
+  .editions button {background:none; border:none; font:inherit; padding:0; cursor:pointer; text-decoration:underline}
+  .guide-layout {display:grid; grid-template-columns:minmax(0,39rem) minmax(0,1fr); gap:clamp(2rem,5vw,4.5rem)}
+  .depth-bar {padding:.2rem 0; margin:0; border:0; background:none}
+  .depth-ladder {display:grid; grid-template-columns:1fr; gap:.1rem; margin:.45rem 0 .65rem}
+  .depth-tier,.depth-tier:hover,.depth-tier[aria-checked="true"],.depth-tier[aria-checked="true"]:hover {
+    flex-direction:row; justify-content:space-between; align-items:center; border:0; box-shadow:none; border-radius:0;
+    background:transparent; padding:.3rem 0; color:var(--muted); font:500 1.03rem var(--serif)
+  }
+  .depth-tier[aria-checked="true"],.depth-tier:hover {color:var(--accent); text-decoration:underline; text-underline-offset:.3rem}
+  .depth-tier[aria-checked="true"] {font-weight:680}
+  .depth-tier small {font:400 .72rem var(--mono); white-space:nowrap; color:var(--muted)}
+  .depth-hint {font-size:.95rem; min-height:4.2em}
+  .depth-bar .quick {margin:.7rem 0 0; font-size:.94rem; line-height:1.45}
+  .depth-bar .quick a,.case-links a {color:var(--accent)}
+  .case-links {display:flex; gap:.4rem 2rem; flex-wrap:wrap; font-size:.95rem; color:var(--muted); margin:1.4rem 0 0}
+  .depth-sticky {box-shadow:none}
+  .depth-segmented {border:none; padding:0; gap:.5rem}
+  .depth-segmented .depth-opt,.depth-segmented .depth-opt[aria-checked="true"],.depth-segmented .depth-opt[aria-checked="true"]:hover {
+    font:500 .92rem var(--serif); letter-spacing:0; text-transform:none; color:var(--ink); border:none; background:none; padding:.25rem; min-height:2.1rem
+  }
+  .depth-segmented .depth-opt[aria-checked="true"],.depth-segmented .depth-opt:hover {color:var(--accent); text-decoration:underline; text-underline-offset:.3rem}
+  .depth-sticky:not(.is-open) {visibility:hidden}
+  .roadmap {padding:1.6rem 0 0; margin:0 0 2rem; background:none; border:0; border-radius:0; border-top:1px solid var(--rule)}
+  .roadmap-head {display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; margin:0 0 .9rem; padding:0; border:0; gap:.4rem 1rem}
+  .roadmap-head h2 {font:650 1.8rem/1.2 var(--serif); letter-spacing:-.03em; margin:0; border:none; padding:0}
+  #map-toggle {font:500 .94rem var(--serif); border:0; background:none; padding:.4rem 0; color:var(--accent); text-decoration:underline; text-underline-offset:.22em; cursor:pointer}
+  .roadmap-grid {display:block}
+  .rm-card,.rm-card:hover,.rm-card.is-active {border:none; border-radius:0; border-bottom:1px solid var(--rule); background:none; padding:.36rem 0; gap:0}
+  .rm-card.is-active .ch-play-pill {font-weight:bold}
+  .rm-head {align-items:center}
+  .rm-title-link {display:grid; grid-template-columns:3rem 1fr; align-items:baseline; gap:.5rem; padding:.48rem 0}
+  .rm-num {white-space:nowrap}
+  .rm-title {font-size:1.065rem; line-height:1.4; font-weight:570}
+  .rm-num,.rm-opener .rm-num,.rm-exercise .rm-num {color:var(--accent); font-size:.75rem}
+  .rm-card p {margin:.25rem 0 .65rem 3.5rem; padding:0; border:0; background:none}
+  .roadmap-grid.compact .rm-card p {display:none}
+  .ch-play-pill,.ch-play-pill.bonus-pill,.ch-listen,.ch-text-pill,.ch-badge {border:none; border-radius:0; background:none; color:var(--accent); padding:.3rem 0; font-size:.79rem; min-height:2.35rem}
+  .ch-play-pill:hover,.ch-listen:hover {text-decoration:underline}
+  .ch-text-pill {display:none}
+  .audio-deck,.audio-head {border:0; background:var(--panel)}
+  .audio-head {padding-bottom:0}
+  .audio-head .linkbtn,.end .linkbtn {font:500 .93rem var(--serif); text-decoration:underline; color:var(--accent); border:0; letter-spacing:0; text-transform:none; white-space:normal}
+  .prose .callout,.prose .checklist-card,.prose .depth-nudge,.prose .pause-check-card,.prose .exercise-step,.prose .colophon-card,.prose .pr-deep-cue,.prose .studystate-bar {
+    border:none; border-radius:0; box-shadow:none; background:var(--panel)
+  }
+  .prose .callout p + p {margin-top:.75rem}
+  .prose .prompt-box,.prose .plib-group,.prose .prompt-drawer,.prose .deep-box,.prose .figure {border:0; border-radius:0; box-shadow:none; background:none}
+  .prose .prompt-item,.prose .plib-row {padding-inline:0}
+  .prose .figure .canvas {background:none; padding-inline:0}
+  .prose .figure figcaption {border:none; padding-inline:0}
+  .prose .figure .svg-plate {border:0; box-shadow:none; border-radius:0}
+  .prose .ch-head h2 {border-top:1px solid var(--rule); padding-top:1.35rem}
+  .prose .ch-head h2 .n {font-size:1rem; font-family:var(--mono)}
+  .site-foot {display:flex; flex-wrap:wrap; gap:.65rem 1.4rem; margin:1rem 0 2.5rem; font-size:.93rem}
+  @media(max-width:54rem) {
+    .guide-layout {grid-template-columns:1fr; gap:1.25rem}
+    .depth-ladder {grid-template-columns:repeat(3,1fr); gap:.5rem}
+    .depth-ladder .depth-tier {flex-direction:column; align-items:flex-start; font-size:1rem; text-decoration:none}
+    .depth-tier[aria-checked="true"] span {text-decoration:underline; text-underline-offset:.24rem}
+    .depth-ladder small {font-size:.68rem}
+    .depth-hint {min-height:0}
+    .hero-paths {gap:.25rem .9rem}
+    .hero-paths .duration {display:none}
+    .roadmap-head h2 {font-size:1.55rem}
+    .rm-title-link {grid-template-columns:2.5rem 1fr; gap:.32rem}
+    .rm-card p {margin-left:2.82rem}
+    .rm-num,.rm-opener .rm-num,.rm-exercise .rm-num {font-size:.69rem}
+    .rm-title {font-size:1rem}
+    .ch-play-pill,.ch-play-pill.bonus-pill {font-size:.72rem}
+  }
+  @media(max-width:26rem) {
+    .hero-paths {gap:.15rem .72rem; font-size:.94rem; justify-content:space-between}
+    .case-links {display:block}
+    .case-links a {display:block; padding:.32rem 0}
+  }
+  @media(max-width:22rem) {
+    .hero-paths {display:grid; grid-template-columns:1fr 1fr}
+    .depth-ladder .depth-tier {font-size:.925rem}
+    .site-head button {font-size:.85rem}
+    .site-head .site-author {font-size:1rem}
 
-@media (max-width: 1060px) {
-  .lvh-eco-links { display: none; }
-  .lvh-eco-sep, .lvh-eco-crumb { display: inline; }
-}
-@media (max-width: 620px) {
-  .lvh-eco-grid { grid-template-columns: 1fr; }
-  .lvh-eco-inner { padding: 6px 12px; }
-}
-@media (max-width: 440px) {
-  .lvh-eco-home-full { display: none; }
-  .lvh-eco-home-short { display: inline; }
-}
-@media print {
-  .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
-}
-.lvh-eco-bar::before {
-  content: "";
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(90deg, var(--rose), var(--iris), var(--foam), var(--gold));
+  }
 }
 </style>
 </head>
@@ -1897,7 +1583,7 @@ dialog.fig-spotlight::backdrop {
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 <div id="depth-sticky" class="depth-sticky" aria-label="Reading depth controls">
   <div class="depth-sticky-inner">
-    <a class="depth-sticky-title label" href="#top"><span class="depth-sticky-full">Governing AI Agents</span><span class="depth-sticky-short">Depth</span></a>
+    <a class="depth-sticky-title label" href="#top"><span class="depth-sticky-full">Governing AI Agents</span><span class="depth-sticky-short">↑ Top</span></a>
     <div class="depth-sticky-right">
       <div class="depth-segmented depth-compact" role="radiogroup" aria-label="Reading depth">
         <button class="depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
@@ -1908,67 +1594,24 @@ dialog.fig-spotlight::backdrop {
     </div>
   </div>
 </div>
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
-  <div class="lvh-eco-inner">
-    <div class="lvh-eco-left">
-      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
-        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
-        <span class="lvh-eco-home-full">lennertvhoy</span>
-        <span class="lvh-eco-home-short">Home</span>
-      </a>
-    </div>
-    <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
-    </ul>
-    <details class="lvh-eco-menu">
-      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
-      <div class="lvh-eco-panel">
-        <div class="lvh-eco-panel-head">
-          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
-          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
-        </div>
-        <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN · NL · FR</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
-        </div>
-        <div class="lvh-eco-shortcuts">
-          <span class="lvh-eco-shortcuts-label">Quick links:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
-        </div>
-      </div>
-    </details>
-  </div>
-</nav>
-
+<header class="site-head">
+  <a class="site-author" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
+  <nav aria-label="Site">
+    <a href="https://lennertvhoy.github.io/#writing" aria-current="location">Writing</a>
+    <a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+    <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs</a>
+    <a href="https://lennertvhoy.github.io/#tools">Tools</a>
+  </nav>
+  <button id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+</header>
 <div class="page" id="top">
-  <header class="top">
-    <div class="top-row">
-      <a class="top-brand label" href="#top">Governing AI Agents</a>
-      <div class="depth-segmented depth-compact" role="radiogroup" aria-label="Reading depth">
-        <button class="depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
-        <button class="depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="false" tabindex="-1">Practical</button>
-        <button class="depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">Deep Dive</button>
-      </div>
-    </div>
-    <nav class="top-actions" aria-label="Document actions">
-      <a class="linkbtn" href="#audio-guide">Audio (28 min)</a>
-      <a class="linkbtn" href="#prompt-library">Prompts (38)</a>
-      <a class="linkbtn" href="#ch9">Human Role</a>
-      <a class="linkbtn" href="#ch10">First Project</a>
-      <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>PDF (3.3 MiB)</a>
-      <button id="theme-toggle" class="linkbtn" type="button" aria-label="Toggle color theme">Theme</button>
-      <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
-    </nav>
-  </header>
-
   <main id="main">
     <div class="hero">
       <div class="masthead">
-        <div class="kicker label">Field Guide &middot; By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a> &middot; December 2026</div>
+        <div class="kicker label">Field guide &middot; December 2026</div>
         <h1>Governing AI Agents</h1>
+        <div class="guide-layout">
+        <div>
         <p class="hero-sub">I wanted my AI coding agents to keep fixing bugs while I was away from my desk. I also let them edit the program that handed out the work. One of them added a daily limit I’d never asked for, and by lunchtime the program had stopped assigning jobs.</p>
         <p class="payoff">
           The dashboard was green. It could tell me the program was running. It couldn’t answer a simpler question.
@@ -1978,69 +1621,57 @@ dialog.fig-spotlight::backdrop {
           If you delegate work to an AI assistant, this guide shows how to check the result.
           Reading requires no account or installation. Some examples use Git or Linux.
         </p>
-        <p class="payoff"><a href="#benchmark">Why 36 runs passed one set of checks and failed another</a> ·
-          <a href="#shorter-instructions">What happened when I cut the instructions</a></p>
-        <div id="hero-depth-bar" class="depth-bar">
-          <div class="depth-bar-top">
-            <span class="depth-bar-label label">Choose how much detail to read</span>
-            <span id="hero-depth-time" class="depth-time label" aria-live="polite">~30&ndash;35 min read (big ideas + 11 diagrams + 38 prompts)</span>
-          </div>
-          <p>Prefer a quick exercise? <a href="short.html#job-seven">Try job seven in the short edition</a>.
-            First it’s a bug fix. Then it’s an email the agent can draft but can’t send.</p>
+        <nav class="hero-paths screen-only" aria-label="Guide">
+          <a class="start" href="#mental-model">Start reading &darr;</a>
+          <a href="#roadmap">Chapters</a>
+          <a href="#audio-guide">Listen<span class="duration"> (28 min)</span></a>
+          <a href="#prompt-library">38 prompts</a>
+        </nav>
+        <details class="editions screen-only">
+          <summary>Other editions, downloads and sharing</summary>
+          <a href="short.html">Short edition</a>
+          <a href="essay.html">Overview essay</a>
+          <a href="essay.pdf" download>Overview PDF</a>
+          <a href="governing-ai-agents-teaching-edition.pdf" download>Teaching PDF (3.3 MiB)</a>
+          <a href="governing-ai-agents-audio-guide.mp3" download>Audio (MP3)</a>
+          <button id="copy-link-top" type="button">Copy link</button>
+        </details>
+        </div>
+        <aside id="hero-depth-bar" class="depth-bar">
+          <div class="label depth-bar-label">Reading depth</div>
           <div class="depth-ladder" role="radiogroup" aria-label="Reading depth">
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">
-              <span class="depth-tier-head"><span class="depth-tier-name">01 &middot; Overview</span><span class="depth-tier-tag">Default</span></span>
-              <span class="depth-tier-desc">Written for any curious reader (no tech background needed). Big ideas, human stories, 11 clear diagrams, and all 38 copy-paste prompts.</span>
-              <span class="depth-tier-next">Want hands-on playbooks? Switch to Practical &rarr;</span>
+              <span>Overview</span><small>30&ndash;35 min</small>
             </button>
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="practical" aria-checked="false" tabindex="-1">
-              <span class="depth-tier-head"><span class="depth-tier-name">02 &middot; Practical</span><span class="depth-tier-tag">~55&ndash;65m</span></span>
-              <span class="depth-tier-desc">For engineers &amp; daily builders. Adds workflows, decision tables, 5 multi-agent patterns, security guidelines, a 30-minute starter project, and 8 recall checks.</span>
-              <span class="depth-tier-next">Links into Deep Dive &amp; standalone guides &rarr;</span>
+              <span>Practical</span><small>55&ndash;65 min</small>
             </button>
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="deep" aria-checked="false" tabindex="-1">
-              <span class="depth-tier-head"><span class="depth-tier-name">03 &middot; Deep Dive</span><span class="depth-tier-tag">+ 7 Panels</span></span>
-              <span class="depth-tier-desc">Adds 7 Under the Hood technical panels: Git/SQLite/Linux plumbing, hook trust boundaries, probability &amp; caching math, and primary research citations.</span>
-              <span class="depth-tier-next">Links straight to Lenny Guides &amp; Field Notes &rarr;</span>
+              <span>Deep Dive</span><small>60&ndash;75 min</small>
             </button>
           </div>
+          <p id="hero-depth-hint" class="depth-hint">All 10 chapters and 11 diagrams. No coding experience needed.</p>
+          <p class="quick">Short on time? <a href="short.html#job-seven">Try the seventh job exercise</a>.</p>
+        </aside>
         </div>
-        <div class="hero-paths">
-          <a class="linkbtn primary" href="#mental-model">Start reading &darr;</a>
-          <a class="linkbtn" href="#roadmap">10-Chapter Map</a>
-          <a class="linkbtn" href="#prompt-library">Prompts (38)</a>
-          <a class="linkbtn" href="#audio-guide">&#9654; Listen (28 min)</a>
-          <a class="linkbtn" href="essay.pdf" download>Overview PDF</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.3 MiB)</a>
-        </div>
-        <div class="byline label">
-          <span>10 chapters &middot; 11 diagrams &middot; 38 copy-paste prompts</span>
-          <span id="byline-read-time">~30&ndash;35 min overview (plain-English narrative, 11 diagrams &amp; 38 prompts; engineering tables in Practical) &middot; 28 min audio</span>
+        <div class="case-links screen-only">
+          <span>Learn by example</span>
+          <a href="#benchmark">Should a quiz score count twice?</a>
+          <a href="#quiz-lab">Try the missing row lab</a>
+          <a href="#shorter-instructions">Test shorter instructions</a>
         </div>
       </div>
     </div>
 
-    <!-- Prominent 10-Chapter Roadmap (adapts live to Overview / Practical / Deep Dive) -->
     <section id="roadmap" class="roadmap" aria-labelledby="roadmap-heading">
       <div class="roadmap-head">
-        <div>
-          <span class="roadmap-kicker label">What You Will Read &middot; 10 Chapters + Opener</span>
-          <h2 id="roadmap-heading">The Chapter Map</h2>
-        </div>
-        <p class="roadmap-sub" data-depth-only="overview">
-          Read straight through like a short book, or jump to any question below. Every chapter pairs plain-English ideas and diagrams with ready-to-use prompts, with one-click referrals into Practical playbooks and Deep Dive engineering notes.
-        </p>
-        <p class="roadmap-sub" data-depth-only="practical">
-          <strong>Practical view active:</strong> each chapter below shows the everyday habits, decision tables, prompts, and standalone Lenny Guides included here, plus direct links into Under the Hood technical panels.
-        </p>
-        <p class="roadmap-sub" data-depth-min="deep">
-          <strong>Deep Dive view active:</strong> showing every chapter&rsquo;s big-picture story, Practical playbooks, Under the Hood engineering panels, and standalone technical guides.
-        </p>
+        <h2 id="roadmap-heading">Chapters</h2>
+        <button id="map-toggle" class="screen-only" type="button" aria-controls="chapter-list" aria-expanded="true" hidden>Hide summaries</button>
       </div>
-      <div class="roadmap-grid" role="navigation" aria-label="Chapters and audio timestamps">
+      <div class="roadmap-grid" id="chapter-list" role="navigation" aria-label="Chapters and audio timestamps">
         <article class="rm-card rm-opener">
           <div class="rm-head">
-            <a class="rm-title-link" href="#mental-model"><span class="rm-num label">Start</span><span class="rm-title">Before the Techniques: Working at Layer 9 (Human Governance)</span></a>
+            <a class="rm-title-link" href="#mental-model"><span class="rm-num label">Intro</span><span class="rm-title">Who decides what the agent can do?</span></a>
             <span class="ch-text-pill" aria-label="Text-only opener">Opener</span>
           </div>
           <p class="rm-desc">Why every fresh AI chat acts like a brilliant Day-One hire with total amnesia, and why the environment around the AI matters more than clever prompts.</p>
@@ -2051,7 +1682,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="1">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch1"><span class="rm-num label">Ch. 01</span><span class="rm-title">When a Green Dashboard Hides a Stuck Queue</span></a>
+            <a class="rm-title-link" href="#ch1"><span class="rm-num label">01</span><span class="rm-title">When a Green Dashboard Hides a Stuck Queue</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654; 0:00</button>
           </div>
           <p class="rm-desc">The dashboard stayed green after the agents stopped getting work. Who gets to decide when they should stop?</p>
@@ -2062,7 +1693,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="2">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch2"><span class="rm-num label">Ch. 02</span><span class="rm-title">Why Long Chats Forget — and How to Share Memory</span></a>
+            <a class="rm-title-link" href="#ch2"><span class="rm-num label">02</span><span class="rm-title">Why Long Chats Forget — and How to Share Memory</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 2:17">&#9654; 2:17</button>
           </div>
           <p class="rm-desc">Why long AI threads drift and burn budgets like rereading a notebook from page one, and how two tiny shared documents beat 546-file bureaucracy.</p>
@@ -2073,10 +1704,10 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="3">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch3"><span class="rm-num label">Ch. 03</span><span class="rm-title">Why Short Prompts Work Once Files Carry the Weight</span></a>
+            <a class="rm-title-link" href="#ch3"><span class="rm-num label">03</span><span class="rm-title">Why Short Prompts Work Once Files Carry the Weight</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 5:29">&#9654; 5:29</button>
           </div>
-          <p class="rm-desc">Why real steering averages 17 words, why 44% of real AI sessions are operations, planning, or prose (not coding), and when to reset with fresh eyes.</p>
+          <p class="rm-desc">Why my typical prompt was 17 words, why 44% of real AI sessions are operations, planning, or prose (not coding), and when to reset with fresh eyes.</p>
           <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 13 daily steering habits, 4 execution shapes, and 5 durable multi-agent workflow patterns.</p>
 
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 2 &middot; 7 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
@@ -2084,7 +1715,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="4">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch4"><span class="rm-num label">Ch. 04</span><span class="rm-title">Why Passing Tests Still Miss Bugs</span></a>
+            <a class="rm-title-link" href="#ch4"><span class="rm-num label">04</span><span class="rm-title">Why Passing Tests Still Miss Bugs</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 8:02">&#9654; 8:02</button>
           </div>
           <p class="rm-desc">Should a quiz reject a second submission? What a missing instruction taught me about testing.</p>
@@ -2095,7 +1726,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="5">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch5"><span class="rm-num label">Ch. 05</span><span class="rm-title">How Helpful Agents Get in Your Way — and Six Real Limits</span></a>
+            <a class="rm-title-link" href="#ch5"><span class="rm-num label">05</span><span class="rm-title">How Helpful Agents Get in Your Way — and Six Real Limits</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 10:14">&#9654; 10:14</button>
           </div>
           <p class="rm-desc">How Guides, Sensors, OWASP Least-Agency, and six explicit hard limits stop fake red tape while keeping real security at the operating-system boundary.</p>
@@ -2106,7 +1737,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="6">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch6"><span class="rm-num label">Ch. 06</span><span class="rm-title">Managing Dozens of Projects Without Collisions</span></a>
+            <a class="rm-title-link" href="#ch6"><span class="rm-num label">06</span><span class="rm-title">Managing Dozens of Projects Without Collisions</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 12:37">&#9654; 12:37</button>
           </div>
           <p class="rm-desc">How a healthy organism keeps dozens of parallel efforts calm: local upkeep, lightweight traffic guards, 14-day deletion quarantine, and real alarms only.</p>
@@ -2117,7 +1748,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="7">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch7"><span class="rm-num label">Ch. 07</span><span class="rm-title">Keeping Work and Personal Data Apart — and Avoiding Duplicate Sends</span></a>
+            <a class="rm-title-link" href="#ch7"><span class="rm-num label">07</span><span class="rm-title">Keeping Work and Personal Data Apart — and Avoiding Duplicate Sends</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 15:14">&#9654; 15:14</button>
           </div>
           <p class="rm-desc">The Two-Tower model for GDPR and client privacy, two checks at the doors, and the banking-app rule for never sending an interrupted action twice.</p>
@@ -2128,7 +1759,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="8">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch8"><span class="rm-num label">Ch. 08</span><span class="rm-title">Deciding What Runs Now — and Unfreezing the Queue</span></a>
+            <a class="rm-title-link" href="#ch8"><span class="rm-num label">08</span><span class="rm-title">Deciding What Runs Now — and Unfreezing the Queue</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 17:37">&#9654; 17:37</button>
           </div>
           <p class="rm-desc">Why raw activity counts trigger Goodhart&#x27;s Law, how to protect deep focus and finite budgets, and the one metric that exposes any frozen queue.</p>
@@ -2139,7 +1770,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card" data-ch-card="9">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch9"><span class="rm-num label">Ch. 09</span><span class="rm-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span></a>
+            <a class="rm-title-link" href="#ch9"><span class="rm-num label">09</span><span class="rm-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span></a>
             <button class="ch-play-pill" type="button" data-jump-ch="9" aria-label="Play Chapter 9 at 20:06">&#9654; 20:06</button>
           </div>
           <p class="rm-desc">Why early AI crutches are disappearing, why reacting to drafts clarifies intent, why thinking all day is exhausting work, and what stays uniquely human.</p>
@@ -2150,7 +1781,7 @@ dialog.fig-spotlight::backdrop {
         </article>
         <article class="rm-card rm-exercise" data-ch-card="10">
           <div class="rm-head">
-            <a class="rm-title-link" href="#ch10"><span class="rm-num label">Ch. 10</span><span class="rm-title">Your First AI-Assisted Project</span></a>
+            <a class="rm-title-link" href="#ch10"><span class="rm-num label">10</span><span class="rm-title">Your First AI-Assisted Project</span></a>
             <button class="ch-play-pill bonus-pill" type="button" data-jump-ch="10" aria-label="Play Chapter 10 at 25:28">&#9654; 25:28</button>
           </div>
           <p class="rm-desc">Five crisp Monday-morning questions to run on one real 30-minute task before buying new tools or rewriting company policy.</p>
@@ -2162,13 +1793,13 @@ dialog.fig-spotlight::backdrop {
       </div>
     </section>
 
-    <!-- Sleek Spoken Audio Guide (paired with the Chapter Map above) -->
+
     <section id="audio-guide" class="audio-deck" aria-label="Spoken Audio Guide">
       <div class="audio-head">
-        <span class="kicker label">Prefer to Listen? &middot; Spoken Audio Guide (27:56)</span>
+        <span class="kicker label">Audio guide (27:56)</span>
         <div class="top-actions">
           <a class="linkbtn" href="governing-ai-agents-audio-guide.mp3" download>Download MP3 (19.2 MiB)</a>
-          <a class="linkbtn" href="governing-ai-agents-teaching-edition.pdf" download>Download PDF (3.3 MiB)</a>
+
         </div>
       </div>
       <div class="audio-body">
@@ -3012,6 +2643,12 @@ In controlled 30-turn tests across two models, automatically reloading that brie
 
         <div class="callout">
           <div class="c-title">Try a second example</div>
+          <p id="quiz-lab" class="screen-only">Now imagine two rows with the same number but different answers.
+            Both belong in a file you export. In the <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">missing row lab</a>,
+            try check 7. Can it catch the version that silently drops one answer? Deliberately changing a program
+            to see whether a test catches the mistake is called <strong>mutation testing</strong>.</p>
+          <p class="screen-only">For the maths behind a second check, explore
+            <a href="#deep-ch4">why two reviewers can miss the same bug</a> in Deep Dive.</p>
           <p>Keep one awkward case out of the examples you give the agent. Write down what should happen
             before you try it. If two people disagree about the right answer, settle that first.
             Then <a href="https://lennertvhoy.github.io/layer-8-5/#ch5">compare which checks passed</a>.
@@ -4824,26 +4461,14 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       <button id="copy-link-bottom" class="linkbtn" type="button">Copy link</button>
     </div>
   </footer>
+  <div class="site-foot screen-only"><a href="#top">Back to top</a>
+    <a href="https://lennertvhoy.github.io/">All writing and projects</a>
+    <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Troubleshooting</a>
+    <a href="https://github.com/lennertvhoy">GitHub</a>
+  </div>
 </div>
 
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
-  <div class="lvh-eco-footer-inner">
-    <div class="lvh-eco-footer-head">
-      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
-      <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Home</a>
-        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
-        <a href="https://github.com/lennertvhoy">GitHub</a>
-      </div>
-    </div>
-    <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
-    </div>
-  </div>
-</section>
+
 
 <!-- Sticky Mini-Player -->
 <div id="mini-player" class="mini-player" aria-label="Floating audio controls">
@@ -4924,6 +4549,17 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     toastTimer = setTimeout(function () { toast.classList.remove('is-shown'); }, 2200);
   }
 
+  var mapToggle = document.getElementById('map-toggle');
+  var chapterList = document.getElementById('chapter-list');
+  function toggleSummaries() {
+    var compact = chapterList.classList.toggle('compact');
+    mapToggle.textContent = compact ? 'Show summaries' : 'Hide summaries';
+    mapToggle.setAttribute('aria-expanded', compact ? 'false' : 'true');
+  }
+  toggleSummaries();
+  mapToggle.hidden = false;
+  mapToggle.addEventListener('click', toggleSummaries);
+
   // Theme toggle (synced with same-origin lvh-theme across lennertvhoy.github.io)
   var themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
@@ -4942,13 +4578,11 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   // URL param (?depth=), localStorage persistence (lvh-depth), and smart anchor fallback
   var DEPTH_ORDER = ['overview', 'practical', 'deep'];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_META = {"overview": {"label": "Overview", "heroTime": "~30–35 min read (big ideas + 11 diagrams + 38 prompts)", "stickyTime": "~30–35 min", "bylineTime": "~30–35 min overview (plain-English narrative, 11 diagrams & 38 prompts; engineering tables in Practical) · 28 min audio", "hint": "Big-picture narrative, mental models, all 11 diagrams, and all 38 copy-paste prompts written for any thoughtful leader (no engineering background needed). Switch to Practical for hands-on workflows & engineering tables."}, "practical": {"label": "Practical", "heroTime": "~55–65 min prose · ~75–90 min w/ prompts", "stickyTime": "~55–65 min", "bylineTime": "~55–65 min practical guide (+ 38 prompt templates; ~75–90 min total) · 28 min audio", "hint": "Full hands-on guide: daily coding-agent habits, decision tables, workflows, security guidelines, and all 38 copy-paste prompt templates."}, "deep": {"label": "Deep Dive", "heroTime": "~60–75 min prose · ~80–100 min total", "stickyTime": "~60–75 min", "bylineTime": "~60–75 min deep dive (+ 38 prompts & 7 Under the Hood panels; ~80–100 min total) · 28 min audio", "hint": "Everything in Practical, plus 7 Under the Hood notes with Git/SQLite/Linux plumbing, hook trust boundaries, math, and primary paper citations."}};
+  var DEPTH_META = {"overview": {"label": "Overview", "stickyTime": "~30–35 min", "hint": "All 10 chapters and 11 diagrams. No coding experience needed."}, "practical": {"label": "Practical", "stickyTime": "~55–65 min", "hint": "Adds step-by-step workflows, checklists and a coding exercise."}, "deep": {"label": "Deep Dive", "stickyTime": "~60–75 min", "hint": "Includes the practical guide and seven technical notes on how the checks work."}};
   var heroDepthBar = document.getElementById('hero-depth-bar');
   var stickyDepth = document.getElementById('depth-sticky');
-  var heroDepthTime = document.getElementById('hero-depth-time');
   var heroDepthHint = document.getElementById('hero-depth-hint');
   var stickyDepthTime = document.getElementById('sticky-depth-time');
-  var bylineReadTime = document.getElementById('byline-read-time');
 
   var depthNotice = document.getElementById('depth-notice');
   var depthNoticeText = document.getElementById('depth-notice-text');
@@ -5021,10 +4655,8 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       btn.setAttribute('aria-checked', active ? 'true' : 'false');
       btn.setAttribute('tabindex', active ? '0' : '-1');
     });
-    if (heroDepthTime && meta) heroDepthTime.textContent = meta.heroTime;
     if (heroDepthHint && meta) heroDepthHint.textContent = meta.hint;
     if (stickyDepthTime && meta) stickyDepthTime.textContent = meta.stickyTime;
-    if (bylineReadTime && meta) bylineReadTime.textContent = meta.bylineTime;
   }
 
   function syncDepthUrl(depth) {
