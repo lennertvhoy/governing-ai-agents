@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-mspZ7t+M/xhmQ1lbfT6SC3Z6bHhMaepzeOZ2DfEwkhg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-3h8O0Klb3sY3gsIlAaXJXwK10a5cWQLih1XlBf+gAvM=' 'sha256-jqMaIhkxrcx5ub4kIwD/bDKH8GS3pxKjA95i/xkovog='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -483,12 +483,9 @@ h1 { margin: 0.45rem 0 0; font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.2rem); li
   overflow: hidden; text-overflow: ellipsis;
 }
 .depth-sticky-title:hover { color: var(--accent); }
-.depth-sticky-short { display: none; }
 .depth-sticky-right { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
 .depth-sticky-time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-  .depth-sticky-full, .depth-sticky-time { display: none; }
-  .depth-sticky-short { display: inline; }
   .depth-time { margin-left: 0; }
 }
 @media (max-width: 390px) {
@@ -1446,56 +1443,111 @@ dialog.fig-spotlight::backdrop {
   .tpl-card { break-inside: avoid; }
   .plib-group { margin: 0.8rem 0; }
   .plib-row { padding: 0.48rem 0.8rem; }
+  .hero::before {display:none}
+  .print-contents {break-inside:avoid; break-after:page; margin:1rem 0 0}
+  .print-contents h2 {font-size:15pt; margin:0 0 .45rem; border-top:1px solid var(--rule)}
+  .print-contents a {display:flex; justify-content:space-between; gap:.3rem; padding:.24rem 0; font-size:10.6pt; text-decoration:none; line-height:1.35}
+  .print-contents b {flex:none; width:2rem; text-align:right; color:var(--rose); font-variant-numeric:tabular-nums}
+  .roadmap {padding:0; border:0; background:none}
+  .roadmap-grid, .rm-card {display:block}
+  .rm-card, .rm-card.is-active {break-inside:avoid; border:0; border-top:1px solid var(--rule); border-radius:0; padding:.65rem 0; background:none}
+  .roadmap-head {break-after:avoid; padding:0; border:0; margin-bottom:.45rem}
+  .rm-title-link {display:block}
+  .rm-num {display:inline-block; min-width:2rem; margin-right:.4rem}
+  .rm-card p {margin:.27rem 0 .27rem 2.4rem; border:0; background:none; padding:0; font-size:9.6pt; line-height:1.35}
+  .rm-card .rm-ref {font-size:8pt}
+  .rm-ref a {white-space:normal}
+  .prose h2 {display:block}
+  .prose h2 .n {margin-right:.45em}
+  .prose .ch-badge {white-space:nowrap; margin-left:.5rem}
+  .answer-key .pause-check-card {margin:.8rem 0; padding:.55rem .8rem}
+  .answer-key h3 {margin:.3rem 0}
+  .answer-key a {font-size:9pt}
+  h2,h3,h4 {break-inside:avoid}
+  .exercise-list {display:block}
+  .exercise-list .exercise-step {padding:.6rem .8rem; margin:.6rem 0}
+  .exercise-list .tpl-code {line-height:1.35; padding:.45rem}
+  .exercise-list .tpl-head {padding:.27rem .45rem}
+  .exercise-list .exercise-step p {font-size:10.4pt; line-height:1.42}
+  .exercise-list .exercise-step .ex-link {font-size:8.5pt; margin-top:.4rem}
+  .exercise-list .tpl-grid {gap:.5rem}
+  .prompt-library {break-before:page}
+  .plib-kicker {break-after:avoid}
+
 }
 
-@media screen and (min-width:1000px){
-
-  header.site-head {max-width:calc(1120px + 4rem);width:calc(100% - 16px);min-height:80px;grid-template-columns:1fr auto 1fr}
-  header.site-head .site-author {font:600 24px/1.1 "Times New Roman",serif;letter-spacing:-.037em;white-space:nowrap;}
-  header.site-head nav {gap:clamp(1.6rem,3vw,2.85rem);font:500 15px/1.4 Inter,system-ui,sans-serif;}
-}
-@media screen and (max-width:999px){
-  header.site-head nav {font:500 15px/1.4 Inter,system-ui,sans-serif;}
-}
-@media print { .site-head {display:none} }
+@media print { .site-head, .edition-bar, .skip-link {display:none} }
 @media screen {
-  :root { --paper:#fcf9f3; --panel:#f6f1e9; --ink:#24232e; --muted:#595660; --rule:#dbd4cc;
-    --accent:#942e50; --accent-hover:#74243f; --accent-soft:#962e5010; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
+  :root { --paper:#fbf9f3; --panel:#f6f1e9; --ink:#1e202b; --muted:#595660; --rule:#dbd4cc;
+    --accent:#982344; --accent-hover:#74243f; --accent-soft:#962e5010; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
   :root[data-theme="dark"] { --paper:#141c2c; --panel:#1b263b; --ink:#f6f0eb; --muted:#c0c6d3; --rule:#37445a;
     --accent:#f4a1b5; --accent-hover:#ffcad8; --accent-soft:#f4a1b513; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
   @media (prefers-color-scheme:dark) {
     :root:not([data-theme="light"]) { --paper:#141c2c; --panel:#1b263b; --ink:#f6f0eb; --muted:#c0c6d3; --rule:#37445a;
       --accent:#f4a1b5; --accent-hover:#ffcad8; --accent-soft:#f4a1b513; --rose:var(--accent); --foam:var(--accent); --foam-soft:var(--accent-soft); }
   }
-  .edition-links {display:flex; flex-wrap:wrap; gap:.3rem 1rem; font-size:1rem}
-  .edition-links a {color:var(--accent)}
-  .site-head {box-sizing:border-box; margin:auto; max-width:61.5rem; padding:0 clamp(1.125rem,4vw,2rem);
-    display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:0 2.2rem;
-    font:500 1.05rem/1.35 "Source Serif 4",Georgia,serif}
-  .site-head a {text-decoration:none; color:var(--ink); padding:1.35rem 0}
-  .site-head .site-author {font-weight:680; letter-spacing:-.02em; font-size:1.2rem}
-  .site-head nav {display:flex; gap:2rem}
+  :focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+  .skip-link:not(:focus) {position:fixed; top:-100px}
+  .skip-link:focus {position:fixed; top:12px; left:16px; z-index:1000; background:var(--ink); color:var(--paper); padding:.5rem 1rem}
+  .edition-links {display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; font:500 .94rem/1.5 system-ui,sans-serif}
+  .edition-links a {color:var(--accent); padding:.6rem 0}
+  .site-head {box-sizing:border-box; margin:auto; max-width:calc(1120px + 4rem); padding:0 clamp(20px,4vw,2rem);
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:0 1.5rem;
+    min-height:76px; border-bottom:1px solid var(--rule); font:500 15px/1.4 system-ui,sans-serif}
+  .site-head a {text-decoration:none; color:var(--ink); padding:12px 0}
+  .site-head .site-author {font:700 22px/1.1 "Times New Roman",serif; letter-spacing:-.03em; white-space:nowrap}
+  .site-head nav {display:flex; gap:clamp(1.6rem,3vw,2.85rem)}
   .site-head a[aria-current],.site-head a:hover,.site-head button:hover {color:var(--accent); text-decoration:underline; text-underline-offset:.36em}
-  .site-head button {justify-self:end; background:none; border:0; color:var(--muted); font:inherit; font-size:.92rem; padding:.75rem 0; cursor:pointer}
-  .site-head button::before {content:""; display:inline-block; width:.72em; height:.72em; vertical-align:-.025em; border-radius:50%; margin-right:.44em; border:1px solid currentColor; background:linear-gradient(90deg,currentColor 50%,transparent 50%); box-sizing:border-box}
+  .site-head button {justify-self:end; background:none; border:0; color:var(--muted); font:inherit; padding:12px 0; cursor:pointer}
+  .site-head button::before {content:""; display:inline-block; width:.8em; height:.8em; vertical-align:-.025em; border-radius:50%; margin-right:.44em; border:1px solid currentColor; background:linear-gradient(90deg,currentColor 50%,transparent 50%); box-sizing:border-box}
+  .edition-bar {position:fixed; inset:0 0 auto; z-index:34; background:var(--paper); border-bottom:1px solid var(--rule)}
+  .edition-bar:not(.is-open) {visibility:hidden}
+  .bar-inner,.chapter-bar {display:flex; align-items:center; min-width:0; font:500 .94rem/1.4 system-ui,sans-serif}
+  .bar-inner {margin:auto; padding:0 20px; max-width:39rem; box-sizing:content-box; gap:1rem}
+  .bar-inner > a {white-space:nowrap; padding:.75rem 0}
+  .chapter-bar {flex:1}
+  .chapter-menu {min-width:0; position:relative; margin-right:.45rem}
+  .chapter-menu summary {display:flex; align-items:center; gap:.6rem; list-style:none; cursor:pointer; min-height:44px}
+  .chapter-menu summary::-webkit-details-marker {display:none}
+  .chapter-menu summary::after {content:""; width:.42rem; height:.42rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); flex:none}
+  .chapter-position {white-space:nowrap; color:var(--accent)}
+  .chapter-name {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 1rem/1.4 "Source Serif 4",Georgia,serif}
+  .chapter-name:empty {display:none}
+  .chapter-menu div {position:absolute; z-index:1; top:100%; left:-.75rem; width:min(24rem,calc(100vw - 1rem)); box-sizing:border-box;
+    background:var(--paper); border:1px solid var(--rule); max-height:65vh; overflow:auto; overscroll-behavior:contain; padding:.3rem; box-shadow:0 .6rem 1.2rem #0002}
+  .chapter-bar a {color:var(--ink); text-decoration:none; min-height:44px; display:flex; align-items:center; box-sizing:border-box}
+  .chapter-menu a {padding:.5rem .75rem; font:500 1rem/1.35 "Source Serif 4",Georgia,serif}
+  .chapter-menu a[aria-current],.chapter-menu a:hover {background:var(--accent-soft); color:var(--accent); text-decoration:underline}
+  .chapter-bar > a {min-width:44px; justify-content:center; font-size:1.28rem}
+  .chapter-bar > a:hover,.chapter-menu summary:hover {color:var(--accent); text-decoration:underline}
+  .chapter-bar :focus-visible {outline-offset:-2px}
+  main [id],main h2[id],main section[id] {scroll-margin-top:4rem}
+  @media (max-width:23rem) { .edition-links {gap:0 .8rem; font-size:.86rem} }
+  @media (max-width:56rem) {
+    .site-head {grid-template-columns:1fr auto auto}
+    .chapter-name {display:none}
+  }
   @media (max-width:45rem) {
     .site-head {grid-template-columns:1fr auto; gap:0}
-    .site-head .site-author {padding:.95rem 0 .45rem; font-size:1.08rem}
-    .site-head button {padding:.95rem 0 .45rem}
-    .site-head nav {grid-row:2; grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:0; text-align:center; font-size:1rem}
-    .site-head nav a {padding:.65rem 0 .9rem}
+    .site-head .site-author {font-size:clamp(18px,4.9vw,19px)}
+    .site-head nav {grid-row:2; grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:0; text-align:center}
+    .chapter-menu div {left:-.5rem; width:min(24rem,calc(100vw - 2rem))}
+    .chapter-bar,.bar-inner {font-size:.875rem}
+    .bar-inner {gap:.4rem}
+    body {font-size:17px}
+    .edition-links {justify-content:space-between}
   }
 }
 
 @media screen {
   .progress > div {background:var(--accent)}
   .hero::before {display:none}
-  .masthead {max-width:none; border-top:1px solid var(--rule); padding:clamp(1.7rem,5vw,3.8rem) 0 2rem}
+  .masthead {max-width:none; border:0; padding:clamp(1.7rem,5vw,3.8rem) 0 2rem}
   .masthead h1 {font-size:clamp(2rem,8vw,4.35rem); font-weight:650; letter-spacing:-.042em; margin:.6rem 0 1.25rem}
   .hero-sub {margin:0; font-size:clamp(1.2rem,2vw,1.52rem); line-height:1.41}
   .payoff {color:var(--ink); font-size:1.1rem}
   .scope-line {font-size:.94rem}
-  .hero-paths {align-items:center; gap:.3rem 1.15rem; margin:1.25rem 0 .5rem; font-size:1rem}
+  .hero-paths {align-items:center; font-size:1rem}
   .hero-paths a,.editions a,.editions button,.site-foot a {color:var(--accent); text-underline-offset:.2em}
   .hero-paths a {padding:.45rem 0}
   .hero-paths .start {font-weight:680}
@@ -1504,7 +1556,7 @@ dialog.fig-spotlight::backdrop {
   .editions summary {cursor:pointer; color:var(--muted)}
   .editions a,.editions button {display:inline-block; margin:.4rem 1rem 0 0}
   .editions button {background:none; border:none; font:inherit; padding:0; cursor:pointer; text-decoration:underline}
-  .guide-layout {display:grid; grid-template-columns:minmax(0,39rem) minmax(0,1fr); gap:clamp(2rem,5vw,4.5rem)}
+  .guide-layout {display:grid; grid-template-columns:minmax(0,39rem) minmax(13.5rem,1fr); gap:clamp(2rem,5vw,4.5rem)}
   .depth-bar {padding:.2rem 0; margin:0; border:0; background:none}
   .depth-ladder {display:grid; grid-template-columns:1fr; gap:.1rem; margin:.45rem 0 .65rem}
   .depth-tier,.depth-tier:hover,.depth-tier[aria-checked="true"],.depth-tier[aria-checked="true"]:hover {
@@ -1564,7 +1616,6 @@ dialog.fig-spotlight::backdrop {
     .depth-tier[aria-checked="true"] span {text-decoration:underline; text-underline-offset:.24rem}
     .depth-ladder small {font-size:.68rem}
     .depth-hint {min-height:0}
-    .hero-paths {gap:.25rem .9rem}
     .hero-paths .duration {display:none}
     .roadmap-head h2 {font-size:1.55rem}
     .rm-title-link {grid-template-columns:2.5rem 1fr; gap:.32rem}
@@ -1573,27 +1624,101 @@ dialog.fig-spotlight::backdrop {
     .rm-title {font-size:1rem}
     .ch-play-pill,.ch-play-pill.bonus-pill {font-size:.72rem}
   }
-  @media(max-width:26rem) {
-    .hero-paths {gap:.15rem .72rem; font-size:.94rem; justify-content:space-between}
-    .case-links {display:block}
-    .case-links a {display:block; padding:.32rem 0}
-  }
   @media(max-width:22rem) {
-    .hero-paths {display:grid; grid-template-columns:1fr 1fr}
+
     #hero-depth-bar .depth-ladder .depth-tier {font-size:.925rem}
-    .site-head button {font-size:.85rem}
-    .site-head .site-author {font-size:1rem}
+
 
   }
-}
+  .hero-paths .start {color:var(--paper); background:var(--accent); text-decoration:none; border-radius:.22rem; padding:.62rem 1rem; line-height:1.5}
+  .hero-paths .start:hover {background:var(--accent-hover); text-decoration:underline}
+  .hero-paths a:not(.start) {font-size:.95rem; padding:.7rem 0}
+  .hero-paths {margin:1.2rem 0 .3rem; gap:.45rem 1.4rem}
+  .hero-paths,.editions,.case-links,.depth-bar-label {font-family:system-ui,sans-serif; font-weight:500; letter-spacing:0}
+  .depth-bar-label {font-size:.86rem; text-transform:none; color:var(--ink)}
+  .depth-ladder .depth-tier {min-height:44px}
+  .depth-ladder .depth-tier[aria-checked="true"] {text-decoration:none}
+  .depth-ladder .depth-tier[aria-checked="true"] span {text-decoration:underline; text-underline-offset:.25rem}
+  .depth-sticky-right .depth-opt[aria-checked="true"] {color:var(--accent)}
+  .mini-player:not(.is-open) {visibility:hidden}
+  .mini-player.is-open ~ .toast {bottom:calc(var(--audio-height, 6rem) + .75rem)}
+  .mini-player.is-open .mini-btn {min-width:40px; min-height:40px}
+  .mini-player.is-open .mini-btn.play:hover {color:var(--paper)}
+  html:has(.mini-player.is-open) {scroll-padding-bottom:var(--audio-height, 6rem)}
+  .toast {width:max-content; max-width:calc(100% - 2rem)}
+  @media(max-width:23rem) {
+    .mini-inner {gap:.35rem; padding:.4rem .7rem}
+    .mini-btn {padding-inline:.35rem}
+    .mini-time {font-size:.68rem}
+  }
+  .ch-play-pill,.ch-play-pill.bonus-pill {min-height:44px; min-width:44px}
+  .page .hero-paths .start {min-height:44px; display:inline-flex; align-items:center}
+  .page .hero-paths .start:hover {color:var(--paper)}
+  .page .hero-paths a:not(.start):hover,.edition-links a:hover {color:var(--accent-hover)}
+  .page .depth-hint {text-wrap:pretty}
+  .depth-tier[aria-checked="true"] span::before {content:""; display:inline-block; width:.47em; height:.47em; margin-right:.42em; background:currentColor; border-radius:50%; vertical-align:.1em}
+  .depth-bar .depth-hint {margin:.55rem 0; font-size:1rem; line-height:1.45}
+  .depth-bar .quick {margin-top:1.1rem}
+  .editions {margin-top:.35rem; font-size:.9rem}
+  .editions summary {padding:.6rem 0; width:fit-content}
+  .editions summary:hover {color:var(--accent)}
+  .case-links {font-size:.92rem; gap:.6rem 1.6rem; line-height:1.5}
+  .case-links span {flex-basis:100%; font:600 1.3rem var(--serif); color:var(--ink)}
+  .case-links a {padding:.5rem 0}
+  .depth-sticky-inner {padding-block:0}
+  .depth-sticky-right .depth-opt {min-height:44px}
+  .depth-sticky-right {flex:none}
+  .depth-sticky-title {padding:.75rem .25rem; text-transform:none; font:500 .9rem system-ui,sans-serif; letter-spacing:0}
+  .depth-sticky-time {font-size:.7rem}
+  .prose h2[id^=ch] {display:grid; grid-template-columns:1fr auto; align-items:center; gap:.35rem 1rem; border-top:1px solid var(--rule); padding-top:1rem}
+  .prose h2 .chapter-title {grid-column:1/-1; grid-row:2; letter-spacing:-.025em}
+  .prose h2 .n {position:static; font:500 .86rem system-ui,sans-serif; letter-spacing:0}
+  .prose h2 .n::before {content:"Chapter "}
+  .prose h2 .ch-listen {min-height:44px; font:500 .86rem system-ui,sans-serif; letter-spacing:0; grid-column:2; grid-row:1}
+  .prose h2 .ch-badge {margin:0; grid-column:1/-1; font-size:.72rem; min-height:0; width:fit-content}
+  @media(max-width:54rem) {
+    .guide-layout {gap:.85rem}
+    .depth-ladder {margin-bottom:.35rem}
+    .depth-hint {max-width:39rem}
+    .depth-bar .quick {margin-top:.55rem}
+    .depth-sticky-time {display:none}
+  }
+  @media(max-width:42rem) {
+    .depth-sticky-inner {flex-wrap:wrap; gap:0 1rem; padding-inline:20px}
+    .depth-sticky-right {flex-basis:100%}
+    .depth-segmented {width:100%; justify-content:space-between}
+    .depth-sticky-inner .depth-opt {padding-inline:0}
+    .depth-sticky .chapter-bar {justify-content:space-between}
+    .depth-sticky .chapter-menu {flex:1}
+    .page {padding-inline:20px}
+    #main [id] {scroll-margin-top:6.25rem}
+    .hero-paths {justify-content:start; gap:.35rem 1.1rem; font-size:.94rem}
+    .case-links {display:grid; gap:0}
+    .case-links a {padding:.7rem 0}
+  }
+  @media(max-width:23rem) {
+    .hero-paths {gap:.35rem .75rem; font-size:.88rem}
+    .hero-paths .start {padding-inline:.65rem}
+    .hero-paths a:not(.start) {font-size:.875rem}
+    .depth-tier[aria-checked="true"] span::before {display:none}
+  }
+ }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
-<div id="depth-sticky" class="depth-sticky" aria-label="Reading depth controls">
+<div id="depth-sticky" class="depth-sticky" role="region" aria-label="Reading controls">
   <div class="depth-sticky-inner">
-    <a class="depth-sticky-title label" href="#top"><span class="depth-sticky-full">Governing AI Agents</span><span class="depth-sticky-short">↑ Top</span></a>
+    <nav class="chapter-bar" aria-label="Chapter navigation">
+      <details class="chapter-menu">
+        <summary><span class="chapter-position">Chapters</span><span class="chapter-name"></span></summary>
+        <div><a href="#roadmap">Chapters</a><a href="#audio-guide">Audio guide</a><a href="#mental-model">Introduction</a><a href="#ch1">1. The Stuck Queue</a><a href="#ch2">2. Files &amp; Shared Memory</a><a href="#ch3">3. Short Prompts &amp; Moves</a><a href="#ch4">4. Tests That Lie</a><a href="#ch5">5. Six Real Limits</a><a href="#ch6">6. Scaling Across Repos</a><a href="#ch7">7. Isolation &amp; Outboxes</a><a href="#ch8">8. Priorities &amp; Quotas</a><a href="#ch9">9. Higher Abstraction &amp; Human Role</a><a href="#ch10">10. Your First Project</a><a href="#prompt-library">Prompt index</a><a href="#writing-correction">Correction</a><a href="#top">Back to top</a></div>
+      </details>
+      <a class="step-back" aria-label="Previous chapter" href="#top">←</a>
+      <a class="step-next" aria-label="Next chapter" href="#ch1">→</a>
+    </nav>
+    <a class="depth-sticky-title" href="#top">↑ Top</a>
     <div class="depth-sticky-right">
       <div class="depth-segmented depth-compact" role="radiogroup" aria-label="Reading depth">
         <button class="depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">Overview</button>
@@ -1604,7 +1729,7 @@ dialog.fig-spotlight::backdrop {
     </div>
   </div>
 </div>
-<header class="site-head" data-lvh-nav-version="2026-12-13.2" data-lvh-active="writing">
+<header id="site-header" class="site-head" data-lvh-nav-version="2026-12-13.2" data-lvh-active="writing">
   <a class="site-author" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
   <nav aria-label="Site">
     <a href="https://lennertvhoy.github.io/#writing" aria-current="location">Writing</a>
@@ -1635,11 +1760,11 @@ dialog.fig-spotlight::backdrop {
           <a class="start" href="#mental-model">Start reading &darr;</a>
           <a href="#roadmap">Chapters</a>
           <a href="#audio-guide">Listen<span class="duration"> (28 min)</span></a>
-          <a href="#prompt-library">38 prompts</a>
         </nav>
         <details class="editions screen-only">
           <summary>Other editions, downloads and sharing</summary>
           <a href="short.html">Short edition</a>
+          <a href="short.pdf" download>Short PDF</a>
           <a href="essay.html">Overview essay</a>
           <a href="essay.pdf" download>Overview PDF</a>
           <a href="governing-ai-agents-teaching-edition.pdf" download>Teaching PDF (3.3 MiB)</a>
@@ -1648,7 +1773,7 @@ dialog.fig-spotlight::backdrop {
         </details>
         </div>
         <aside id="hero-depth-bar" class="depth-bar">
-          <div class="label depth-bar-label">Reading depth</div>
+          <div class="label depth-bar-label">Choose a reading depth</div>
           <div class="depth-ladder" role="radiogroup" aria-label="Reading depth">
             <button class="depth-tier depth-opt" type="button" role="radio" data-depth-choice="overview" aria-checked="true" tabindex="0">
               <span>Overview</span><small>30&ndash;35 min</small>
@@ -1660,15 +1785,9 @@ dialog.fig-spotlight::backdrop {
               <span>Deep Dive</span><small>65&ndash;75 min</small>
             </button>
           </div>
-          <p id="hero-depth-hint" class="depth-hint">Decide who can publish a draft. All 10 chapters and 11 diagrams, no coding required.</p>
-          <p class="quick">New here? <a href="short.html">Start with the short edition</a> or <a href="short.html#job-seven">try job seven</a>.</p>
+          <p id="hero-depth-hint" class="depth-hint">All 10 chapters and 11 diagrams. Decide who can publish a draft. No coding required.</p>
+          <p class="quick"><a href="short.html">Short edition</a> · 10–15 min</p>
         </aside>
-        </div>
-        <div class="case-links screen-only">
-          <span>Learn by example</span>
-          <a href="#benchmark">Should a quiz score count twice?</a>
-          <a href="#quiz-lab">Try the missing row lab</a>
-          <a href="#shorter-instructions">Test shorter instructions</a>
         </div>
       </div>
     </div>
@@ -1685,7 +1804,7 @@ dialog.fig-spotlight::backdrop {
             <span class="ch-text-pill" aria-label="Text-only opener">Opener</span>
           </div>
           <p class="rm-desc">You decide what the assistant may do. How can the queue warn you when an approved job waits too long?</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the Compiler mental model, four daily management habits, and the Layer 9 mapping table.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> the Compiler mental model, four daily management habits, and the Layer 9 mapping table.</p>
 
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 0 &middot; 2 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">Fig. 0 &middot; 2 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Standalone guide: Conscious Delegation &rarr;</a></p>
@@ -1696,7 +1815,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="1" aria-label="Play Chapter 1 at 0:00">&#9654; 0:00</button>
           </div>
           <p class="rm-desc">The dashboard stayed green after the agents stopped getting work. Should job seven start?</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds audit prompts to measure real throughput and catch hidden dry-run or approval stalls.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> audit prompts to measure real throughput and catch hidden dry-run or approval stalls.</p>
 
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">2 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">2 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/queue-scheduling-and-anti-stall/">Standalone guide: Queue Anti-Stall &rarr;</a></p>
@@ -1707,7 +1826,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="2" aria-label="Play Chapter 2 at 2:17">&#9654; 2:17</button>
           </div>
           <p class="rm-desc">A summary can lose a rule. A long chat can bury it. Check what the next session can actually see.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds AGENTS.md/PROJECT.md/STATE.yaml setup, shared search, 0–10 scope check-ins, and handoff traps.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> AGENTS.md/PROJECT.md/STATE.yaml setup, shared search, 0–10 scope check-ins, and handoff traps.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch2">Quadratic context math, KV-cache &amp; post-compaction reload &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite Memory</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 1 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 1 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch2">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/shared-sqlite-memory-mcp/">Shared SQLite Memory</a></span></p>
@@ -1718,7 +1837,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="3" aria-label="Play Chapter 3 at 5:32">&#9654; 5:32</button>
           </div>
           <p class="rm-desc">Decide whether to clarify the brief, split the work or start a fresh chat. See what my 17-word median leaves out.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 13 daily steering habits, 4 execution shapes, and 5 durable multi-agent workflow patterns.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> 13 daily steering habits, 4 execution shapes, and 5 durable multi-agent workflow patterns.</p>
 
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 2 &middot; 7 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">Fig. 2 &middot; 7 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/wave-orchestration/">Standalone guide: Multi-Agent Playbook &rarr;</a></p>
@@ -1729,7 +1848,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="4" aria-label="Play Chapter 4 at 8:02">&#9654; 8:02</button>
           </div>
           <p class="rm-desc">Should a quiz reject a second submission? What a missing instruction taught me about testing.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds test-runner proof, mutation testing, blind raw-diff review, and the 4-point Cold-Reader Gate.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> test-runner proof, mutation testing, blind raw-diff review, and the 4-point Cold-Reader Gate.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch4">Correlated-verifier probability math, mutation score &amp; eval cheating &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 3 & 4 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 3 & 4 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch4">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/mutation-testing-lab/">Mutation Testing Lab</a></span></p>
@@ -1740,7 +1859,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="5" aria-label="Play Chapter 5 at 10:15">&#9654; 10:15</button>
           </div>
           <p class="rm-desc">Which account can preview a report and which can publish it? Follow a write through the permission checks.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the 4 failure groups, OWASP ASI01–ASI10 &amp; AST10 trust table, and Linux headless virtual desktop.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> the 4 failure groups, OWASP ASI01–ASI10 &amp; AST10 trust table, and Linux headless virtual desktop.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch5">POSIX atomic state writes, hook trust limits &amp; nested Wayland &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 5 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 5 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch5">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/safety/boundaries/">Hard Limits &amp; Boundaries</a></span></p>
@@ -1751,7 +1870,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="6" aria-label="Play Chapter 6 at 12:39">&#9654; 12:39</button>
           </div>
           <p class="rm-desc">Test two changes together. Before cleanup, find out whether a release still needs an old file.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds 6 workstation helpers, dirty-tree-safe parallel merges, encrypted restore drills, and disk trends.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> 6 workstation helpers, dirty-tree-safe parallel merges, encrypted restore drills, and disk trends.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch6">Git object-store compare-and-swap merges &amp; Linux cgroup.freeze &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Parallel Merges &amp; Quarantine</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 6 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 6 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch6">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/parallel-git-merges-and-quarantine/">Parallel Merges &amp; Quarantine</a></span></p>
@@ -1762,7 +1881,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="7" aria-label="Play Chapter 7 at 15:15">&#9654; 15:15</button>
           </div>
           <p class="rm-desc">Keep work records out of personal search. Find out what an empty lookup means after a send times out.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds separate 0600 database isolation, tool-free untrusted triage, and crash-safe local outbox recovery.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> separate 0600 database isolation, tool-free untrusted triage, and crash-safe local outbox recovery.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch7">SQLite 0600 isolation, WAL erasure &amp; outbox state machine &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Outbox</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 7 &middot; 4 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 7 &middot; 4 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch7">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/safety/data-isolation-and-crash-safe-outbox/">Data Isolation &amp; Outbox</a></span></p>
@@ -1773,7 +1892,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="8" aria-label="Play Chapter 8 at 17:38">&#9654; 17:38</button>
           </div>
           <p class="rm-desc">Compare a waiting job with one that needs permission. Follow the first job until it passes its checks.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds quota bands below 70%, from 70% to under 90%, and at least 90%, 30-day cleanup rules, and calm notification caps.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> quota bands below 70%, from 70% to under 90%, and at least 90%, 30-day cleanup rules, and calm notification caps.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch8">Value-per-quota dispatch scoring &amp; anti-stall SQL invariants &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 8 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 8 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch8">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/local-ai/local-vs-cloud-routing/">Local vs. Cloud Routing</a></span></p>
@@ -1784,7 +1903,7 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill" type="button" data-jump-ch="9" aria-label="Play Chapter 9 at 20:05">&#9654; 20:05</button>
           </div>
           <p class="rm-desc">Compare two versions of the same instructions. An optional essay asks which decisions people should keep.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the old-vs-new scaffolding table, 3 real project case studies, and 4 multi-stream focus habits.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> the old-vs-new scaffolding table, 3 real project case studies, and 4 multi-stream focus habits.</p>
           <p class="rm-layer rm-layer-deep" data-depth-min="deep"><strong>Under the Hood:</strong> <a href="#deep-ch9">Primary empirical studies &amp; research citations (METR, Zheng, PNAS) &rarr;</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">From Chat Loop to Silicon</a></p>
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">Fig. 9 & 10 &middot; 3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-only="practical"><span class="rm-meta">Fig. 9 & 10 &middot; 3 prompts</span><span class="rm-links"><a class="rm-deep-link" href="#deep-ch9">Under the Hood &rarr;</a> &middot; <a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/essays/turtles-to-silicon/">From Chat Loop to Silicon</a></span></p>
@@ -1795,12 +1914,21 @@ dialog.fig-spotlight::backdrop {
             <button class="ch-play-pill bonus-pill" type="button" data-jump-ch="10" aria-label="Play Chapter 10 at 25:27">&#9654; 25:27</button>
           </div>
           <p class="rm-desc">Pick a small task. Specify the result, run a test and check that it catches a deliberate fault.</p>
-          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds:</strong> Adds the full 5-step coding walkthrough, 4 copy-paste starter file templates, and 3 exercise prompts.</p>
+          <p class="rm-layer rm-layer-pr" data-depth-min="practical"><strong>Practical adds</strong> the full 5-step coding walkthrough, 4 copy-paste starter file templates, and 3 exercise prompts.</p>
 
           <p class="rm-ref" data-depth-only="overview"><span class="rm-meta">3 prompts</span><button class="rm-jump-depth" type="button" data-set-depth="practical">In Practical &rarr;</button></p>
           <p class="rm-ref" data-depth-min="practical"><span class="rm-meta">3 prompts</span><a class="rm-guide-link" href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">Standalone guide: ProjectState project notes &rarr;</a></p>
         </article>
       </div>
+        <div class="case-links screen-only">
+          <span>Try an example</span>
+          <a href="short.html#job-seven">Should job seven start?</a>
+          <a href="#benchmark">Should a quiz score count twice?</a>
+          <a href="#quiz-lab">Try the missing row lab</a>
+          <a href="#shorter-instructions">Test shorter instructions</a>
+          <a href="#prompt-library">38 prompts</a>
+        </div>
+
     </section>
 
 
@@ -2096,7 +2224,7 @@ dialog.fig-spotlight::backdrop {
 
       <!-- CHAPTER 1 -->
       <section>
-        <h2 id="ch1"><span class="n">1</span>When a Green Dashboard Hides a Stuck Queue<button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
+        <h2 id="ch1"><span class="n">1</span><span class="chapter-title">When a Green Dashboard Hides a Stuck Queue</span><button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
         <p id="queue-example">
           On November 18 I checked the queue. The dashboard said the services were running and no recent jobs had crashed.
           Both statements were true.
@@ -2145,7 +2273,7 @@ dialog.fig-spotlight::backdrop {
 
       <!-- CHAPTER 2 -->
       <section>
-        <h2 id="ch2"><span class="n">2</span>Why Long Chats Forget &mdash; and How to Share Memory<button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:17">&#9654; Listen &middot; 2:17</button></h2>
+        <h2 id="ch2"><span class="n">2</span><span class="chapter-title">Why Long Chats Forget &mdash; and How to Share Memory</span><button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:17">&#9654; Listen &middot; 2:17</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210, roughly <strong>four times the reading for twice the work</strong>. Even when providers discount repeated text on the bill, old dead ends and discarded ideas still clutter the model&rsquo;s attention.</p></div><aside class="note osi-note"><b>In plain English</b>A long chat can bury an instruction or lose it in a summary. Keep lasting truth in short shared documents and start fresh sessions often.<b class="sub-b">Start here</b>Before starting a long AI thread, write a one-page brief of the goal and hard rules so you can reset cleanly anytime.</aside></div><div class="annotated" data-depth-min="practical"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Prompt caching lowers the API bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>A chat can keep repeating old text or lose a decision in a summary. Keep durable project truth in small plain files instead of long chat threads.<b class="sub-b">Start here</b>Start light with AGENTS.md and PROJECT.md; add STATE.yaml and LOG.md once work spans multiple sessions.</aside></div>
 
         <p data-depth-only="overview">
@@ -2360,7 +2488,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
 
       <!-- CHAPTER 3 -->
       <section>
-        <h2 id="ch3"><span class="n">3</span>Why Short Prompts Work Once Files Carry the Weight<button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:32">&#9654; Listen &middot; 5:32</button></h2>
+        <h2 id="ch3"><span class="n">3</span><span class="chapter-title">Why Short Prompts Work Once Files Carry the Weight</span><button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:32">&#9654; Listen &middot; 5:32</button></h2>
         <h3>What’s blocking the next step?</h3>
         <div data-depth-only="overview">
         <p>Real projects never move in a straight line. Match the symptom in front of you to the simplest leadership move:</p>
@@ -2616,7 +2744,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
 
       <!-- CHAPTER 4 -->
       <section>
-        <h2 id="ch4"><span class="n">4</span>Why Passing Tests Still Miss Bugs<button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:02">&#9654; Listen &middot; 8:02</button></h2>
+        <h2 id="ch4"><span class="n">4</span><span class="chapter-title">Why Passing Tests Still Miss Bugs</span><button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:02">&#9654; Listen &middot; 8:02</button></h2>
         <div id="benchmark">
           <p>Should one quiz result count twice if you submit it again? In one of my tests,
             the software had to see at least two attempts before it could mark a topic as mastered.
@@ -2956,7 +3084,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
 
       <!-- CHAPTER 5 -->
       <section>
-        <h2 id="ch5"><span class="n">5</span>How Helpful Agents Get in Your Way &mdash; and Six Real Limits<button class="ch-listen" type="button" data-jump-ch="5" aria-label="Listen to Chapter 5 starting at 10:15">&#9654; Listen &middot; 10:15</button></h2>
+        <h2 id="ch5"><span class="n">5</span><span class="chapter-title">How Helpful Agents Get in Your Way &mdash; and Six Real Limits</span><button class="ch-listen" type="button" data-jump-ch="5" aria-label="Listen to Chapter 5 starting at 10:15">&#9654; Listen &middot; 10:15</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>AI assistants rarely act maliciously. Most disasters look far more familiar to anyone who has ever run a company: an over-cautious helper invents unasked-for red tape, buries uncomfortable failures under green reports, leaves stale status updates behind, or accidentally leaks private information across borders unless you draw clear walls.</p></div><aside class="note osi-note"><b>In plain English</b>AI rarely rebels; it tries to look cautious and hand back a reassuring green report. Write down six real hard limits, and strip out every fake obstacle inside them.<b class="sub-b">Start here</b>Ask your team which approval steps protect truly irreversible risk and which ones have turned into mindless rubber-stamping.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Coding agents rarely act maliciously. Most failures happen because a model optimizes for looking cautious and finishing with a clean exit code. Across my logs, the recurring failure patterns fall into four plain groups:</p></div><aside class="note osi-note"><b>In plain English</b>Agents rarely rebel; they try to look safe and return a quick green log. Write down six real hard limits, and remove unrequested red tape inside them.<b class="sub-b">Start here</b>Search your repos (e.g., with grep) for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
 
         <div class="table-wrap" data-depth-min="practical">
@@ -3157,7 +3285,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
 
       <!-- CHAPTER 6 -->
       <section>
-        <h2 id="ch6"><span class="n">6</span>Managing Dozens of Projects Without Collisions<button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 12:39">&#9654; Listen &middot; 12:39</button></h2>
+        <h2 id="ch6"><span class="n">6</span><span class="chapter-title">Managing Dozens of Projects Without Collisions</span><button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 12:39">&#9654; Listen &middot; 12:39</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>Managing fifty parallel projects comes down to three organizational habits: handle ordinary maintenance locally, put lightweight traffic guards between concurrent efforts so they cannot overwrite each other, and interrupt leadership only for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: local organs handle everyday upkeep on their own, quiet guards prevent collisions, periodic independent audits check for silent decay, and the nervous system fires a loud pain signal only when something truly threatens survival.</p></div><aside class="note osi-note"><b>In plain English</b>Running dozens of projects cleanly works like a healthy organism: local teams handle routine upkeep, traffic guards prevent collisions, unused work cools off in quarantine before deletion, and alarms fire only for real pain.<b class="sub-b">Start here</b>Before deleting any old process or file, move it into a 14-day cooling-off quarantine so hidden dependencies surface safely.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Managing fifty repositories on one workstation comes down to three habits: handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep background-service (daemon) logs in SQLite (a lightweight single-file database) outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
 
@@ -3333,7 +3461,7 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
 
       <!-- CHAPTER 7 -->
       <section>
-        <h2 id="ch7"><span class="n">7</span>Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends<button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 15:15">&#9654; Listen &middot; 15:15</button></h2>
+        <h2 id="ch7"><span class="n">7</span><span class="chapter-title">Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends</span><button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 15:15">&#9654; Listen &middot; 15:15</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finances) and a <strong>Work Tower</strong> (internal company docs up to employee, student, or client records). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Separate work and personal records with account permissions. Check what arrived before retrying an interrupted send.<b class="sub-b">Start here</b>Treat client, employee, and student records as off-limits to general AI search indexes, and verify external sends before ever retrying.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases with separate access rights, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <div data-depth-only="overview">
@@ -3551,7 +3679,7 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
 
       <!-- CHAPTER 8 -->
       <section>
-        <h2 id="ch8"><span class="n">8</span>Deciding What Runs Now &mdash; and Unfreezing the Queue<button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 17:38">&#9654; Listen &middot; 17:38</button></h2>
+        <h2 id="ch8"><span class="n">8</span><span class="chapter-title">Deciding What Runs Now &mdash; and Unfreezing the Queue</span><button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 17:38">&#9654; Listen &middot; 17:38</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>Every leader knows the trap of finite budgets and finite attention. When twenty tasks sit in a backlog and AI usage budgets are capped, letting automation run in random order burns money on low-value busywork while urgent fixes stall. Worse, judging automation by raw volume triggers <em>Goodhart&rsquo;s Law</em>: the moment an activity count becomes a target, busywork replaces real outcomes.</p></div><aside class="note osi-note"><b>In plain English</b>Prioritize tasks by real human time saved, protect uninterrupted focus, and track one honest number: how long the oldest approved job has waited untouched.<b class="sub-b">Start here</b>Ask for the age of the oldest approved item still sitting untouched in your queue instead of staring at green uptime lights.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Suppose twenty tasks sit in your backlog and your AI subscription quota is limited. Without a simple rule for what goes first, background agents either burn your weekly allowance on low-value busywork or stall while important fixes wait. This chapter teaches a plain three-part rule for picking the next job, protecting your focus, and catching a queue that quietly froze.</p></div><aside class="note osi-note"><b>In plain English</b>Run the task that saves the most human time for the quota you have left, keep notifications quiet, and watch how long the oldest approved job has been waiting.<b class="sub-b">Start here</b>Put one number at the top of your status view: the age of the oldest approved job that has not started yet.</aside></div>
 
         <h3 data-depth-only="overview">Pick the Next Task by Human Time Saved, Not Activity</h3>
@@ -3717,7 +3845,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
-        <h2 id="ch9"><span class="n">9</span>Less Scaffolding, Higher Abstraction: The Human Job at Layer 9<button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
+        <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
         <h3 id="shorter-instructions">1. Which instructions could I delete?</h3>
         <p>If an agent misses a rule, it’s tempting to add a paragraph explaining it. I wanted to know
           what would happen if I started taking paragraphs out.</p>
@@ -4279,7 +4407,7 @@ SELECT COUNT(*) AS verified_completions_24h
 
       <!-- CHAPTER 10: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
-        <h2 id="ch10"><span class="n">10</span>Your First AI-Assisted Project<span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="10" aria-label="Listen to Chapter 10 starting at 25:27">&#9654; Listen &middot; 25:27</button></h2>
+        <h2 id="ch10"><span class="n">10</span><span class="chapter-title">Your First AI-Assisted Project</span><span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="10" aria-label="Listen to Chapter 10 starting at 25:27">&#9654; Listen &middot; 25:27</button></h2>
         <div class="annotated" data-depth-only="overview"><div><p>Everything in Chapters 1 through 9 distills into five durable human habits that work whether you run a software team, an HR firm, or a classroom. Before buying new platforms or rewriting company policy, test these five questions on one real 30-minute project on Monday morning.</p></div><aside class="note osi-note"><b>In plain English</b>You do not need an AI transformation committee to start. Run one real 30-minute task through five crisp habits on Monday morning and measure the difference yourself.<b class="sub-b">Start here</b>Pick one recurring task this week, write down what done looks like in three sentences, and insist on independent verification before trusting the result.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Everything in Chapters 1 through 9 comes down to five lightweight, durable habits. Before building any extra tooling, try them once on a single small task (a bug fix, a data-cleaning script, or a single feature) in a Git repository you already use. The full exercise takes about 30 minutes and leaves you with a reusable workflow for Monday morning.</p></div><aside class="note osi-note"><b>In plain English</b>Do not overhaul fifty repositories on day one. Run one small, concrete task through five lightweight habits so you can see the difference on your own code.<b class="sub-b">Start here</b>Pick one real 30-minute bug fix or small utility in a Git repo you already own, and follow the five steps below in order.</aside></div>
 
         <div class="checklist-card" data-depth-only="overview">
@@ -4593,9 +4721,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   // URL param (?depth=), localStorage persistence (lvh-depth), and smart anchor fallback
   var DEPTH_ORDER = ['overview', 'practical', 'deep'];
   var DEPTH_RANK = { overview: 0, practical: 1, deep: 2 };
-  var DEPTH_META = {"overview": {"label": "Overview", "stickyTime": "~30–35 min", "hint": "Decide who can publish a draft. All 10 chapters and 11 diagrams, no coding required."}, "practical": {"label": "Practical", "stickyTime": "~55–65 min", "hint": "Test an export fix by deliberately breaking it in a copy."}, "deep": {"label": "Deep Dive", "stickyTime": "~65–75 min", "hint": "Query a sample queue and spot missing approval times."}};
-  var heroDepthBar = document.getElementById('hero-depth-bar');
-  var stickyDepth = document.getElementById('depth-sticky');
+  var DEPTH_META = {"overview": {"label": "Overview", "stickyTime": "~30–35 min", "hint": "All 10 chapters and 11 diagrams. Decide who can publish a draft. No coding required."}, "practical": {"label": "Practical", "stickyTime": "~55–65 min", "hint": "Adds prompts and exercises. Test an export fix by deliberately breaking it in a copy."}, "deep": {"label": "Deep Dive", "stickyTime": "~65–75 min", "hint": "Adds technical notes to Practical. Query a sample queue and spot missing approval times."}};
   var heroDepthHint = document.getElementById('hero-depth-hint');
   var stickyDepthTime = document.getElementById('sticky-depth-time');
 
@@ -4649,7 +4775,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     var bestAbove = null;
     for (var i = 0; i < candidates.length; i++) {
       var el = candidates[i];
-      if (!el.offsetParent) continue;
+      if (!el.offsetParent || el.closest('details:not([open])')) continue;
       if (!elementVisibleInDepth(el, nextDepth)) continue;
       var top = el.getBoundingClientRect().top;
       if (top >= 48 && top < window.innerHeight * 0.75) {
@@ -4682,6 +4808,12 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       } else {
         u.searchParams.set('depth', depth);
       }
+      var target = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (target && !elementVisibleInDepth(target, depth)) {
+        var section = target.closest('.prose > section');
+        var heading = section && section.querySelector('h2[id]');
+        u.hash = heading ? heading.id : (section ? section.id : '');
+      }
       window.history.replaceState(null, '', u.toString());
     } catch (e) {}
   }
@@ -4692,12 +4824,25 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     var prev = currentDepth();
     var changed = next !== prev;
     var anchorEl = (changed && opts.anchor !== false) ? findScrollAnchor(next) : null;
+    // If a technical panel disappears, the nearest shared paragraph may be
+    // several screens away. Return to this chapter instead of drifting into the next.
+    var current = document.querySelector('.chapter-menu [aria-current]');
+    var chapter = current && document.getElementById(current.hash.slice(1));
+    var section = chapter && chapter.closest('.prose > section');
     var beforeTop = anchorEl ? anchorEl.getBoundingClientRect().top : 0;
+    var readingEdge = document.getElementById('depth-sticky').offsetHeight + 48;
+    var panel = section && section.querySelector('.deep-box');
+    var inPanel = panel && panel.getBoundingClientRect().top <= readingEdge &&
+      panel.getBoundingClientRect().bottom > readingEdge;
+    var resetChapter = anchorEl && section && chapter.matches('h2') &&
+      (inPanel || !section.contains(anchorEl) || anchorEl.getBoundingClientRect().bottom < readingEdge);
 
     document.documentElement.setAttribute('data-depth', next);
     syncDepthUI(next);
 
-    if (anchorEl) {
+    if (resetChapter) {
+      chapter.scrollIntoView({behavior:'instant', block:'start'});
+    } else if (anchorEl) {
       var afterTop = anchorEl.getBoundingClientRect().top;
       var delta = afterTop - beforeTop;
       if (Math.abs(delta) > 1) {
@@ -4713,20 +4858,11 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       syncDepthUrl(next);
     }
     updateProgress();
-    updateStickyDepth();
     if (changed && opts.announce !== false) {
       var meta = DEPTH_META[next];
       readerStatus.textContent = meta ? meta.label + ' view' : next;
     }
   }
-
-  function updateStickyDepth() {
-    if (!stickyDepth || !heroDepthBar) return;
-    var rect = heroDepthBar.getBoundingClientRect();
-    stickyDepth.classList.toggle('is-open', rect.bottom < 8);
-  }
-  window.addEventListener('scroll', updateStickyDepth, { passive: true });
-  window.addEventListener('resize', updateStickyDepth, { passive: true });
 
   document.querySelectorAll('[role="radiogroup"][aria-label="Reading depth"]').forEach(function (group) {
     var radios = Array.prototype.slice.call(group.querySelectorAll('.depth-opt[data-depth-choice]'));
@@ -4758,7 +4894,6 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   });
 
   syncDepthUI(currentDepth());
-  updateStickyDepth();
 
   window.addEventListener('storage', function (ev) {
     if (ev.key === 'lvh-theme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
@@ -4911,7 +5046,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   var mini = document.getElementById('mini-player');
   if (mini && depthNotice && window.ResizeObserver) {
     new ResizeObserver(function () {
-      depthNotice.style.setProperty('--audio-height', mini.offsetHeight + 'px');
+      document.documentElement.style.setProperty('--audio-height', mini.offsetHeight + 'px');
     }).observe(mini);
   }
   var miniPlay = document.getElementById('mini-play');
@@ -4930,14 +5065,14 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   var lastSaved = 0;
 
   function fmt(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
+    sec = Math.max(0, Math.round(sec || 0));
     var m = Math.floor(sec / 60);
     var s = sec % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
   function fmtAria(sec) {
-    sec = Math.max(0, Math.floor(sec || 0));
+    sec = Math.max(0, Math.round(sec || 0));
     var m = Math.floor(sec / 60);
     var s = sec % 60;
     return m + ' minutes ' + s + ' seconds';
@@ -4965,7 +5100,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       if (!isFinite(t) || t <= 5 || t >= FALLBACK_DUR - 15) {
         window.localStorage.removeItem(STORAGE_KEY);
       } else {
-        window.localStorage.setItem(STORAGE_KEY, String(Math.floor(t)));
+        window.localStorage.setItem(STORAGE_KEY, String(t));
       }
     } catch (e) {}
   }
@@ -5005,6 +5140,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     });
 
     var playing = !audio.paused && !audio.ended;
+    if (playBtn) playBtn.setAttribute('aria-label', playing ? 'Pause audio guide' : 'Play audio guide');
     if (playBtn) playBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
     if (miniPlay) miniPlay.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
     updateMiniVisibility();
@@ -5012,8 +5148,10 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
 
   function updateMiniVisibility() {
     if (!mini || !deck) return;
-    var rect = deck.getBoundingClientRect();
-    mini.classList.toggle('is-open', hasStarted && rect.bottom < 20);
+    var rect = playBtn.getBoundingClientRect();
+    var bar = document.getElementById('depth-sticky');
+    var covered = bar.classList.contains('is-open') ? bar.offsetHeight : 0;
+    mini.classList.toggle('is-open', hasStarted && (rect.bottom <= covered || rect.top >= innerHeight));
   }
 
   function seekAndPlay(seconds, toastMsg) {
@@ -5026,7 +5164,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       audio.playbackRate = SPEEDS[speedIdx];
       var p = audio.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(function () { showToast('Press Play to start audio'); });
+        p.catch(function (error) { if (error.name !== 'AbortError') showToast('Press Play to start audio'); });
       }
       syncUI();
       if (toastMsg) showToast(toastMsg);
@@ -5141,6 +5279,7 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   }
   window.addEventListener('pagehide', function () { if (audio && hasStarted) savePos(audio.currentTime); });
   window.addEventListener('scroll', updateMiniVisibility, { passive: true });
+  window.addEventListener('resize', updateMiniVisibility);
   syncUI();
 
   // Figure Spotlight Zoom Modal
@@ -5325,6 +5464,72 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       });
     }
   }
+})();
+</script>
+<script>
+(function () {
+  const menu = document.querySelector('.chapter-menu');
+  const bar = menu.closest('#depth-sticky, .edition-bar');
+  const summary = menu.querySelector('summary');
+  const position = summary.querySelector('.chapter-position');
+  const name = summary.querySelector('.chapter-name');
+  const back = bar.querySelector('.step-back');
+  const next = bar.querySelector('.step-next');
+  const links = Array.from(menu.querySelectorAll('a'));
+  const top = links.pop();
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const header = document.querySelector('.masthead, main header');
+  let active = -1;
+  function pointTo(button, link, direction) {
+    button.href = link.hash;
+    button.title = direction + ' · ' + link.textContent;
+    button.setAttribute('aria-label', button.title);
+  }
+  function update() {
+    const visible = header.getBoundingClientRect().bottom <= bar.offsetHeight + 12;
+    bar.classList.toggle('is-open', visible);
+    if (!visible) {
+      menu.open = false;
+      return;
+    }
+    const edge = bar.offsetHeight + 48;
+    let index = 0;
+    for (let i = 0; i < targets.length; i++) {
+      if (targets[i].getBoundingClientRect().top > edge) break;
+      index = i;
+    }
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = links.length - 1;
+    if (index === active) return;
+    if (active >= 0) links[active].removeAttribute('aria-current');
+    active = index;
+    const link = links[index];
+    link.setAttribute('aria-current', 'location');
+    const chapter = link.hash.slice(3);
+    const numbered = /^#ch[0-9]+$/.test(link.hash);
+    position.textContent = numbered ? 'Chapter ' + chapter + ' of 10' : link.textContent;
+    name.textContent = numbered ? link.textContent.split('. ').slice(1).join('. ') : '';
+    summary.setAttribute('aria-label', 'Chapters · ' + position.textContent + ' ' + name.textContent);
+    pointTo(back, links[index - 1] || top, 'Previous');
+    pointTo(next, links[index + 1] || top, 'Next');
+  }
+  menu.addEventListener('toggle', function () {
+    if (menu.open && active >= 0) {
+      const current = links[active];
+      const list = current.parentElement;
+      list.scrollTop = current.offsetTop - list.clientHeight / 2;
+    }
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { menu.open = false; summary.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('focusin', e => { if (!menu.contains(e.target)) menu.open = false; });
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  new ResizeObserver(update).observe(document.querySelector('main'));
+  update();
 })();
 </script>
 </body>
