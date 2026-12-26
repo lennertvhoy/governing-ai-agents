@@ -1760,16 +1760,15 @@ dialog.fig-spotlight::backdrop {
           Have a separate program record each assignment and alert you when a job waits too long.
         </p>
         <p>
-          Network engineers describe communication in seven layers, from the physical connection up to the application.
-          The old joke is that the person at the keyboard is Layer 8. When an agent takes the keyboard, I call it
-          <strong>Layer 8</strong>. I call my job <strong>Layer 9</strong>. I set the rules and decide what counts as evidence.
-          The permissions and checks outside the chat are what I call
-          <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a>.
-          They still work when the agent forgets what I asked.
+          Network engineers joke that the person at the keyboard sits at Layer 8, above the seven layers of network communication.
+          I borrow the numbers to show who oversees whom. In this example, <strong>Layer 9</strong> is the person who sets the rules
+          and decides what counts as evidence. <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5</a> is the set of
+          permissions and independent checks that still apply when the <strong>Layer 8</strong> agent forgets a rule.
+          Layers 1–7 stand for the machine.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
-<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layer 9 human sets direction and environment, Layer 8 agents execute, Layer 8.5 checks the queue outside chat, Layers 1 to 7 run the software">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layer 9 sets the rules. Layer 8.5 applies permissions and checks the queue independently of the Layer 8 agent. Layers 1 to 7 run the software. The agent reads project files and produces changes for review.">
   <defs>
     <marker id="cNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
@@ -1780,28 +1779,25 @@ dialog.fig-spotlight::backdrop {
   </defs>
 
   <rect x="0" y="0" width="760" height="250" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · The Layer 9 / Layer 8 Stack &amp; Plain Files as Source Code</text>
+  <text x="16" y="22" font-family="Noto Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Figure 0 · Who oversees the agent and how it uses project files</text>
 
-  <!-- Left panel: Layer 9 / Layer 8 / Layers 1-7 -->
+  <!-- Left panel: Layers of oversight -->
   <rect x="16" y="34" width="336" height="202" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. Who decides, runs the job and checks the wait?</text>
+  <text x="28" y="51" font-family="Noto Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1E3A5F">A. Who oversees the queue?</text>
 
   <!-- Top: Layer 9 (You) -->
   <rect x="28" y="60" width="312" height="36" rx="4" fill="#1E3A5F"/>
-  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">LAYER 9 · YOU (MANAGER &amp; ENVIRONMENT)</text>
+  <text x="40" y="75" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#FBBF24">LAYER 9 · HUMAN DECISIONS</text>
   <text x="40" y="88" font-family="Noto Sans, sans-serif" font-size="7.6" fill="#E2E8F0">You set the alert threshold, for example 24 hours.</text>
 
-  <!-- Down arrow Layer 9 -> Layer 8 -->
-  <line x1="184" y1="96" x2="184" y2="108" stroke="#D97706" stroke-width="1.8" marker-end="url(#cAmber)"/>
+  <rect x="28" y="102" width="312" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E"/>
+  <text x="40" y="115" font-family="monospace" font-size="8.2" font-weight="700" fill="#0F766E">LAYER 8.5 · INDEPENDENT CHECKS AND PERMISSIONS</text>
+  <text x="40" y="127" font-family="sans-serif" font-size="7.5" fill="#134E4A">A separate monitor flags approved jobs waiting over 24 hours.</text>
 
-  <!-- Middle: Layer 8 (Agents) -->
-  <rect x="28" y="110" width="312" height="40" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-  <text x="40" y="126" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">LAYER 8 · AI AGENTS (WORKERS)</text>
-  <text x="40" y="139" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#78350F">Coding CLIs (command-line tools), workers &amp; blind reviewers</text>
+  <rect x="28" y="142" width="312" height="40" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="40" y="158" font-family="JetBrainsMono Nerd Font, monospace" font-size="8.4" font-weight="700" fill="#92400E">LAYER 8 · AI AGENT</text>
+  <text x="40" y="171" font-family="Noto Sans, sans-serif" font-size="7.3" fill="#78350F">The agent assigns approved jobs to coding tools and blind reviewers.</text>
 
-  <rect x="28" y="156" width="312" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E"/>
-  <text x="40" y="169" font-family="monospace" font-size="8.2" font-weight="700" fill="#0F766E">LAYER 8.5 · CHECK OUTSIDE CHAT</text>
-  <text x="40" y="181" font-family="sans-serif" font-size="7.5" fill="#134E4A">Alert if an approved job has waited longer than 24 hours.</text>
   <rect x="28" y="194" width="312" height="32" rx="4" fill="#F1F5F9" stroke="#64748B"/>
   <text x="40" y="207" font-family="monospace" font-size="8.2" font-weight="700" fill="#0F172A">LAYERS 1–7 · MACHINE</text>
   <text x="40" y="219" font-family="sans-serif" font-size="7.5" fill="#334155">The queue stores approval times and job history.</text>
@@ -1848,7 +1844,7 @@ dialog.fig-spotlight::backdrop {
   <text x="388" y="200" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">You never hand-patch compiled output and let the source files go stale.</text>
   <text x="388" y="212" font-family="Noto Sans, sans-serif" font-size="7.4" fill="#78350F">Keep plain-file state clean, and verify every agent run independently.</text>
 </svg>
-</figure></div></div><figcaption><span class="label">Fig. 0</span>You set the waiting time. An agent takes jobs. A separate check alerts you when approved work waits longer than you allowed, even if the agent says all is well.</figcaption></figure>
+</figure></div></div><figcaption><span class="label">Fig. 0</span>You choose the time limit. A separate monitor alerts you if an approved job waits too long, even when the agent reports that all is well. The layers show who has authority. A check can run before or after an action.</figcaption></figure>
 
         <div data-depth-only="overview">
         <h3>What would the next person need to know?</h3>
