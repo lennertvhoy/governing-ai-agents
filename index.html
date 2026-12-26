@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-s+rp4BE7RVcF3fcE/0p5yzuaKJamSHe3IJxbU7VDY1k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UO36Ptip/n8PlAD5o3Vdc/9iyAd/0RLLx0ZturAxt4o=' 'sha256-uSkRICMbuab5YMQkjImkyqve4RreHg/s8I9FP6oin9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Lennert Van Hoyweghen</title>
 <meta name="description" content="Practical notes from running coding agents daily: plain-file memory across tools, catching tests that lie, separating work from personal data, and keeping queues moving.">
@@ -1306,6 +1306,24 @@ dialog.fig-spotlight::backdrop {
   font-size: 0.95rem;
   font-style: italic;
   flex-shrink: 0;
+}
+@media screen and (max-width: 900px) {
+  dialog.fig-spotlight, .fig-spot-shell { max-height: 94dvh; }
+  .fig-spot-shell { min-height: 0; }
+  .fig-spot-bar { padding: 0.45rem 0.65rem; gap: 0.35rem; }
+  .fig-spot-btn { min-height: 2.75rem; padding: 0.35rem 0.55rem; }
+  .fig-spot-stage { min-height: 0; padding: 0; overscroll-behavior: contain; }
+  .fig-spot-plate { padding: 0; }
+  /* The 760-unit diagrams use labels as small as 7 units. */
+  .fig-spot-stage:not(.fit) .fig-spot-plate { min-width: 1660px; }
+  .fig-spot-cap { max-height: 21dvh; overflow: auto; padding: 0.55rem 0.8rem; }
+  .fig-spot-pan { display: flex; align-items: center; gap: 0.55rem; flex: 0 0 auto;
+    font-size: 0.9rem; padding: 0.25rem 0.65rem; border-bottom: 1px solid var(--rule); }
+  .fig-spot-pan button { white-space: nowrap; }
+}
+@media screen and (min-width: 901px) { .fig-spot-pan { display: none; } }
+@media screen and (max-width: 900px) and (max-height: 500px) {
+  .fig-spot-cap { max-height: 15dvh; }
 }
 .fig-spot-cap .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 @media (prefers-reduced-motion: reduce) {
@@ -4845,7 +4863,11 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
         <button id="fig-spot-close" class="fig-spot-btn fig-spot-close" type="button" aria-label="Close zoomed figure">Close &times;</button>
       </div>
     </div>
-    <div id="fig-spot-stage" class="fig-spot-stage"></div>
+    <div class="fig-spot-pan">
+      <button class="fig-spot-btn" type="button" id="fig-spot-fit" aria-controls="fig-spot-stage">Fit figure</button>
+      <span id="fig-spot-hint">Swipe to read the labels.</span>
+    </div>
+    <div id="fig-spot-stage" class="fig-spot-stage" tabindex="0" role="region" aria-label="Diagram" aria-describedby="fig-spot-hint"></div>
     <div id="fig-spot-cap" class="fig-spot-cap"></div>
   </div>
 </dialog>
@@ -5448,6 +5470,8 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
   var spotCap = document.getElementById('fig-spot-cap');
   var spotPrev = document.getElementById('fig-spot-prev');
   var spotNext = document.getElementById('fig-spot-next');
+  var spotFit = document.getElementById('fig-spot-fit');
+  var spotHint = document.getElementById('fig-spot-hint');
   var spotClose = document.getElementById('fig-spot-close');
   var figList = Array.prototype.slice.call(document.querySelectorAll('.prose .figure'));
   var spotIdx = 0;
@@ -5486,6 +5510,13 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     return clone;
   }
 
+  function setFigureFit(fit) {
+    spotStage.classList.toggle('fit', fit);
+    spotFit.textContent = fit ? 'Enlarge' : 'Fit figure';
+    spotHint.textContent = fit ? 'Enlarge to read the labels.' : 'Swipe to read the labels.';
+    spotStage.scrollTo(0, 0);
+  }
+
   function renderSpotlight(idx) {
     if (!spotStage || !figList.length) return;
     spotIdx = Math.max(0, Math.min(figList.length - 1, idx));
@@ -5510,7 +5541,8 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
     }
     if (spotPrev) spotPrev.disabled = spotIdx <= 0;
     if (spotNext) spotNext.disabled = spotIdx >= figList.length - 1;
-    spotStage.scrollTop = 0;
+    setFigureFit(false);
+    spotCap.scrollTop = 0;
   }
 
   function openSpotlight(idx, triggerEl) {
@@ -5541,12 +5573,16 @@ Paste into StudyState_Template (a plain-file spaced-repetition study tracker) to
       }
     });
     if (spotPrev) spotPrev.addEventListener('click', function () { renderSpotlight(spotIdx - 1); });
+    spotFit.addEventListener('click', function () {
+      setFigureFit(!spotStage.classList.contains('fit'));
+    });
     if (spotNext) spotNext.addEventListener('click', function () { renderSpotlight(spotIdx + 1); });
     if (spotClose) spotClose.addEventListener('click', function () { spotDialog.close(); });
     spotDialog.addEventListener('click', function (e) {
       if (e.target === spotDialog) spotDialog.close();
     });
     spotDialog.addEventListener('keydown', function (e) {
+      if (e.target === spotStage && spotStage.scrollWidth > spotStage.clientWidth) return;
       if (e.key === 'ArrowLeft' && spotIdx > 0) {
         e.preventDefault();
         renderSpotlight(spotIdx - 1);
