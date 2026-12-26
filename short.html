@@ -21,6 +21,15 @@
       header p:nth-of-type(2) {font-size:clamp(1.2rem,2vw,1.52rem); line-height:1.41}
     }
 
+@media screen and (min-width:1000px){
+
+  header.site-head {max-width:calc(1120px + 4rem);width:calc(100% - 16px);min-height:80px;grid-template-columns:1fr auto 1fr}
+  header.site-head .site-author {font:600 24px/1.1 "Times New Roman",serif;letter-spacing:-.037em;white-space:nowrap;}
+  header.site-head nav {gap:clamp(1.6rem,3vw,2.85rem);font:500 15px/1.4 Inter,system-ui,sans-serif;}
+}
+@media screen and (max-width:999px){
+  header.site-head nav {font:500 15px/1.4 Inter,system-ui,sans-serif;}
+}
 @media print { .site-head {display:none} }
 @media screen {
   :root { --paper:#fcf9f3; --panel:#f6f1e9; --ink:#24232e; --muted:#595660; --rule:#dbd4cc;
