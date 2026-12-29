@@ -2,7 +2,7 @@
 <html lang="en" data-depth="overview">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WMkRoTnRF6p/+uAqohNgUWGisqPIVw0H1E0DkCDqrlk=' 'sha256-jqMaIhkxrcx5ub4kIwD/bDKH8GS3pxKjA95i/xkovog='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WMkRoTnRF6p/+uAqohNgUWGisqPIVw0H1E0DkCDqrlk=' 'sha256-jqMaIhkxrcx5ub4kIwD/bDKH8GS3pxKjA95i/xkovog=' 'sha256-zPzEilcoaBfb+8irNx3I9K2Ip2tzrzvnoGItqh/Djck='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Overview essay · Lennert Van Hoyweghen</title>
 <meta name="description" content="Learn to delegate a task to an AI agent, decide which actions need your permission and check the result yourself.">
@@ -1537,6 +1537,8 @@ dialog.fig-spotlight::backdrop {
   .hero-paths a:hover,.editions a:hover {text-decoration-thickness:2px}
   .editions {font-size:.95rem; line-height:1.6; margin:1rem 0 0}
   .editions summary {cursor:pointer; color:var(--muted)}
+  .optional-essay {margin:1.35rem 0 1.65rem}
+  .optional-essay > summary {cursor:pointer; padding:.25rem 0}
   .editions a,.editions button {display:inline-block; margin:.4rem 1rem 0 0}
   .editions button {background:none; border:none; font:inherit; padding:0; cursor:pointer; text-decoration:underline}
   .guide-layout {display:grid; grid-template-columns:minmax(0,39rem) minmax(13.5rem,1fr); gap:clamp(2rem,5vw,4.5rem)}
@@ -1694,9 +1696,9 @@ dialog.fig-spotlight::backdrop {
 </style>
 <style>
         @media screen { main.page#main [id] {scroll-margin-top:4rem} }
-        @media screen { .page {max-width:calc(var(--measure) + 4rem)} .masthead h1 {font-size:clamp(2rem,8vw,3.38rem)} .figure .svg-plate {cursor:auto} .masthead {padding-bottom:0} .prose #mental-model {margin-top:2rem} }
+        @media screen { .page {max-width:calc(var(--measure) + 4rem)} .masthead h1 {font-size:clamp(2rem,8vw,3.38rem)} .masthead {padding-bottom:0} .prose #mental-model {margin-top:2rem} }
         .prompt-box {display:none!important}
-        .ch-listen,.copy-prompt-btn,.fig-tools,.fig-zoom-btn,.screen-only button {display:none!important}
+        .ch-listen,.copy-prompt-btn,.screen-only button {display:none!important}
         @media print { [data-depth-min="practical"], [data-depth-min="deep"] {display:none!important} }
         </style></head>
 <script>
@@ -3866,7 +3868,7 @@ SELECT COUNT(*) AS verified_completions_24h
           the cost of seeing draft one so you can reach draft four in an afternoon instead of a month.
         </p>
 
-        <details class="optional-essay"><summary>Optional essay · How might the human role change as tools improve?</summary>
+        <details class="optional-essay" open><summary>Optional essay · How might the human role change as tools improve?</summary>
         <h3>3. Yes, Thinking All Day Is Real Work, and How to Keep Focus</h3>
         <p data-depth-only="overview">
           When two or three AI assistants are drafting reports, checking numbers, and updating documents while you steer
@@ -4322,7 +4324,24 @@ next: "Run blind diff review in a fresh session"</pre>
           <li><a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">What could a local agent reach?</a> Follow a network experiment in <a href="https://lennertvhoy.github.io/field-notes/">Field Notes</a>.</li>
         </ul>
       </div>
-    </article></main><script>
+    </article></main><dialog id="fig-spotlight" class="fig-spotlight" aria-labelledby="fig-spotlight-title">
+  <div class="fig-spot-shell">
+    <div class="fig-spot-bar">
+      <span id="fig-spotlight-title" class="fig-spot-title label">Figure</span>
+      <div class="fig-spot-actions">
+        <button id="fig-spot-prev" class="fig-spot-btn" type="button" aria-label="Previous figure">&larr; Prev</button>
+        <button id="fig-spot-next" class="fig-spot-btn" type="button" aria-label="Next figure">Next &rarr;</button>
+        <button id="fig-spot-close" class="fig-spot-btn fig-spot-close" type="button" aria-label="Close zoomed figure">Close &times;</button>
+      </div>
+    </div>
+    <div class="fig-spot-pan">
+      <button class="fig-spot-btn" type="button" id="fig-spot-fit" aria-controls="fig-spot-stage">Fit figure</button>
+      <span id="fig-spot-hint">Swipe to read the labels.</span>
+    </div>
+    <div id="fig-spot-stage" class="fig-spot-stage" tabindex="0" role="region" aria-label="Diagram" aria-describedby="fig-spot-hint"></div>
+    <div id="fig-spot-cap" class="fig-spot-cap"></div>
+  </div>
+</dialog><script>
 (function () {
   const menu = document.querySelector('.chapter-menu');
   const bar = menu.closest('#depth-sticky, .edition-bar');
@@ -4386,5 +4405,124 @@ next: "Run blind diff review in a fresh session"</pre>
   window.addEventListener('resize', update);
   new ResizeObserver(update).observe(document.querySelector('main'));
   update();
+})();
+</script><script>
+(function () {
+  'use strict';
+  var spotDialog = document.getElementById('fig-spotlight');
+  var spotTitle = document.getElementById('fig-spotlight-title');
+  var spotStage = document.getElementById('fig-spot-stage');
+  var spotCap = document.getElementById('fig-spot-cap');
+  var spotPrev = document.getElementById('fig-spot-prev');
+  var spotNext = document.getElementById('fig-spot-next');
+  var spotFit = document.getElementById('fig-spot-fit');
+  var spotHint = document.getElementById('fig-spot-hint');
+  var spotClose = document.getElementById('fig-spot-close');
+  var figList = Array.prototype.slice.call(document.querySelectorAll('.prose .figure')).filter(function (f) {
+    return !f.closest('[data-depth-min="practical"], [data-depth-min="deep"]');
+  });
+  var spotIdx = 0;
+  var spotReturnFocus = null;
+  function cloneSvgClean(svg) {
+    var clone = svg.cloneNode(true);
+    var idMap = {};
+    if (clone.hasAttribute('id')) {
+      idMap[clone.getAttribute('id')] = 'spot-' + clone.getAttribute('id');
+      clone.setAttribute('id', idMap[clone.getAttribute('id')]);
+    }
+    clone.querySelectorAll('[id]').forEach(function (el) {
+      var oldId = el.getAttribute('id');
+      if (!oldId) return;
+      idMap[oldId] = 'spot-' + oldId;
+      el.setAttribute('id', idMap[oldId]);
+    });
+    var refAttrs = ['marker-start', 'marker-mid', 'marker-end', 'fill', 'stroke', 'clip-path', 'mask', 'filter', 'aria-labelledby', 'aria-describedby'];
+    function rewrite(el) {
+      refAttrs.forEach(function (attr) {
+        var val = el.getAttribute(attr);
+        if (!val) return;
+        if (attr === 'aria-labelledby' || attr === 'aria-describedby') {
+          el.setAttribute(attr, val.split(/\s+/).map(function (tok) { return idMap[tok] || tok; }).join(' '));
+        } else if (val.indexOf('url(#') !== -1) {
+          el.setAttribute(attr, val.replace(/url\(#([^)]+)\)/g, function (m, id) {
+            return idMap[id] ? 'url(#' + idMap[id] + ')' : m;
+          }));
+        }
+      });
+    }
+    rewrite(clone);
+    clone.querySelectorAll('*').forEach(rewrite);
+    return clone;
+  }
+  function setFigureFit(fit) {
+    spotStage.classList.toggle('fit', fit);
+    spotFit.textContent = fit ? 'Enlarge' : 'Fit figure';
+    spotHint.textContent = fit ? 'Enlarge to read the labels.' : 'Swipe to read the labels.';
+    spotStage.scrollTo(0, 0);
+  }
+  function renderSpotlight(idx) {
+    if (!spotStage || !figList.length) return;
+    spotIdx = Math.max(0, Math.min(figList.length - 1, idx));
+    var fig = figList[spotIdx];
+    var svg = fig.querySelector('.svg-plate svg');
+    var cap = fig.querySelector('figcaption');
+    var labelEl = cap ? cap.querySelector('.label') : null;
+    var labelText = labelEl ? labelEl.textContent.trim() : ('Figure ' + (spotIdx + 1));
+    spotStage.textContent = '';
+    if (svg) {
+      var plate = document.createElement('div');
+      plate.className = 'fig-spot-plate';
+      plate.appendChild(cloneSvgClean(svg));
+      spotStage.appendChild(plate);
+    }
+    if (spotCap) spotCap.innerHTML = cap ? cap.innerHTML : '';
+    if (spotTitle) spotTitle.textContent = labelText + ' (' + (spotIdx + 1) + ' / ' + figList.length + ')';
+    if (spotPrev) spotPrev.disabled = spotIdx <= 0;
+    if (spotNext) spotNext.disabled = spotIdx >= figList.length - 1;
+    setFigureFit(false);
+    if (spotCap) spotCap.scrollTop = 0;
+  }
+  function openSpotlight(idx, triggerEl) {
+    if (!spotDialog || typeof spotDialog.showModal !== 'function') return;
+    spotReturnFocus = triggerEl || document.activeElement;
+    renderSpotlight(idx);
+    if (!spotDialog.open) {
+      document.documentElement.style.overflow = 'hidden';
+      spotDialog.showModal();
+    }
+    if (spotClose) spotClose.focus();
+  }
+  if (spotDialog && figList.length) {
+    figList.forEach(function (fig, idx) {
+      var btn = fig.querySelector('.fig-zoom-btn');
+      var plate = fig.querySelector('.svg-plate');
+      var capLabel = fig.querySelector('figcaption .label');
+      if (btn) {
+        if (capLabel) btn.setAttribute('aria-label', 'Zoom ' + capLabel.textContent.trim());
+        btn.addEventListener('click', function () { openSpotlight(idx, btn); });
+      }
+      if (plate) {
+        plate.addEventListener('click', function (e) {
+          if (e.target.closest('a, button')) return;
+          openSpotlight(idx, btn || plate);
+        });
+      }
+    });
+    if (spotPrev) spotPrev.addEventListener('click', function () { renderSpotlight(spotIdx - 1); });
+    if (spotFit) spotFit.addEventListener('click', function () { setFigureFit(!spotStage.classList.contains('fit')); });
+    if (spotNext) spotNext.addEventListener('click', function () { renderSpotlight(spotIdx + 1); });
+    if (spotClose) spotClose.addEventListener('click', function () { spotDialog.close(); });
+    spotDialog.addEventListener('click', function (e) { if (e.target === spotDialog) spotDialog.close(); });
+    spotDialog.addEventListener('keydown', function (e) {
+      if (e.target === spotStage && spotStage.scrollWidth > spotStage.clientWidth) return;
+      if (e.key === 'ArrowLeft' && spotIdx > 0) { e.preventDefault(); renderSpotlight(spotIdx - 1); }
+      else if (e.key === 'ArrowRight' && spotIdx < figList.length - 1) { e.preventDefault(); renderSpotlight(spotIdx + 1); }
+    });
+    spotDialog.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      if (spotReturnFocus && typeof spotReturnFocus.focus === 'function') spotReturnFocus.focus();
+      spotReturnFocus = null;
+    });
+  }
 })();
 </script></body></html>
