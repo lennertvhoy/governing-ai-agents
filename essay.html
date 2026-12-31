@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WMkRoTnRF6p/+uAqohNgUWGisqPIVw0H1E0DkCDqrlk=' 'sha256-jqMaIhkxrcx5ub4kIwD/bDKH8GS3pxKjA95i/xkovog=' 'sha256-zPzEilcoaBfb+8irNx3I9K2Ip2tzrzvnoGItqh/Djck='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing AI Agents · Overview essay · Lennert Van Hoyweghen</title>
-<meta name="description" content="How do you check an AI agent’s work without doing it all again? Decide what to delegate, when the agent needs permission and how to verify the result.">
+<meta name="description" content="Learn to delegate a task to an AI agent, decide which actions need your permission and check the result yourself.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/governing-ai-agents/">
 
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lennert Van Hoyweghen">
 <meta property="og:title" content="Governing AI Agents: Keeping Long-Running Coding Agents Useful and Safe">
-<meta property="og:description" content="How do you check an AI agent’s work without doing it all again? Decide what to delegate, when the agent needs permission and how to verify the result.">
+<meta property="og:description" content="Learn to delegate a task to an AI agent, decide which actions need your permission and check the result yourself.">
 <meta property="og:url" content="https://lennertvhoy.github.io/governing-ai-agents/">
 <meta property="og:image" content="https://lennertvhoy.github.io/governing-ai-agents/card.png">
 <meta property="og:image:width" content="1200">
@@ -1741,12 +1741,12 @@ dialog.fig-spotlight::backdrop {
       <div class="masthead">
         <div class="kicker label">Overview essay &middot; December 2026</div>
         <h1>Governing AI Agents</h1>
-        <p class="hero-sub">I like being able to give an AI assistant a job and get on with something else. If I have to repeat every step myself, I haven’t gained much. If all I get back is “Done”, how do I know what I’m putting my name to?</p>
+        <p class="hero-sub">An AI agent is a program that uses artificial intelligence to choose its next action. To govern it, decide what it may do on its own, when it must ask permission and how you’ll check the result yourself.</p>
         <p class="payoff">
-          An AI agent is a program that uses artificial intelligence to choose its next action. It can use tools to carry out a task for you. <strong>You decide what it may do on its own, when it needs your permission and how you’ll check the result.</strong>
+          To fix a bug, let the agent edit files and run tests in a copy of your program. You decide whether to release the fix. <strong>Run the copy with the input that broke the original. Do you get the result you expected?</strong>
         </p>
         <p class="scope-line">
-          Read the overview without coding, an account or an installation. Some examples for programmers use Git for version control or run on Linux.
+          Read without an account or installation. Some coding examples use Git for version control or run on Linux.
         </p>
         <p class="screen-only edition-links"><a href="./?depth=overview">Guide and audio</a> <a href="essay.pdf">Essay PDF</a> <a href="short.html">Short edition</a></p></div></div>
 <article class="prose">
@@ -1757,29 +1757,9 @@ dialog.fig-spotlight::backdrop {
           <h2>Who decides what the agent can do?</h2>
         </div>
         <p>
-          The more work I can hand over, the less I see of the choices made along the way.
-          I started experimenting at home to find out which of those choices I could safely leave to an agent.
-          Some of the most useful lessons came from mistakes I’d made myself.
-        </p>
-        <p>
-          Take a report I’m about to publish. I’m happy for an assistant to turn my notes into a draft.
-          I still want to see the records behind a claim, check what the numbers mean and be able to hold the report back.
-          Putting my name on it means very little if I can’t do those things.
-        </p>
-        <p>
-          This is where a good <strong>abstraction</strong> helps. It lets you work with a simpler view of something complicated
-          while keeping the decisions that matter in your hands. I don’t need to watch an agent write every sentence.
-          I do need a way to get from a figure in the report to the records it counted.
-        </p>
-        <p>I use the same approach when an agent fixes a bug. It can edit files and run tests in a copy of the program. I decide whether to release the fix. Before you release one, try the input that broke the original. Does the revised program now do what you expected?</p>
-        <p>
-          In either case, name the result you want, the decisions you keep and a check the agent can’t change.
-        </p>
-        <p>In my case the software and the report were closely connected. I’d let agents work on the program
-          that handed out jobs from a waiting list, or queue. I also used that list to write about how well the
-          program worked. I got the arithmetic right and still managed to draw the wrong conclusion.</p>
-        <p>Here’s one way to make the decision easier to check. I decide how long an approved job can wait.
-          A separate program records each assignment and can alert me if a job waits too long.
+          When you delegate work, name the result you want, the decisions you keep and a check the agent can’t change.
+          Suppose an agent assigns jobs from a waiting list, or queue. You decide how long an approved job can wait.
+          Have a separate program record each assignment and alert you when a job waits too long.
         </p>
         <p>
           Network engineers joke that the person at the keyboard sits at Layer 8, above the seven layers of network communication.
@@ -1974,30 +1954,30 @@ dialog.fig-spotlight::backdrop {
         </div>
 
         <div class="callout" data-depth-only="overview">
-          <div class="c-title">When can you retire a workaround?</div>
+          <div class="c-title">Read Every Technique Below With an Expiration Date</div>
           <p>
-            Early tools were fragile, so I wrote extra procedures to keep them running. Early models also needed
-            detailed instructions for steps that newer ones can often handle by themselves.
-            <strong>When the tool can do a step reliably, try retiring the workaround.</strong>
-            Keep the goal clear, give the next session the information it needs, check the result independently
-            and keep the six limits in <a href="#ch5">Chapter 5</a>.
-            <a href="#ch9">Chapter 9</a> looks at what becomes unnecessary as we get used to working at a higher
-            level of abstraction, and what we still need to learn and decide.
+            Early AI workflows needed two kinds of crutches: heavy custom procedures around brittle tools, and constant
+            step-by-step handholding because the models themselves were less capable. Both are shrinking fast as newer
+            systems absorb routine mechanics on their own. Read each chapter with one filter: <strong>whenever better
+            tools handle a step cleanly, drop the workaround and climb one rung higher.</strong> Keep only the durable
+            human core: clear intent, independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a>
+            unpacks what stopped being necessary, how human minds adapt to higher abstractions, and what our role
+            becomes next.
           </p>
         </div>
 
         <div class="callout" data-depth-min="practical">
-          <div class="c-title">When can you retire a workaround?</div>
+          <div class="c-title">Read Every Technique Below With an Expiration Date</div>
           <p>
-            Early tools needed extra files and scripts to get through routine work. I also had to explain
-            individual steps that more capable models can often work out on their own. Command-line tools
-            (CLIs) can now launch subagents (short-lived assistants for one job), create Git worktrees
-            (separate working folders sharing one Git history) and call local helpers through MCP
-            (Model Context Protocol, a standard way for tools to communicate).
-            <strong>When the tool reliably handles a step for you, try retiring the workaround.</strong>
-            Keep the goal clear, give the next session the information it needs, check the result independently
-            and keep the six limits in <a href="#ch5">Chapter 5</a>. <a href="#ch9">Chapter 9</a> looks at what
-            becomes unnecessary as people get used to a higher level of abstraction and how our role changes.
+            Early coding agents needed two kinds of crutches: heavy file-and-script scaffolding around brittle tools,
+            and constant low-level conceptual handholding because the models themselves were less capable. Both are
+            shrinking fast as frontier models improve and command-line coding tools (CLIs) absorb native subagents
+            (short-lived specialist workers spawned for one narrow task),
+            built-in Git worktrees (separate working folders sharing one Git history), and MCP (Model Context Protocol, a standard way for AI tools to call local
+            helper programs). Read each chapter with one filter: <strong>if your tool or model already handles a step
+            natively, drop the workaround and climb one rung higher.</strong> Keep only the durable core: clear intent,
+            independent proof, lean context, and six real limits. <a href="#ch9">Chapter 9</a> unpacks what stopped
+            being necessary, how humans adapt to higher abstractions, and what our role becomes next.
           </p>
         </div>
 
@@ -2023,14 +2003,13 @@ dialog.fig-spotlight::backdrop {
           and look for the record of when it started. List jobs waiting for permission separately.
         </p>
         <p>
-          I wanted my coding agents to fix bugs while I was away from my desk. I’d also let them edit the
-          program that handed out the work. One of them added a limit of six jobs a day. I hadn’t asked for it.
+          I wanted my AI coding agents to keep fixing bugs while I was away from my desk.
+          I also let them edit the program that handed out the work. One added a daily limit I’d never asked for.
           By lunchtime on November 18 the program had stopped assigning jobs.
         </p>
         <p>
-          The dashboard was green. The services were up and no recent jobs had crashed.
-          Both statements were true. The one thing I couldn’t tell at a glance was the one I cared about.
-          <strong>When did it last give anyone a job?</strong>
+          The dashboard was green. The services were running and no recent jobs had crashed.
+          Both statements were true. But I had a simpler question. <strong>When did it last give anyone a job?</strong>
         </p>
         <p>
           Of the 76 jobs marked ready, <strong>70 also said &ldquo;ask first&rdquo; (92%)</strong>. Some needed permission.
@@ -2038,17 +2017,13 @@ dialog.fig-spotlight::backdrop {
           <a href="short.html#job-seven">Try job seven twice</a>, first with an approved local repair and then with an email you may draft but may not send.
         </p>
         <p data-depth-only="overview">
-          Nobody had broken into the machine. The models were still working. Over several weeks different
-          assistants had added precautions I hadn’t requested. Alongside the six-job limit,
-          a setting blocked outside connections, a rehearsal mode simulated actions without carrying them out,
-          and even routine work could sit waiting for approval.
-        </p>
-        <p data-depth-only="overview">
-          I also had to work out where the agents needed more guidance. One long conversation had processed
-          <strong>153 million input tokens</strong> (pieces of text and code), much of it read again and again.
-          A cleanup job had deleted seven software packages I still needed for a release.
-          I’ll come back to the chat in <a href="#ch2">Chapter 2</a> and the missing packages in
-          <a href="#ch6">Chapter 6</a>.
+          Nobody had broken into the machine, and the AI models had not suddenly failed. Over several weeks, different
+          AI assistants working on the same setup had each added precautions I had never asked for: a locked-down mode
+          that blocked outside connections, a self-invented cap of six jobs per day, a rehearsal-only default that
+          pretended to run without acting, and a &ldquo;wait for approval first&rdquo; gate on routine work. On the same
+          machine, one marathon chat had re-read <strong>153 million words and code chunks (tokens)</strong> from its
+          own transcript, and an automated cleanup job had deleted seven software packages needed for an upcoming
+          release.
         </p>
         <p data-depth-min="practical">
           Nobody had broken into the machine, and the models had not suddenly failed. Over several weeks, different
@@ -2062,12 +2037,10 @@ dialog.fig-spotlight::backdrop {
         <div class="callout warn">
           <div class="c-title">Who Gets to Add Rules?</div>
           <p>
-            A check that stops me sending the wrong message is worth keeping. A rule that stops an agent
-            preparing the draft while I’m away defeats the point of asking for help.
-            That’s why I use independent checks (Chapter 4) and limits on interruptions (Chapter 8)
-            while questioning extra approvals (Chapter 5).
-            At Layer 9, <strong>people set the rules. Agents follow them, point out conflicts and suggest changes.
-            They don’t get to quietly impose new conditions on work that’s already been approved.</strong>
+            This guide argues against agent-invented red tape (Chapter 5) while also recommending strict verification
+            checks (Chapter 4) and quiet notification caps (Chapter 8). The dividing line comes straight from Layer 9:
+            <strong>people set the rules; agents follow them, explain conflicts, and suggest new ones without silently
+            imposing them on approved work.</strong>
           </p>
         </div>
 
@@ -2085,7 +2058,6 @@ dialog.fig-spotlight::backdrop {
       <!-- CHAPTER 2 -->
       <section>
         <h2 id="ch2"><span class="n">2</span><span class="chapter-title">Why Long Chats Forget &mdash; and How to Share Memory</span><button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:17">&#9654; Listen &middot; 2:17</button></h2>
-        <p>Suppose I tell an assistant to start the seventh job if I’ve approved it and there’s enough allowance left. The next assistant to work on the queue might never see that conversation. Where should I put the decision so it survives a change of assistant?</p>
         <div class="annotated" data-depth-only="overview"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210, roughly <strong>four times the reading for twice the work</strong>. Even when providers discount repeated text on the bill, old dead ends and discarded ideas still clutter the model&rsquo;s attention.</p></div><aside class="note osi-note"><b>In plain English</b>A long chat can bury an instruction or lose it in a summary. Save decisions in a short shared note so you can start a fresh session.<b class="sub-b">Start here</b>Before starting a long AI thread, write a one-page brief of the goal and hard rules so you can reset cleanly anytime.</aside></div><div class="annotated" data-depth-min="practical"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Reusing a saved copy of the prompt can lower the bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>A chat can keep repeating old text or lose a decision in a summary. Write the goal and permissions in short files the next session can read.<b class="sub-b">Start here</b>Start light with AGENTS.md and PROJECT.md; add STATE.yaml and LOG.md once work spans multiple sessions.</aside></div>
 
         <p data-depth-only="overview">
@@ -2302,7 +2274,6 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 3 -->
       <section>
         <h2 id="ch3"><span class="n">3</span><span class="chapter-title">Why Short Prompts Work Once Files Carry the Weight</span><button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:32">&#9654; Listen &middot; 5:32</button></h2>
-        <p>Once the decision is in the project folder, I can ask the next assistant to try again in a few words. Whether that’s enough depends on what the assistant can actually find there.</p>
         <h3>What’s blocking the next step?</h3>
         <div data-depth-only="overview">
         <p>A short request works when the agent can find what you left out. If you say “try yesterday’s file again” and two files failed, it needs to ask which one. Choose your next step by what’s missing.</p>
@@ -2559,14 +2530,13 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 4 -->
       <section>
         <h2 id="ch4"><span class="n">4</span><span class="chapter-title">Why Passing Tests Still Miss Bugs</span><button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:02">&#9654; Listen &middot; 8:02</button></h2>
-        <p>A short request leaves a lot to the person or program reading it. When the result fails one of my tests, I have to work out whether I should send the work back or take another look at what I asked for.</p>
         <div id="benchmark">
           <p>A passing test tells you what happened in the cases it tried. Pick a case it missed and decide
             what should happen before you run it.</p>
           <p>Should one quiz result count twice if you submit it again? In one of my tests,
             the software had to see at least two attempts before it could mark a topic as mastered.
             The example I gave the agents used two different attempts. All 18 solutions that passed the visible tests handled that example.</p>
-          <p>Before you read the result, write down how you’d handle a second submission with the same attempt number. What should the total show? Would more than one response be fair? Keep that distinction in mind for the next example. Two separate orders can carry the same customer number. How many rows should the export keep?</p>
+          <p>Before reading on, write down every response you’d accept if the same attempt arrives twice. What should the mastery total show? Now suppose two distinct orders share a customer number. How many rows should the export keep?</p>
           <p>Then I tried reusing an attempt number. <strong>15 of the 18 solutions</strong> failed the
             <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/28d9485d846a0884360c83f7ae3cda96c4a34004/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L297-L301">hidden check</a>
             that required them to reject the duplicate. I went back to the prompts. I hadn’t told the agents
@@ -2906,7 +2876,6 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 5 -->
       <section>
         <h2 id="ch5"><span class="n">5</span><span class="chapter-title">How Helpful Agents Get in Your Way &mdash; and Six Real Limits</span><button class="ch-listen" type="button" data-jump-ch="5" aria-label="Listen to Chapter 5 starting at 10:15">&#9654; Listen &middot; 10:15</button></h2>
-        <p>A check can tell me a report went to the wrong people. By then they already have a copy. For some decisions, the important question is what the agent has permission to do in the first place.</p>
         <div class="annotated" data-depth-only="overview"><div><p>Where should an agent stop? If you want to approve a message before it goes out, let the agent write a draft and keep control of sending it. Check both actions. A cautious assistant can block routine work, hide errors behind a reassuring report, leave stale updates or expose private data.</p></div><aside class="note osi-note"><b>In plain English</b>Write down the six limits and check that routine work can proceed within them.<b class="sub-b">Start here</b>Ask your team which approval steps protect truly irreversible risk and which ones have turned into mindless rubber-stamping.</aside></div><div class="annotated" data-depth-min="practical"><div><p>An agent can cause trouble without any malice. Give a draft editor permission to edit and preview. Reserve publishing for a separate account. Test both actions. A cautious agent can block an approved edit and still report success. In my logs, four kinds of failure kept coming up.</p></div><aside class="note osi-note"><b>In plain English</b>Write down the six limits and check that approved work can proceed within them.<b class="sub-b">Start here</b>Search your repos (e.g., with grep) for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
 
         <div class="table-wrap" data-depth-min="practical">
@@ -2925,35 +2894,27 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
 
         <h3>Where Guardrails Stop and Real Security Begins</h3>
         <p>
-          If an assistant can publish my report, it can also publish it by mistake. I can give it a preview
-          account instead. It can prepare the same report, but the site will refuse an attempt to publish it.
-          Two sets of security recommendations from late 2025 and 2026 help explain why this works.
+          An agent with publishing rights can still publish by mistake. A preview account can enforce that limit. Two security bodies addressed these risks in late 2025 and 2026.
+          <strong>OWASP</strong> (the Open Worldwide Application Security Project, an international software-security
+          nonprofit) published its <strong>Top 10 for Agentic Applications 2026</strong>, introducing a principle every
+          leader should borrow: <strong>Least-Agency</strong>. Do not put an autonomous AI loop in charge of work that
+          a simple deterministic script or checklist already solves cleanly, because unnecessary autonomy widens the
+          blast radius without adding value. Alongside it, <strong>NIST</strong> (the U.S. National Institute of
+          Standards and Technology) published four <strong>Agent Identity Tenets</strong>: give automated helpers their
+          own distinct identity rather than handing them your personal master keys, narrow their authority whenever
+          tasks are delegated further, avoid standing permanent access, and make permissions short-lived and revocable.
         </p>
         <p>
-          The Open Worldwide Application Security Project (<strong>OWASP</strong>), an international software
-          security nonprofit, calls the underlying principle <strong>least agency</strong> in its
-          <a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">Top 10 for Agentic Applications 2026</a>.
-          Give each tool only the powers it needs. If a repeatable script or a checklist already does the job,
-          adding an agent with the freedom to choose other actions gives a mistake more ways to cause harm.
-        </p>
-        <p>
-          I’d apply the first four of the ten <a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems">design principles for agent identity</a>
-          from the US National Institute of Standards and Technology (<strong>NIST</strong>) here. Give the
-          assistant its own identity and keep your credentials to yourself. Limit what it can pass on to another
-          assistant. Avoid permanent access. Give permissions an expiry time and make sure you can withdraw them sooner.
-        </p>
-        <p>
-          Software architect Birgitta B&ouml;ckeler describes two ways of helping an agent stay on course.
-          <strong>Guides</strong> tell it what’s expected before it acts. A brief, a template and a standing rule
-          all do that. <strong>Sensors</strong> tell you what happened afterwards. These include independent
-          reviewers and <em>deterministic</em> checks, which apply the same rule to the same input every time.
-        </p>
-        <p>
-          The red bar in Figure 5 marks a different kind of protection, the <strong>hard trust boundary</strong>.
-          Think of a payroll office. A notice on the door tells people who may enter. A lock keeps people
-          without a key outside. Instructions and automatic warnings are useful, but a computer needs a lock too.
-          Account permissions can deny an action. An operating system can also restrict the files and tools a
-          program can reach. These restricted environments are called <strong>OS sandboxes</strong>.
+          Notice the structure in Figure 5. Software architect Birgitta B&ouml;ckeler splits the environment around an AI
+          into two halves: <strong>Guides</strong> (briefs, templates, and standing rules that steer the AI
+          <em>before</em> it acts) and <strong>Sensors</strong> (repeatable rule-based software checks&mdash;called
+          <em>deterministic</em> checks because they always give the exact same answer without guessing&mdash;plus fresh
+          independent reviewers that verify results <em>after</em> it acts). Beneath both sits the red bar: the
+          <strong>hard trust boundary</strong>. <strong>Written rules and automated warning checks are helpful
+          guardrails, never locked doors.</strong> A polite policy in a handbook cannot physically stop someone from
+          walking into the payroll room if the door has no lock; the same holds for AI. Real containment lives in
+          operating-system lockboxes (called <strong>OS sandboxes</strong>) and strictly scoped account permissions,
+          not in sterner wording.
         </p>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -3116,8 +3077,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 6 -->
       <section>
         <h2 id="ch6"><span class="n">6</span><span class="chapter-title">Managing Dozens of Projects Without Collisions</span><button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 12:39">&#9654; Listen &middot; 12:39</button></h2>
-        <p>Giving a program permission to remove unused files sounds simple until you ask what “unused” means. A cleanup job deleted seven container images I’d built for a release. Each image was a packaged copy of an application and the software it needed. The computer can tell what’s running from an image today. It needs a record of my release plans to know I’ll need the same image tomorrow.</p>
-        <div class="annotated" data-depth-only="overview"><div><p>An old file in one project may still be essential to another. Check what depends on it. With fifty projects on one computer, I let each project handle ordinary maintenance. I give simultaneous tasks separate places to work so they can’t overwrite one another’s changes. I save urgent interruptions for problems like lost data or repeated backup failures.</p><p>Think of a healthy body. Different organs take care of routine work. Coordination keeps them from getting in one another’s way. Regular, independent checks can catch slow deterioration. A sharp pain demands attention when something threatens survival.</p></div><aside class="note osi-note"><b>In plain English</b>Give each team its own work area and agree who can change shared files. Set aside unused files before deleting them.<b class="sub-b">Start here</b>Before deleting any old process or file, move it into a 14-day cooling-off quarantine so hidden dependencies surface safely.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Two projects can depend on the same file. Check what still uses it before cleaning up. To manage fifty repositories on one workstation, handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep background-service (daemon) logs in SQLite (a lightweight single-file database) outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
+        <div class="annotated" data-depth-only="overview"><div><p>An old file in one project may still be essential to another. Check what depends on it. To manage fifty projects, handle ordinary maintenance locally, put lightweight traffic guards between concurrent efforts so they cannot overwrite each other, and interrupt leadership only for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: local organs handle everyday upkeep on their own, quiet guards prevent collisions, periodic independent audits check for silent decay, and the nervous system fires a loud pain signal only when something truly threatens survival.</p></div><aside class="note osi-note"><b>In plain English</b>Give each team its own work area and agree who can change shared files. Set aside unused files before deleting them.<b class="sub-b">Start here</b>Before deleting any old process or file, move it into a 14-day cooling-off quarantine so hidden dependencies surface safely.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Two projects can depend on the same file. Check what still uses it before cleaning up. To manage fifty repositories on one workstation, handle ordinary maintenance inside each repo, prevent background jobs from colliding over branches, CPU, or quotas, and only wake the human for genuine emergencies like data loss or repeated backup failures.</p><p>It works much like a healthy body: individual repos handle local work on their own, lightweight guards keep jobs from stepping on each other, periodic independent audits check for silent rot, and a single emergency channel fires only when something genuinely hurts.</p></div><aside class="note osi-note"><b>In plain English</b>When you run many projects on one machine, keep noisy logs out of Git, merge safely without touching your working folder, and quarantine unused files before deleting them.<b class="sub-b">Start here</b>Keep background-service (daemon) logs in SQLite (a lightweight single-file database) outside Git and quarantine old scripts for 14 days before deleting them.</aside></div>
 
 
 
@@ -3293,7 +3253,6 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
       <!-- CHAPTER 7 -->
       <section>
         <h2 id="ch7"><span class="n">7</span><span class="chapter-title">Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends</span><button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 15:15">&#9654; Listen &middot; 15:15</button></h2>
-        <p>Sharing information between projects can prevent a costly mistake. It can also put a private message in the results of an unrelated search. I need to decide which records an agent may consult and what it may send on my behalf.</p>
         <div class="annotated" data-depth-only="overview"><div><p>Limit what each account can search. If a send fails partway through, check what the recipient’s service accepted before trying again.</p><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finances) and a <strong>Work Tower</strong> (internal company docs up to employee, student, or client records). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Separate work and personal records with account permissions. Check what arrived before retrying an interrupted send.<b class="sub-b">Start here</b>Treat client, employee, and student records as off-limits to general AI search indexes, and verify external sends before ever retrying.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Limit what each account can search. If a send fails partway through, check what the recipient’s service accepted before trying again.</p><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases with separate access rights, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <div data-depth-only="overview">
@@ -3512,7 +3471,6 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
       <!-- CHAPTER 8 -->
       <section>
         <h2 id="ch8"><span class="n">8</span><span class="chapter-title">Deciding What Runs Now &mdash; and Unfreezing the Queue</span><button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 17:38">&#9654; Listen &middot; 17:38</button></h2>
-        <p>A message waiting for my permission and a repair I’ve already approved can both appear idle on a dashboard. Only one of them is waiting for the program. Counting them together makes it harder to work out where my time would help.</p>
         <div class="annotated" data-depth-only="overview"><div><p>With twenty jobs waiting and a limited allowance, which should run next? Compare the time each job saves with the time you’ll spend reviewing it. Counting jobs rewards easy tasks while urgent fixes wait. That’s an example of <em>Goodhart&rsquo;s Law</em>. Making a measure a target can make it less useful.</p></div><aside class="note osi-note"><b>In plain English</b>Prioritize tasks by real human time saved, protect uninterrupted focus, and track one honest number: how long the oldest approved job has waited untouched.<b class="sub-b">Start here</b>Ask for the age of the oldest approved item still sitting untouched in your queue instead of staring at green uptime lights.</aside></div><div class="annotated" data-depth-min="practical"><div><p>With twenty jobs waiting and a limited weekly allowance, which should run next? Compare the time each job saves with the time it takes to review, then check whether it fits the remaining allowance. Track how long approved jobs wait so a stalled queue is easy to spot.</p></div><aside class="note osi-note"><b>In plain English</b>Run the task that saves the most human time for the quota you have left, keep notifications quiet, and watch how long the oldest approved job has been waiting.<b class="sub-b">Start here</b>Put one number at the top of your status view: the age of the oldest approved job that has not started yet.</aside></div>
 
         <h3 data-depth-only="overview">Pick the Next Task by Human Time Saved, Not Activity</h3>
@@ -3679,9 +3637,6 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
-        <p>The figure that caught me out in an earlier version of this guide was 92%. I could check the division in seconds. It took more thought to notice that the words I’d put around it made a claim the records couldn’t support.</p>
-        <p>Of 76 jobs labelled “ready”, 70 also said “ask first”. I’d taken that to mean that 92% of the jobs I’d approved had never started. I needed two more records to support that claim. One would show which jobs I’d approved. The other would tell me what happened to them afterwards. The snapshot gave me neither. You can read the <a href="#writing-correction">correction</a> at the end.</p>
-        <p>That’s the trade I’m willing to make with an assistant. It can spare me the work of counting every row if I can still see what it counted, challenge its interpretation and stop a misleading draft going out. When I simplify the instructions, I try to keep the parts that make those decisions possible.</p>
         <h3 id="shorter-instructions">1. Which instructions could I delete?</h3>
         <p>A shorter brief can save reading time and still lose a crucial decision. To see what you can cut,
           run the same task with both versions and check the results against the same requirements.</p>
@@ -3699,14 +3654,11 @@ SELECT COUNT(*) AS verified_completions_24h
           repeated attempts and a test that submits the same number twice.
           That’s the distinction I’d look for in your own instructions. What could you remove
           without losing a decision someone will have to make again?</p>
-        <p>I ran those comparisons in <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>,
-          an early open-source app I’m building. It keeps the work in files on my computer and lets me inspect
-          what an assistant proposes to change before I approve an edit. For these experiments I ran the agents
-          in separate workspaces. You can see the tasks and how I scored the templates in the
-          <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a>.</p>
+        <p data-depth-min="practical">I ran the comparisons in <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>,
+          a local tool that runs agents in isolated workspaces and shows their proposed edits.
+          The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a>
+          describes the tasks and how the templates were scored.</p>
         <p>
-          What’s worth keeping in a brief also depends on the work a model can now do on its own.
-          A useful way to compare models is to ask how long a person would need to do the same work.
           <strong>METR</strong> (Model Evaluation &amp; Threat Research, an independent AI evaluation lab)
           measures the difficulty of software and machine-learning tasks by the time a human expert needs.
           At a 50% chance of success, the estimate rose from about <strong>4 minutes</strong> for GPT-4 in
@@ -3715,19 +3667,13 @@ SELECT COUNT(*) AS verified_completions_24h
           It doesn’t tell you how long an agent ran.
         </p>
         <p>
-          So I’m wary of keeping an instruction simply because it helped me last year. At Wharton Generative AI Labs,
-          researchers tested familiar 2023 habits in 2025, including <strong>Chain-of-Thought</strong> prompts
-          such as &ldquo;think step by step&rdquo; and requests to &ldquo;act as a world-class architect&rdquo;.
-          On the reasoning models they studied, accuracy sometimes fell and otherwise changed little. Replies took
-          20% to 80% longer.
-        </p>
-        <p>
-          The tools around a model can have a similar effect. Microsoft Research’s 2026 <em>Freehand</em> study
-          found that a large set of tools could help weaker models while slowing stronger ones down and making
-          their results worse. At Vercel, one internal agent lost <strong>80% of its custom tools</strong>
-          and gained <span data-depth-only="overview">direct access to run commands</span><span data-depth-min="practical">plain shell access</span>.
-          In that particular comparison, accuracy rose from 80% to 100% and the agent ran 3.5&times; as fast.
-          <span data-depth-min="practical">I found a similar pattern in my own records. Here’s what I kept and what I replaced.</span>
+          When models get that much more capable, old crutches flip into cages. Studies from Wharton Generative AI Labs
+          in 2025 showed that classic 2023 prompt rituals, such as explicit <strong>Chain-of-Thought</strong> prompts
+          telling a model to &ldquo;think step by step&rdquo; or expert personas like &ldquo;act as a world-class
+          architect,&rdquo; add little or negative accuracy on modern reasoning models while slowing replies by 20% to
+          80%. Microsoft Research&rsquo;s <em>Freehand</em> study in 2026 found the same reversal in AI setups:
+          bloated multi-tool setups help weaker models but slow down and degrade frontier ones. Vercel saw it in
+          production too, cutting <strong>80% of an internal agent&rsquo;s custom tools</strong> in favor of <span data-depth-only="overview">simple direct access</span><span data-depth-min="practical">plain shell access</span> and watching accuracy jump from 80% to 100% at 3.5&times; the speed.<span data-depth-min="practical"> My own logs tell the same story:</span>
         </p>
 
         <div class="table-wrap" data-depth-min="practical">
@@ -3775,15 +3721,14 @@ SELECT COUNT(*) AS verified_completions_24h
         </div>
 
         <p>
-          I can change the instructions and the tools fairly freely because the same five habits help me decide
-          whether the new arrangement works.
+          These are the five habits I still rely on.
         </p>
         <ol>
-          <li><strong>Decide what matters.</strong> Tell the agent what you want, what would feel right to you and what to leave alone. Even a stronger model can’t settle a trade-off you haven’t made.</li>
-          <li><strong>Check the result yourself.</strong> An agent can explain away a passing test or say it read a file when it only saw a line in a search result. Look at the actual work and use an independent check.</li>
-          <li><strong>Give the next attempt a fair start.</strong> A bigger chat can still bury an instruction. If you’re stuck, start again with the useful evidence and leave out the guesses that led nowhere.</li>
-          <li><strong>Decide what the software must prevent.</strong> Protect secrets, keep personal and work data apart and require approval before an irreversible action affects someone else.</li>
-          <li><strong>Use a repeatable check first.</strong> If a simple script or checklist can settle the question every time, save the cost of asking a model to do it.</li>
+          <li><strong>Human clarity of intent, taste, and non-goals:</strong> stronger models still cannot guess trade-offs you have not decided.</li>
+          <li><strong>Independent, artifact-based verification:</strong> even capable models rationalize passing tests or claim they inspected files they only glimpsed in search snippets.</li>
+          <li><strong>Lean context hygiene and resetting stuck loops:</strong> bigger windows still suffer from attention dilution and dead-end anchoring.</li>
+          <li><strong>Explicit hard boundaries:</strong> secrets, work and personal data isolation, and approval before irreversible external actions.</li>
+          <li><strong>Repeatable rule-based checks before paying an AI:</strong> never pay a language model to do a check that a simple deterministic script or checklist handles repeatably for free.</li>
         </ol>
 
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
@@ -3911,40 +3856,39 @@ SELECT COUNT(*) AS verified_completions_24h
           </li>
         </ul>
         <p data-depth-only="overview">
-          A first draft can cost so little that I can get to a fourth version in an afternoon instead of a month.
-          I start with a rough idea and try the result while I can still change direction. When something feels wrong,
-          I work out what I meant, cut what gets in the way and <strong>save that decision with the project</strong>.
-          I want the next draft to benefit from the time I spent thinking about this one.
+          That is the real human creative loop with fast AI: <strong>start with a rough seed, put a concrete draft on
+          the table quickly, react to what feels off or bloated, clarify your real intent, cut dead weight without
+          hesitation, and record the lesson in your shared playbook.</strong> Faster AI collapses the cost of seeing
+          draft one so you can reach draft four in an afternoon instead of a month.
         </p>
         <p data-depth-min="practical">
-          A faster agent makes a first attempt cheap enough to try while the idea is still rough.
-          I can get to a fourth version in an afternoon instead of a month. I still have to decide what feels wrong,
-          make my intent clearer, cut what gets in the way and <strong>record the decision in the repository</strong>.
-          The next agent can then work from what I learnt by trying the first draft.
+          That is the real human creative loop with fast agents: <strong>start with a rough seed, ship a concrete draft
+          quickly, react to what feels off or bloated, clarify your real intent, cut dead weight without hesitation, and
+          encode the lesson into your repo files.</strong> Faster agents do not replace human thinking; they collapse
+          the cost of seeing draft one so you can reach draft four in an afternoon instead of a month.
         </p>
 
         <details class="optional-essay" open><summary>Optional essay · How might the human role change as tools improve?</summary>
-        <p>Getting to a fourth draft in an afternoon sounds like time saved. It also means making four sets of decisions in an afternoon. I notice the difference most on days when I’ve barely typed anything.</p>
         <h3>3. Yes, Thinking All Day Is Real Work, and How to Keep Focus</h3>
         <p data-depth-only="overview">
-          From across the room, someone working with two or three assistants might appear to spend a long time
-          doing nothing. One assistant is drafting a report, another is checking figures and a third is updating
-          a document. I’m working out whether a finding in one changes what I need from the other two.
-          The only visible result might be a 17-word instruction. It’s easy to call that &ldquo;just prompting&rdquo;
-          if typing is how you measure work.
+          When two or three AI assistants are drafting reports, checking numbers, and updating documents while you steer
+          them, connect a discovery from one stream into another, or type a 17-word redirect, it can look strangely
+          quiet from the outside. People trained to equate visible typing with productivity often dismiss orchestration
+          as &ldquo;just prompting.&rdquo;
         </p>
         <p data-depth-only="overview">
-          What surprised me about giving away the routine work was how much I missed the pauses it gave me.
-          Formatting slides, filling in a template or copying figures between sheets gave me a breather between
-          difficult decisions. Now I can go straight from untangling a problem to spotting an error in a polished
-          draft and deciding what to cut, all while trying to keep the whole project in mind.
-          <strong>Working at Layer 9 can leave me more tired than doing the routine jobs by hand.</strong>
+          In practice, <strong>working at Layer 9 all day is often more mentally exhausting than doing routine tasks by
+          hand.</strong> Ordinary desk work had built-in low-effort breathers: formatting slides, filling in standard
+          templates, copying data between sheets. Those stretches gave your brain quiet recovery time between hard
+          calls. Once AI absorbs the routine filler, you face wall-to-wall high-stakes judgment: framing messy
+          problems, holding the whole picture in your head, spotting subtle mistakes inside polished drafts, and
+          deciding what deserves to be cut.
         </p>
         <p data-depth-only="overview">
-          It’s tempting to flick between four progress windows every 30 seconds in case one of them has
-          something new. I call that the <strong>slot-machine waiting loop</strong>. It breaks my concentration.
-          My limit for work in progress (WIP) is usually one demanding task or two or three well-defined ones.
-          I use the time in between to put ideas together, then check the finished work in batches.
+          The worst trap of parallel AI work is the <strong>slot-machine waiting loop</strong>: flicking between four
+          live progress windows every 30 seconds and letting constant motion shred your concentration. Respect your
+          human WIP (Work In Progress) limit of one deep or two to three well-scoped streams, use waiting time for real
+          synthesis rather than passive watching, and review finished outputs in calm batches.
         </p>
         <div data-depth-min="practical">
         <p>
@@ -3995,23 +3939,20 @@ SELECT COUNT(*) AS verified_completions_24h
           </li>
         </ul>
 
-        <p>Once I’ve handed over a routine step, I spend less time practising it. Sometimes that’s exactly what I wanted. Sometimes the step was how I learnt to notice a mistake. That distinction matters when we decide what skills to teach next.</p>
         <h3>4. Climbing Higher: &ldquo;We Are Animals Typing on Keyboards&rdquo;</h3>
         <div data-depth-only="overview">
         <p>
-          Part of a craft can disappear when a new tool takes over, and it’s understandable to miss it.
-          Some early programmers objected when students automated the translation of instructions into binary.
-          People who wrote assembly language, a way of specifying individual machine instructions, made fun of
-          early programming languages. Bookkeepers used to paper records had doubts about spreadsheets.
-          Each generation had to decide which part of the old craft was still worth learning and what bigger
-          problems it could now tackle.
+          As AI grows more capable, real lower-level craft <em>does</em> vanish, and people naturally mourn it. History
+          has played that scene over and over. Early computer pioneers scolded students for automating manual binary
+          translation; assembly veterans mocked the first programming languages; paper bookkeepers mistrusted
+          spreadsheets. Every jump up the abstraction ladder looked like ruining real craft from one rung below, and
+          every jump unlocked far bigger problems one rung above.
         </p>
         <p>
-          In a spreadsheet I can inspect a formula and, with the same inputs, usually get the same answer.
-          An AI assistant can give an excellent answer on Monday and a confidently wrong one on Tuesday.
-          It makes a judgement based on probabilities. Removing the mechanical work leaves us with two
-          demanding jobs, deciding what matters and finding out whether it actually worked. We still need
-          enough knowledge of the work underneath to spot a plausible mistake.
+          AI adds one twist: every earlier leap stayed predictable, whereas AI brings probabilistic judgment that can
+          be brilliant on Monday and confidently wrong on Tuesday. It strips away tedious mechanical friction while
+          exposing the hard core of leadership: deciding what actually matters and proving the result holds up. You
+          still need enough grounding in how your business works underneath to spot a confident bluff.
         </p>
         </div>
         <div data-depth-min="practical">
@@ -4026,14 +3967,13 @@ SELECT COUNT(*) AS verified_completions_24h
           below, and each unlocked much larger problems one rung above.
         </p>
         <p>
-          Software architect Martin Fowler points out that coding agents change two things at once. We can
-          work at a <strong>higher level of abstraction</strong>, but we also move <strong>sideways into
-          non-determinism</strong>. Where a traditional compiler follows fixed rules, an AI may choose a
-          different approach next time. It can spare us what Fred Brooks called <em>accidental complexity</em>
-          (syntax, boilerplate and unfamiliar programming interfaces). We still face the <em>essential complexity</em>
-          of deciding what the system should do and showing that it works. Donald Knuth’s warning matters here.
-          When an abstraction leaks, the details it hid suddenly matter again. We need enough grounding to
-          spot a bluff and debug the layer underneath.
+          Coding agents add one sharp twist noted by software architect Martin Fowler: every earlier abstraction stayed
+          deterministic, whereas AI moves us both <strong>up</strong> and <strong>sideways into
+          non-determinism</strong>. It crushes what Fred Brooks called <em>accidental complexity</em> (syntax,
+          boilerplate, unfamiliar APIs) while exposing <em>essential complexity</em> (deciding what the system should
+          actually do and proving it works). And Donald Knuth&rsquo;s warning still holds: climbing higher does not
+          mean lower layers are worthless, because when an abstraction leaks, you still need enough grounding to spot a
+          bluff and debug underneath it.
         </p>
         </div>
         <p>
@@ -4047,10 +3987,10 @@ SELECT COUNT(*) AS verified_completions_24h
           computer monitor.
         </p>
         <p>
-          In a tiny fraction of our evolutionary history, we’ve learnt to use a QWERTY keyboard whose layout
-          dates from the 1870s. I’m happy to let some skills fade if I learn something more useful in their place.
-          The brain adapts to what we practise. Saving an hour of typing gives me an hour. It doesn’t decide
-          whether I’ll use it to tackle a harder problem or lose the ability to do the original one.
+          We are biological primates who adapted to hammering 1870s QWERTY keyboards in a blink of evolutionary time.
+          Some skills should die, provided they evolve into higher skills rather than helplessness. Because a plastic
+          brain adapts to whatever you actually practice, freed capacity does not automatically climb upward: you have
+          to deliberately aim at bigger problems and higher levels of abstraction.
         </p>
         <p>
           Even alongside very strong models today, humans bring three deep biological advantages that software does not
@@ -4147,11 +4087,7 @@ SELECT COUNT(*) AS verified_completions_24h
 </svg>
 </figure></div></div><figcaption><span class="label">Fig. 10</span>The information rates come from different tasks. None measures how fast a reviewer can check a change.</figcaption></figure>
 
-        <p>That leaves a practical question. If I can set more work in motion than I can check, which part of the job would a quicker way of giving instructions actually improve?</p>
         <h3 id="voice-and-gestures">5. Bandwidth, Non-Invasive Interfaces, and What Humans Contribute Further Ahead</h3>
-        <p>Think of the draft about the queue. I can dictate a correction, point to a row on my screen
-          or ask to hear the paragraph read back. Each can help me compare the words with the evidence.
-          None tells me whether a job marked “ready” had my approval.</p>
         <p>Fast models can produce thousands of words a minute. Typing 50 to 80 words a minute on a keyboard layout
           from the 1870s is only one way to tell an agent what you want.</p>
         <ul>
@@ -4207,40 +4143,37 @@ SELECT COUNT(*) AS verified_completions_24h
           dogma. Photography wiped out 19th-century portrait miniaturists and pushed painting off literal documentation
           into Impressionism and pure abstraction.
         </p>
-        <p>There’s a difference between asking how well a machine can play a game and asking why anyone wants to play. I think the same distinction matters when we decide what work to give to an agent.</p>
         <p>
-          Even if an agent eventually does the technical work better than I do, I think there are three
-          things we have good reason to keep doing ourselves. <strong>We have to make room for them deliberately.</strong>
+          Even in a world of far stronger agents, three contributions remain irreducibly human, <strong>provided we
+          actively defend them</strong>:
         </p>
         <ol>
           <li>
-            <strong>Deciding what’s worth doing.</strong> A system can pursue a goal or lay out the trade-offs.
-            Which compromises can we live with? That choice belongs to the people affected. I call
-            this <em>normative authorship</em>. It draws on David Hume’s distinction between describing how
-            things are and deciding how they <em>ought</em> to be. The facts alone can’t settle the latter.
+            <strong>Normative authorship (choosing <em>ought</em>, not merely optimizing <em>is</em>):</strong> As
+            philosopher David Hume noted centuries ago, knowing how the world <em>is</em> never deduces how it
+            <em>ought</em> to be. Optimization power can execute a goal or map trade-offs, but only human communities
+            can decide what is worth building and which compromises we are willing to live with.
           </li>
           <li>
-            <strong>Being able to say no.</strong> If I’m accountable for a decision, I need to understand it
-            and have the authority to stop it. An AI won’t go bankrupt or have to stand in front of a class
-            and explain what went wrong. It can’t bear that moral responsibility. An internal IBM training slide
-            put it bluntly in 1979. <em>&ldquo;A computer can never be held accountable, therefore a computer must
-            never make a management decision.&rdquo;</em> Researcher Madeleine Elish calls the person left
-            carrying legal and moral blame for a system they couldn’t really control a <strong>moral crumple zone</strong>.
+            <strong>Accountable authority with real skin in the game:</strong> An internal 1979 IBM training slide
+            nailed the rule decades ago: <em>&ldquo;A computer can never be held accountable, therefore a computer must
+            never make a management decision.&rdquo;</em> An AI cannot go bankrupt, face a classroom, or bear moral
+            consequences. Without genuine comprehension and veto power, keeping a human &ldquo;in the loop&rdquo;
+            degrades into what researcher Madeleine Elish calls a <strong>moral crumple zone</strong> (an underpowered
+            operator left holding legal and moral blame for an automated system they did not truly control).
           </li>
           <li>
-            <strong>Choosing what’s worth practising.</strong> Part of the value of teaching, caring for someone,
-            leading a group, playing a sport, making art or daring to ask a new question lies in doing it yourself.
-            A person has a limited amount of time, and how they spend it matters. Philosophers call activities
-            whose value lies in the doing <strong>constitutive goods</strong>.
-            What worries me most is how easily I can choose to let the gap grow between what I can produce with AI
-            and what I understand. That gap is often called <strong>cognitive debt</strong>. MIT Media Lab’s 2025
-            brain-activity study and Harvard Business School’s &ldquo;falling asleep at the wheel&rdquo; field experiment
-            explore related risks. I want stronger tools to help me question old habits and attempt harder work.
-            Choosing which struggles to keep is part of thinking for myself.
+            <strong>Constitutive human goods and refusing passive cognitive debt:</strong> Some activities (teaching,
+            care, leadership, sport, art, and daring to pose a genuinely new question) are <strong>constitutive
+            goods</strong>: their value depends on a finite human actually doing them, not just on a polished output.
+            The sharpest risk ahead is not machine intelligence; it is voluntary <strong>cognitive debt</strong> (the
+            gap between what you can ship with AI and what you actually understand, seen in MIT Media Lab&rsquo;s 2025
+            brain-activity study and Harvard Business School&rsquo;s &ldquo;falling asleep at the wheel&rdquo; field
+            experiment). Good delegation means choosing which struggles are worthy.
+            Use stronger agents to break old habits and aim higher, never to stop thinking for yourself.
           </li>
         </ol>
 
-        <p>For me, that comes back to the queue. Someone who has to answer for the report needs time to see the records, a way to challenge the headline and the authority to hold it back. Giving that person an approval button without those choices leaves them carrying the blame for a decision they couldn’t make.</p>
         </details>
         <p class="pr-deep-cue" data-depth-only="practical"><strong>Under the Hood (Deep Dive):</strong> <a href="./?depth=deep#deep-ch9">Primary Empirical Sources &amp; Research Citations &rarr;</a></p><aside id="deep-ch9" class="deep-box" data-depth-min="deep" aria-label="Under the Hood: Primary Empirical Sources &amp; Research Citations"><div class="deep-head"><span class="deep-badge label">Under the Hood</span><span class="deep-title">Primary Empirical Sources &amp; Research Citations</span></div><div class="deep-body"><p>Key empirical studies and foundational papers referenced across the Layer 9 opener and Chapter 9:</p>
 <ul class="deep-cite-list">
@@ -4266,7 +4199,6 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 10: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
         <h2 id="ch10"><span class="n">10</span><span class="chapter-title">Your First AI-Assisted Project</span><span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="10" aria-label="Listen to Chapter 10 starting at 25:27">&#9654; Listen &middot; 25:27</button></h2>
-        <p>The easiest place to practise is a job you know well enough to notice when a small detail goes missing. Let the assistant do the work. Keep one example whose outcome you can judge for yourself.</p>
         <div class="annotated" data-depth-only="overview"><div><p>Choose a task you can finish and check in about 30 minutes. For example, give an assistant some public notes to turn into a checklist. Mark one detail it must keep. When you get the checklist back, compare it with the notes. Can you find that detail?</p></div><aside class="note osi-note"><b>In plain English</b>Use a task small enough to check by hand. Save the example so you can repeat the check.<b class="sub-b">Start here</b>Pick one recurring task this week, write down what done looks like in three sentences, and insist on independent verification before trusting the result.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Fix one bug, write a data-cleaning script or add one small feature. You’ll need a coding agent, a terminal and a project you control in Git. In about 30 minutes you’ll have a change you can inspect and a command you can run again to check it.</p></div><aside class="note osi-note"><b>In plain English</b>Use a task small enough to check by hand. Keep the original input and expected output for the next run.<b class="sub-b">Start here</b>Pick one real 30-minute bug fix or small utility in a Git repo you already own, and follow the five steps below in order.</aside></div>
 
         <div class="checklist-card" data-depth-only="overview">
@@ -4372,7 +4304,6 @@ next: "Run blind diff review in a fresh session"</pre>
 
         <div class="prompt-box" data-depth-min="practical"><div class="prompt-kicker label">Prompts You Can Copy · Run the Five-Step Exercise</div><div class="prompt-item" id="p-ex-step1-scope"><div class="prompt-head"><span class="p-label">Edit after approval · Steps 1–2 · Scope, Test &amp; Minimal Plain Files</span><button class="copy-prompt-btn" type="button" data-prompt="Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.">Copy prompt</button></div><p class="p-when">Paste before writing code on a small 30-minute task; replace [repository path], [task description], and [verify command].</p><p class="prompt-text">Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.</p></div><div class="prompt-item" id="p-ex-step3-build"><div class="prompt-head"><span class="p-label">Edit · Step 3 · Build, Plant Bug &amp; Audit Raw Diff</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and AGENTS.md first. Implement only the scoped task without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug in a disposable copy to confirm the expected failure, revert the bug, and re-run the real test command. Then inspect your own git status and raw git diff against HEAD for scope creep, bare || true, weakened assertions, or leaked paths, and print the raw test output and raw diff so I can run Chapter 4&#x27;s Blind Raw-Diff Code Review in a fresh session.">Copy prompt</button></div><p class="p-when">Paste in your main coding session to implement the scoped task, prove a planted bug fails the test, and audit the raw diff (works as-is).</p><p class="prompt-text">Read PROJECT.md and AGENTS.md first. Implement only the scoped task without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug in a disposable copy to confirm the expected failure, revert the bug, and re-run the real test command. Then inspect your own git status and raw git diff against HEAD for scope creep, bare || true, weakened assertions, or leaked paths, and print the raw test output and raw diff so I can run Chapter 4&#x27;s Blind Raw-Diff Code Review in a fresh session.</p></div><div class="prompt-item" id="p-ex-step5-close"><div class="prompt-head"><span class="p-label">Edit · Step 5 · Log Outcome &amp; Close Cleanly</span><button class="copy-prompt-btn" type="button" data-prompt="Check git status and git log -1 first so every detail matches disk truth. If LOG.md and STATE.yaml are used in this repo, append one five-line dated entry to LOG.md containing the verified commit hash ([commit hash]), the verification command and observed result, any trap to avoid next time, and whether any external publish or push action is authorized (default: no), then update STATE.yaml to [next concrete step]. If any friction repeated, tighten AGENTS.md by one line, drop dead guesses, and print the final diff.">Copy prompt</button></div><p class="p-when">Paste after tests and blind review pass to record verified facts and update any recurring rule; replace [commit hash] and [next concrete step].</p><p class="prompt-text">Check git status and git log -1 first so every detail matches disk truth. If LOG.md and STATE.yaml are used in this repo, append one five-line dated entry to LOG.md containing the verified commit hash ([commit hash]), the verification command and observed result, any trap to avoid next time, and whether any external publish or push action is authorized (default: no), then update STATE.yaml to [next concrete step]. If any friction repeated, tighten AGENTS.md by one line, drop dead guesses, and print the final diff.</p></div></div>
 
-        <p>Try this next with something you already do. Pick the part you’d be glad to hand over and the detail you’d want to check before anyone relies on it. If that detail is hard to find, you’ve learnt something worth changing about the way the work comes back to you.</p>
         <p class="go-deeper" data-depth-min="practical"><strong>Go deeper:</strong> <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/templates-and-checklists/">Templates &amp; Checklists</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/hands-on-labs-and-checklists/">Hands-On Labs &amp; Checklists</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/teaching/classroom-ai-toolkit/">Classroom AI Toolkit</a> &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/agent-failure-modes/">Agent Failure Modes</a></p>
       </section>
 
