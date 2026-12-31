@@ -1,8 +1,10 @@
 # Governing AI Agents
 
-An AI agent is a program that uses artificial intelligence to choose its next action. To govern it, decide what it may do on its own, when it must ask permission and how you’ll check the result yourself.
+I like being able to give an AI assistant a job and get on with something else. If I have to repeat every step myself, I haven’t gained much. If all I get back is “Done”, how do I know what I’m putting my name to?
 
-To fix a bug, let the agent edit files and run tests in a copy of your program. You decide whether to release the fix. Run the copy with the input that broke the original. Do you get the result you expected?
+An AI agent is a program that uses artificial intelligence to choose its next action. It can use tools to carry out a task for you. You decide what it may do on its own, when it needs your permission and how you’ll check the result.
+
+I use the same approach when an agent fixes a bug. It can edit files and run tests in a copy of the program. I decide whether to release the fix. Before you release one, try the input that broke the original. Does the revised program now do what you expected?
 
 This guide shows how to share project notes across tools, set permissions and check an agent’s work. Reading requires no account or installation. Some coding examples use Git for version control or run on Linux.
 
