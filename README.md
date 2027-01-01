@@ -9,6 +9,7 @@ This guide shows how to share project notes across tools, set permissions and ch
 I supplied the logs, notes, quotes and rough order. AI agents assembled the text.
 
 - [Read the guide](https://lennertvhoy.github.io/governing-ai-agents/) in Overview, [Practical](https://lennertvhoy.github.io/governing-ai-agents/?depth=practical) or [Deep Dive](https://lennertvhoy.github.io/governing-ai-agents/?depth=deep).
+- [Chapter 9 asks what stays human](https://lennertvhoy.github.io/governing-ai-agents/#ch9) as we move from writing each line to deciding what’s worth building.
 - [Why 36 of 138 cloud runs failed hidden checks](https://lennertvhoy.github.io/governing-ai-agents/#benchmark) and [what happened with shorter instructions](https://lennertvhoy.github.io/governing-ai-agents/#shorter-instructions). Both examples are in the written guide. The recording is optional. [Read the full benchmark](https://lennertvhoy.github.io/field-notes/harness-benchmark/).
 - [Full Overview](https://lennertvhoy.github.io/governing-ai-agents/essay.html) · [Overview PDF](https://lennertvhoy.github.io/governing-ai-agents/essay.pdf) · [Short edition](https://lennertvhoy.github.io/governing-ai-agents/short.html) · [Short PDF](https://lennertvhoy.github.io/governing-ai-agents/short.pdf).
 - **Printable PDF:** [governing-ai-agents-teaching-edition.pdf](https://lennertvhoy.github.io/governing-ai-agents/governing-ai-agents-teaching-edition.pdf) (3.3 MiB, includes full Practical guide + all 7 Under the Hood panels + all 11 diagrams)
@@ -17,7 +18,7 @@ I supplied the logs, notes, quotes and rough order. AI agents assembled the text
 
 ## Chapters
 
-- [Who decides what the agent can do?](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
+- [Before the Techniques: Working at Layer 9](https://lennertvhoy.github.io/governing-ai-agents/#mental-model)
 - [1. When a Green Dashboard Hides a Stuck Queue](https://lennertvhoy.github.io/governing-ai-agents/#ch1) (`0:00`)
 - [2. Why Long Chats Forget, and How to Share Memory](https://lennertvhoy.github.io/governing-ai-agents/#ch2) (`2:17`)
 - [3. Why Short Prompts Work Once Files Carry the Weight](https://lennertvhoy.github.io/governing-ai-agents/#ch3) (`5:32`)
