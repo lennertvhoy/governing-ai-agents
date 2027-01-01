@@ -1594,6 +1594,13 @@ dialog.fig-spotlight::backdrop {
     .depth-tier[aria-checked="true"] span::before {display:none}
   }
  }
+
+@media (max-width: 860px) {
+  .figure .svg-plate { overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .figure .svg-plate svg { min-width: 1180px; max-width: none !important; height: auto; }
+  .fig-tools::before { content: "Swipe diagram sideways or tap Zoom →"; margin-right: auto; font-size: 0.78rem; color: var(--muted); }
+}
+
 </style>
 <style>
         @media screen { main.page#main [id] {scroll-margin-top:4rem} }
@@ -1934,7 +1941,7 @@ dialog.fig-spotlight::backdrop {
         <p data-depth-only="overview">
           In one real session on my desk, a 623-turn chat processed <strong>153.1 million input tokens</strong>
           (the text chunks AI models bill and read by), roughly 408 units read for every 1 unit written. In another
-          incident, launching 11 parallel AI helpers on an expensive model drained a five-hour usage budget from 11% to
+          incident, launching 11 parallel AI helpers on an expensive model pushed a five-hour usage budget from 11% to
           89% in 70 minutes. A fresh chat with a short handoff every 100 to 120 turns can reduce repeat reading.
         </p>
         <p data-depth-min="practical">
@@ -3515,11 +3522,9 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
-        <p>In this guide I call the person directing the agents Layer 9. In the case of my job queue, an agent could change the code. Who got to decide when the program should stop assigning jobs?</p>
-        <p>When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle. I also wrote scripts to get it past the places where the tools let it down.
-          I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
-        <p>If I can ask for a working program in the time I used to spend explaining one function, <strong>what do I want to spend my day doing?</strong>
-          I’ll start with what I tried removing, then come back to <a href="#abstraction">how we think at higher levels of abstraction</a> and <a href="#voice-and-gestures">what we might still choose to do ourselves</a>.</p>
+        <p>Earlier in this guide, an agent edited the job queue that handed out work and added a limit that stopped it. Who gets to decide when that program should stop assigning jobs? In this guide I call the person directing the agents Layer 9.</p>
+        <p>That Layer 9 role shifts as the tools improve. When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle. I also wrote scripts to get it past the places where the tools let it down. I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
+        <p>If I can ask for a working program in the time I used to spend explaining one function, <strong>what do I want to spend my day doing?</strong> First, what I tried removing — then <a href="#abstraction">how we think at higher levels of abstraction</a> and <a href="#voice-and-gestures">what we might still choose to do ourselves</a>.</p>
         <h3 id="shorter-instructions">1. Which instructions could I delete?</h3>
         <p>A shorter brief can save reading time and still lose a crucial decision. To see what you can cut,
           run the same task with both versions and check the results against the same requirements.</p>
@@ -3914,10 +3919,10 @@ SELECT COUNT(*) AS verified_completions_24h
         <figure class="figure"><div class="canvas"><div class="fig-tools"><button class="fig-zoom-btn" type="button">Zoom</button></div><div class="svg-plate"><figure class="diagram">
 <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left panel shows computing climbing the abstraction ladder and two unrelated estimates for decisions and vision that cannot measure review speed; right panel maps human contributions today and further ahead">
   <defs>
-    <marker id="aNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="fig10-aNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
     </marker>
-    <marker id="aTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="fig10-aTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
     </marker>
   </defs>
@@ -3965,7 +3970,7 @@ SELECT COUNT(*) AS verified_completions_24h
   <text x="404" y="153" font-family="Noto Sans, sans-serif" font-size="7.1" font-style="italic" fill="#0F766E">A plastic neocortex adapts rapidly: stop guarding yesterday's keyboard.</text>
 
   <!-- Connector arrow -->
-  <line x1="563" y1="162" x2="563" y2="181" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#aNavy)"/>
+  <line x1="563" y1="162" x2="563" y2="181" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#fig10-aNavy)"/>
   <text x="572" y="175" font-family="Noto Sans, sans-serif" font-size="7.1" font-style="italic" fill="#475569">Even when AI improves on those...</text>
 
   <!-- Box 2: Further Ahead -->
