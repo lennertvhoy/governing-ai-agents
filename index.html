@@ -1689,29 +1689,19 @@ dialog.fig-spotlight::backdrop {
 
 
 .ch10-simple-guide { margin: 1.5rem 0 1.8rem; }
-.ch10-simple-guide h3 { margin-top: 1.6rem; }
-.ch10-simple-guide .step-card {
-  margin: 0.9rem 0;
-  padding: 0.9rem 1.05rem;
-  border: 1px solid var(--rule);
+.ch10-simple-guide h3 { margin-top: 1.8rem; }
+.ch10-simple-guide blockquote {
+  margin: 0.65rem 0 0.85rem;
+  padding: 0.65rem 1rem;
   border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
   background: var(--panel);
+  font-style: normal;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
 }
-.ch10-simple-guide .step-card h4 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--ink); }
-.ch10-simple-guide .step-card p { margin: 0.35rem 0; font-size: 0.95rem; line-height: 1.5; }
-.ch10-simple-guide .step-card code {
-  display: inline-block;
-  margin-top: 0.2rem;
-  padding: 0.45rem 0.65rem;
-  border-radius: 5px;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  font-size: 0.87rem;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
+.ch10-simple-guide blockquote p { margin: 0; }
+
 
 </style>
 </head>
@@ -4531,86 +4521,59 @@ next: "Run blind diff review in a fresh session"</pre>
         </div>
 
         
-        <section class="ch10-simple-guide" aria-label="Dead-simple starter guide for any coding agent and StatePort">
-          <h3>Part A &middot; Dead-Simple Guide (Works With Any Coding Agent)</h3>
-          <p>You do not need a special app to work this way. Any coding agent (Claude Code, Codex, Gemini CLI, OpenCode, Cursor, or Copilot) can read plain files in a folder. Pick the template that matches your project:</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>What you are doing</th><th>Template to copy</th><th>Use it for</th></tr></thead>
-              <tbody>
-                <tr><td>Building software or scripts</td><td><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a></td><td>Code, tools, websites, and automation</td></tr>
-                <tr><td>Learning a topic</td><td><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState_Template</a></td><td>Notes, weak spots, and what to review next</td></tr>
-                <tr><td>Preparing a class or workshop</td><td><a href="https://github.com/lennertvhoy/CourseState_Template">CourseState_Template</a></td><td>Lessons, exercises, handouts, and checks</td></tr>
-                <tr><td>Running an experiment</td><td><a href="https://github.com/lennertvhoy/ResearchState_Template">ResearchState_Template</a></td><td>Questions, datasets, results, and limits</td></tr>
-                <tr><td>Documenting repeatable ops</td><td><a href="https://github.com/lennertvhoy/RunbookState_Template">RunbookState_Template</a></td><td>Checklists, backups, and recovery steps</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <section class="ch10-simple-guide" aria-label="Practical guide for any coding agent and StatePort">
+          <h3>Starting on your own (any AI agent)</h3>
+          <p>You do not need to be a programmer to work this way. You only need one real thing from your week &mdash; a script, a lesson, a messy folder of notes, an exam you are preparing for, or a procedure you keep repeating &mdash; plus a plain folder of text files that any AI agent (Claude, Codex, Gemini, OpenCode, Cursor, or Copilot) can read. Start by picking the template that fits what you are actually doing:</p>
+          <p>
+            <a href="https://github.com/lennertvhoy/ProjectState_Template"><strong>ProjectState</strong></a> (building software, websites, or tools) &middot;
+            <a href="https://github.com/lennertvhoy/StudyState_Template"><strong>StudyState</strong></a> (learning a subject or prepping for an exam) &middot;
+            <a href="https://github.com/lennertvhoy/CourseState_Template"><strong>CourseState</strong></a> (preparing a class or workshop) &middot;
+            <a href="https://github.com/lennertvhoy/ResearchState_Template"><strong>ResearchState</strong></a> (tracking questions, evidence, and limits) &middot;
+            <a href="https://github.com/lennertvhoy/RunbookState_Template"><strong>RunbookState</strong></a> (checklists, backups, and recurring tasks).
+          </p>
 
-          <p>Clone or download one template, open that folder in your coding agent, and follow these five steps in order:</p>
+          <p><strong>1. Say what you want before opening a chat.</strong> Download the template, drop in whatever notes or examples you already have, and ask the agent to read the folder first:</p>
+          <blockquote><p>Read the files in this folder. Help me write down what &ldquo;done&rdquo; looks like in plain language, what must not break, and one real example we can check together. If anything important is missing, ask me up to three short questions.</p></blockquote>
+          <p>Only you know what matters here &mdash; the real deadline, the people reading the result, and the mistake that would actually hurt. Do not let the model guess those for you.</p>
 
-          <div class="step-card">
-            <h4>Step 1 &middot; Write down what &ldquo;done&rdquo; means (2 minutes)</h4>
-            <p><strong>Prompt:</strong> <code>Read the template files in this folder. Help me fill in the goal, what is out of bounds, and one check I can run to prove the task worked. Ask me at most 3 short questions if anything is unclear.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> You know what actually matters. Define the real outcome, name the 1&ndash;2 things that must not break, and supply one real example you can verify by eye.</p>
-          </div>
+          <p><strong>2. Ask for a short plan before it edits anything.</strong> It is much cheaper to fix a bad direction in two lines than after ten files have changed:</p>
+          <blockquote><p>Give me the smallest plan to get to that result. Name only the files you will touch and how we will check whether it worked. Do not change anything yet.</p></blockquote>
+          <p>Cut anything you did not ask for. Make sure the check matches the real world &mdash; for a lesson, can a stranger follow it; for a script, does it handle a messy input; for a report, do the numbers trace back to the source?</p>
 
-          <div class="step-card">
-            <h4>Step 2 &middot; Ask for the smallest plan first (2 minutes)</h4>
-            <p><strong>Prompt:</strong> <code>Propose the smallest plan to reach that goal. List only the files you will touch and the exact check command you will run. Do not edit anything yet.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Cut extras you did not ask for. Make sure the check command tests the real behavior, not just whether the code starts without crashing.</p>
-          </div>
+          <p><strong>3. Let it do one piece at a time.</strong></p>
+          <blockquote><p>Do only the first step of the plan. Leave everything else alone, run the check, and show me the exact output.</p></blockquote>
+          <p>Your job here is restraint and taste. If the same mistake comes back twice, stop patching in the same thread &mdash; start a fresh chat with only the raw error and the relevant file.</p>
 
-          <div class="step-card">
-            <h4>Step 3 &middot; Build one small step (10 minutes)</h4>
-            <p><strong>Prompt:</strong> <code>Carry out step 1 only. Leave unrelated files unchanged. Run the check command and paste the real output.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Keep the scope tight. If the agent loops twice on the same bug, stop that chat and start a fresh one with only the raw error message and the relevant file.</p>
-          </div>
+          <p><strong>4. Check it like someone trying to break it.</strong></p>
+          <blockquote><p>Test the result with one tricky case we have not mentioned yet. Show me what actually happened, including anything that failed or still feels uncertain.</p></blockquote>
+          <p>Never sign off from the summary alone. Open the real output, try the button, read the paragraph out loud, or drop one deliberate error into a copy to see whether your check actually notices it.</p>
 
-          <div class="step-card">
-            <h4>Step 4 &middot; Check it independently (5 minutes)</h4>
-            <p><strong>Prompt:</strong> <code>Check the result against our original goal using one edge case we did not mention yet. Show the exact output, not just a summary.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Look at the real output yourself (open the file, click the button, inspect the number). For important work, plant one tiny deliberate mistake in a copy to confirm the check actually catches it.</p>
-          </div>
+          <p><strong>5. Leave a note for your future self.</strong></p>
+          <blockquote><p>Update the state file with what is genuinely verified and the single next step. Add a short dated note saying what changed, what we checked, and how to undo it.</p></blockquote>
+          <p>Deciding whether to ship, push, send, or stop is always your call &mdash; especially when an action cannot be undone.</p>
 
-          <div class="step-card">
-            <h4>Step 5 &middot; Save a short note for next time (2 minutes)</h4>
-            <p><strong>Prompt:</strong> <code>Update the state file with what is verified and the single next step. Add a 3-line log entry with the check result and how to undo this change.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Decide whether this is good enough to commit, push, or keep iterating. Never delegate irreversible sends, publishing, or deletions blindly.</p>
-          </div>
+          <h3 id="stateport-walkthrough">Running the same workflow in StatePort</h3>
+          <p>If you prefer a single local workspace instead of juggling folders yourself, <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a> wraps those same plain files, approvals, isolated runs, and check receipts in one interface. You can grab the current build on <a href="https://lennertvhoy.github.io/StatePort-Site/download/">Downloads</a> and pick a ready-made starter from the <a href="https://lennertvhoy.github.io/StatePort-Site/catalog/">Starter Catalog</a>.</p>
 
-          <h3 id="stateport-walkthrough">Part B &middot; Doing the Same Workflow in StatePort</h3>
-          <p><a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a> is a local-first workspace that puts those same plain files, approvals, isolated runs, and check receipts behind one simple screen. Check <a href="https://lennertvhoy.github.io/StatePort-Site/download/">Downloads</a> for the current prerelease and the <a href="https://lennertvhoy.github.io/StatePort-Site/catalog/">Starter Catalog</a> for ready-to-use starters.</p>
+          <p>Start by opening one starter and letting the assistant orient itself:</p>
+          <blockquote><p>Read the starter files in this workspace. In three plain sentences, tell me what this project tracks, which checks already exist, and which files are safe to edit.</p></blockquote>
+          <p>You choose the real problem and keep passwords, client records, and employer files completely outside personal model accounts.</p>
 
-          <div class="step-card">
-            <h4>StatePort Step 1 &middot; Open a starter &amp; check the workspace</h4>
-            <p><strong>Prompt:</strong> <code>Inspect the starter files in this workspace. In 3 plain sentences, tell me what this workspace tracks, which checks already exist, and which files are safe to edit.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Pick the starter that matches your real task. Keep passwords, client data, and employer files completely out of personal model accounts.</p>
-          </div>
+          <p>Next, lock down what success looks like before any run starts:</p>
+          <blockquote><p>Record this goal and these limits in the state file. Write down the exact check we will use to judge the finished result, and show me the diff before proceeding.</p></blockquote>
+          <p>This is where your judgment carries the most weight: turning a vague wish into something anyone could verify in half a minute.</p>
 
-          <div class="step-card">
-            <h4>StatePort Step 2 &middot; Lock the goal &amp; boundaries</h4>
-            <p><strong>Prompt:</strong> <code>Record this goal: [one sentence]. Record these hard limits: [what must not change]. Write the exact acceptance check we will run after editing, then show me the diff before proceeding.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> This is where judgment pays off most. Translate vague wishes (&ldquo;make it better&rdquo;) into one concrete result someone else could verify in 30 seconds.</p>
-          </div>
+          <p>Then run one small change in the isolated workspace:</p>
+          <blockquote><p>Make the smallest change that meets our goal inside this workspace. Run the check and leave the result waiting for review.</p></blockquote>
+          <p>Read the actual proposed diff before approving. Push back on extra toggles, unnecessary complexity, or changes you never asked for.</p>
 
-          <div class="step-card">
-            <h4>StatePort Step 3 &middot; Run one bounded change &amp; read the proposal</h4>
-            <p><strong>Prompt:</strong> <code>Make only the smallest change needed for our current goal inside this isolated workspace. Run the acceptance check and leave the result waiting for review.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Inspect the proposed diff in StatePort before approving. Reject extra toggles, unrequested dry-run gates, or edits outside the task scope.</p>
-          </div>
+          <p>Before trusting a green check, test the saved result directly:</p>
+          <blockquote><p>Recheck the saved files without editing them, then try one realistic edge case. Point out honestly anything that still falls short of what I asked for.</p></blockquote>
+          <p>If something breaks, roll back or continue from an earlier saved run in the history instead of piling patches on top of a bad state.</p>
 
-          <div class="step-card">
-            <h4>StatePort Step 4 &middot; Verify the receipt &amp; test an edge case</h4>
-            <p><strong>Prompt:</strong> <code>Recheck the saved files without changing them and test one realistic edge case: [edge case]. Compare the result against the original request and point out any gap honestly.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> Check the actual output and receipt, not just a green badge. If something broke, roll back or continue from an earlier saved run in the history instead of patching blindly.</p>
-          </div>
-
-          <div class="step-card">
-            <h4>StatePort Step 5 &middot; Save a clean checkpoint &amp; choose what&rsquo;s next</h4>
-            <p><strong>Prompt:</strong> <code>Summarize what is verified, what is still unverified, and the one highest-value next step. Update the state file cleanly and print a 3-line reversal note.</code></p>
-            <p><strong>Where you add your expertise &amp; effort:</strong> You own priority. Decide which open item saves you the most real time next, and keep unverified claims clearly marked until tested.</p>
-          </div>
+          <p>Close out cleanly so the next session picks up without repeating itself:</p>
+          <blockquote><p>Update the state file with what is verified, what is still open, and the single most useful next step. Include a short note explaining how to undo this run.</p></blockquote>
+          <p>You decide priority &mdash; what genuinely saves you time next, and what does not deserve another minute.</p>
         </section>
 
         <details class="prompt-box" id="prompts-ch10"><summary class="prompt-kicker label">Prompts You Can Copy · Run the Five-Step Exercise (3)</summary><div class="prompt-item" id="p-ex-step1-scope"><div class="prompt-head"><span class="p-label">Edit after approval · Steps 1–2 · Scope, Test &amp; Minimal Plain Files</span><button class="copy-prompt-btn" type="button" data-prompt="Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.">Copy prompt</button></div><p class="p-when">Paste before writing code on a small 30-minute task; replace [repository path], [task description], and [verify command].</p><p class="prompt-text">Do not edit source code yet. Inspect [repository path] for this small task: [task description]. First propose: (1) a 3-sentence definition of done stating input and expected output, (2) what is out of scope, and (3) one failing-first command ([verify command]). Once I approve, create minimal PROJECT.md and AGENTS.md files at the repo root (recording the test command, my six hard limits, a ban on unrequested DRY_RUN flags or bare || true, and the cold-reader gate for public text; add STATE.yaml and LOG.md only if this spans multiple sessions) and show the diff.</p></div><div class="prompt-item" id="p-ex-step3-build"><div class="prompt-head"><span class="p-label">Edit · Step 3 · Build, Plant Bug &amp; Audit Raw Diff</span><button class="copy-prompt-btn" type="button" data-prompt="Read PROJECT.md and AGENTS.md first. Implement only the scoped task without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug in a disposable copy to confirm the expected failure, revert the bug, and re-run the real test command. Then inspect your own git status and raw git diff against HEAD for scope creep, bare || true, weakened assertions, or leaked paths, and print the raw test output and raw diff so I can run Chapter 4&#x27;s Blind Raw-Diff Code Review in a fresh session.">Copy prompt</button></div><p class="p-when">Paste in your main coding session to implement the scoped task, prove a planted bug fails the test, and audit the raw diff (works as-is).</p><p class="prompt-text">Read PROJECT.md and AGENTS.md first. Implement only the scoped task without touching unrelated files or adding unrequested dry-run switches. Run the real test command, plant one temporary boundary bug in a disposable copy to confirm the expected failure, revert the bug, and re-run the real test command. Then inspect your own git status and raw git diff against HEAD for scope creep, bare || true, weakened assertions, or leaked paths, and print the raw test output and raw diff so I can run Chapter 4&#x27;s Blind Raw-Diff Code Review in a fresh session.</p></div><div class="prompt-item" id="p-ex-step5-close"><div class="prompt-head"><span class="p-label">Edit · Step 5 · Log Outcome &amp; Close Cleanly</span><button class="copy-prompt-btn" type="button" data-prompt="Check git status and git log -1 first so every detail matches disk truth. If LOG.md and STATE.yaml are used in this repo, append one five-line dated entry to LOG.md containing the verified commit hash ([commit hash]), the verification command and observed result, any trap to avoid next time, and whether any external publish or push action is authorized (default: no), then update STATE.yaml to [next concrete step]. If any friction repeated, tighten AGENTS.md by one line, drop dead guesses, and print the final diff.">Copy prompt</button></div><p class="p-when">Paste after tests and blind review pass to record verified facts and update any recurring rule; replace [commit hash] and [next concrete step].</p><p class="prompt-text">Check git status and git log -1 first so every detail matches disk truth. If LOG.md and STATE.yaml are used in this repo, append one five-line dated entry to LOG.md containing the verified commit hash ([commit hash]), the verification command and observed result, any trap to avoid next time, and whether any external publish or push action is authorized (default: no), then update STATE.yaml to [next concrete step]. If any friction repeated, tighten AGENTS.md by one line, drop dead guesses, and print the final diff.</p></div></details>
