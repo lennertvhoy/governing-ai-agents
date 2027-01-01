@@ -1763,6 +1763,7 @@ dialog.fig-spotlight::backdrop {
         <p class="scope-line">An AI agent uses artificial intelligence to choose its next action. Anyone can read along without an account or installation. Some examples use Git for version control or run on Linux.</p>
         <nav class="hero-paths screen-only" aria-label="Guide">
           <a class="start" href="#mental-model">Start reading &darr;</a>
+          <a href="#ch9">Why this matters (Ch. 9) &rarr;</a>
           <a href="#roadmap">Chapters</a>
           <a href="#prompt-library">38 prompts</a>
           <a href="#audio-guide">Listen<span class="duration"> (28 min)</span></a>
@@ -1800,7 +1801,7 @@ dialog.fig-spotlight::backdrop {
 
     <section id="roadmap" class="roadmap" aria-labelledby="roadmap-heading">
       <div class="roadmap-head">
-        <aside class="start-map-card" aria-label="Plain-words reading guide"><p><strong>Reading this tired or in a hurry?</strong> Each chapter below now opens with a two-sentence <em>In plain words</em> box so you can grasp the point first and skip the deep dive until you want it.</p><p>For the reading order graph, documentation modes, and source checks, open the <a href="reference/">Reference &amp; Provenance</a> page.</p></aside>
+        <aside class="start-map-card" aria-label="Plain-words reading guide"><p><strong>Reading this tired or in a hurry?</strong> Each chapter below now opens with a two-sentence <em>In plain words</em> box so you can grasp the point first and skip the deep dive until you want it.</p><p><strong>New here?</strong> Start with <a href="#ch9">Chapter 9: why any of this matters when AI does the typing</a> — then use Chapters 1&ndash;8 as your toolkit, or inspect the <a href="reference/">Reference &amp; Provenance</a> page.</p></aside>
 <h2 id="roadmap-heading">Chapters</h2>
         <button id="map-toggle" class="screen-only" type="button" aria-controls="chapter-list" aria-expanded="true" hidden>Hide summaries</button>
       </div>
@@ -3855,10 +3856,10 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
-<div class="plain-tldr" role="note" aria-label="Chapter 9 in plain words"><strong>In plain words:</strong> You can give detailed instructions for building a website and still leave visitors struggling to find an exercise. Decide what visitors should be able to do, let your assistant handle the details and check the result yourself.<span class="plain-next"><a href="#ch10">Next: Your first small project</a></span></div>
-        <p>When AI tools improve, the human job shifts upward: instead of guiding every step, you decide what matters and when the work stops. In this guide I call the person holding those decisions Layer 9.</p>
-        <p>When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle, and writing scripts to get past the places where the tools let it down. I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
-        <p>If I can ask for a working program in the time I used to spend explaining one function, <strong>what do I want to spend my day doing?</strong> First, how to tell which instructions you can safely remove — then <a href="#abstraction">how we think at higher levels of abstraction</a> and <a href="#voice-and-gestures">what we might still choose to do ourselves</a>.</p>
+<div class="plain-tldr" role="note" aria-label="Chapter 9 in plain words"><strong>Why this whole guide exists:</strong> AI can now write thousands of words a minute. The real risk is not smarter machines — it is stopping your own thinking while still taking the blame for results you no longer understand. This chapter is the core idea behind Chapters 1&ndash;8: protecting your agency, your judgment, and what you choose to spend your day doing.<span class="plain-next"><a href="#ch10">Next: Try it in your first small project</a></span></div>
+        <p>In 1997, Deep Blue beat Garry Kasparov. By 2025, chess engines crushed every human player alive &mdash; and Chess.com still reached 200 million registered members. The game did not lose its point when the machine got stronger. Choosing what to risk when the clock is running was always the point.</p>
+        <p>Working with AI coding agents puts you in the same spot. You can now ask for a working program in the time you used to spend explaining one function. The keyboard work is shrinking fast; what does not shrink is <strong>deciding what deserves to exist, spotting a confident bluff, and owning the consequences when it ships</strong> &mdash; the human job I call <strong>Layer 9</strong>.</p>
+        <p>That is the real reason to endure the queues, plain files, isolation boundaries, and independent tests in Chapters 1&ndash;8. Not to babysit tools for fun, and not to turn yourself into a blame sponge for a machine you stopped understanding, but to clear away tedious work so your own mind stays sharp for harder problems. Start with the five habits that still hold when the scaffolding fades away &mdash; then see what a first draft exposes, why thinking all day wears you out more than typing, and <a href="#abstraction">what stays human</a> even when models move far beyond <a href="#voice-and-gestures">today&rsquo;s keyboard</a>.</p>
         <h3 id="shorter-instructions">1. Which instructions can you safely delete?</h3>
         <p>A shorter brief saves reading time, yet cutting the wrong sentence can erase a decision someone later has to guess. To test what you can safely remove, run the same task with both versions and score them against the same requirements — <strong>without giving extra points for brevity.</strong></p>
         <p>Keep any rule that captures a real choice or prevents a repeated mistake: for example, a single sentence defining how to handle duplicate submissions plus a test that sends the same input twice. Cut filler and step-by-step hints the tools no longer need.</p>
