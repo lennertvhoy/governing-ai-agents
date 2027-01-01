@@ -1,0 +1,25 @@
+id: gaa-reference
+title: Reference & Provenance
+quadrant: reference
+audience: cold_student
+prerequisites:
+- ch1-queues
+canonical_terms:
+- term: reference & provenance
+  aliases_banned: []
+claim_ids:
+- clm-gaa-001
+- clm-gaa-002
+learning_objective: Inspect claim hashes, prerequisites, and decision records.
+page_path: ./
+visual_plan:
+  engine: graphviz
+  purpose: Inspect claim hashes, prerequisites, and decision records.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: What does Reference & Provenance teach?
+  expected_concept_edge:
+  - gaa_reference
+  - teaches
+  - governing_agents

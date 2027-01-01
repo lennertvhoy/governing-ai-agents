@@ -1,0 +1,24 @@
+id: ch6-projects
+title: 'Ch 6: Many Projects'
+quadrant: howto
+audience: cold_student
+prerequisites:
+- ch2-memory
+canonical_terms:
+- term: many projects
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Run parallel projects without file collisions.
+page_path: ../#ch6
+visual_plan:
+  engine: graphviz
+  purpose: Run parallel projects without file collisions.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 6: Many Projects teach?'
+  expected_concept_edge:
+  - ch6_projects
+  - teaches
+  - governing_agents

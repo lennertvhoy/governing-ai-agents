@@ -1,0 +1,24 @@
+id: ch4-tests
+title: 'Ch 4: Passing Tests'
+quadrant: explanation
+audience: cold_student
+prerequisites:
+- ch3-short-prompts
+canonical_terms:
+- term: passing tests
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Catch bugs that green test scores hide.
+page_path: ../#ch4
+visual_plan:
+  engine: graphviz
+  purpose: Catch bugs that green test scores hide.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 4: Passing Tests teach?'
+  expected_concept_edge:
+  - ch4_tests
+  - teaches
+  - governing_agents

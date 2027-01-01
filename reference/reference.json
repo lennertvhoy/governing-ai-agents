@@ -1,0 +1,79 @@
+{
+  "schema": "pedc-tier1-reference/v1",
+  "site_title": "Governing AI Agents",
+  "built_at_utc": "2027-01-01 02:36 UTC",
+  "quadrant": "reference",
+  "tier": 1,
+  "llm_prose": false,
+  "counts": {
+    "claims": 2,
+    "general_claims": 2,
+    "local_glue_claims": 0,
+    "concepts": 11,
+    "adrs": 1,
+    "stale_claims": 0,
+    "tier2_rebuild_count": 0
+  },
+  "ordered_concepts": [
+    "ch1-queues",
+    "ch2-memory",
+    "ch3-short-prompts",
+    "ch4-tests",
+    "ch5-limits",
+    "ch7-isolation",
+    "ch6-projects",
+    "ch8-priority",
+    "ch9-layer9",
+    "ch10-practice",
+    "gaa-reference"
+  ],
+  "dag_cycles": [],
+  "missing_prerequisites": [],
+  "claims": [
+    {
+      "id": "clm-gaa-001",
+      "statement": "The ecosystem manifest records the live metadata and URLs connecting Governing AI Agents to the hub site.",
+      "kind": "fact",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "ecosystem-manifest.json",
+          "selector": "*",
+          "sha256": "238a718613dc8fc07d1cdb6354802b33916e151e8857d43efbdc2fdd1a668350"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-two-tier-handbook.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    },
+    {
+      "id": "clm-gaa-002",
+      "statement": "All 10 chapters remain anchored at #ch1 through #ch10, each opening with a plain-words summary before deep technical detail.",
+      "kind": "invariant",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "selector": "headings",
+          "sha256": "44f807f5b7d55258f85321739687943f40bbeabacca3af6d3b0c19c7be5dadc5"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-two-tier-handbook.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "0001-two-tier-handbook",
+      "decision": "Keep all 10 chapters, 38 prompts, 11 SVGs, PDFs, and audio intact while adding plain-language summaries, readable scrollable SVGs, and a deterministic Reference & Concept Map.",
+      "rejected_alternative": "Replacing the handbook wholesale or dropping existing stories, prompts, or audio recordings.",
+      "failure_prevented": "Losing verified stories/audio or forcing cold readers to decode tiny 3 px mobile SVGs and dense prose without orientation.",
+      "transferable": true,
+      "date": "2027-01-01"
+    }
+  ],
+  "taste_constraints_count": 3
+}

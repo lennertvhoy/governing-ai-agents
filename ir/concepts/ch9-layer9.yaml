@@ -1,0 +1,26 @@
+id: ch9-layer9
+title: 'Ch 9: Human Layer 9'
+quadrant: explanation
+audience: cold_student
+prerequisites:
+- ch5-limits
+- ch7-isolation
+- ch8-priority
+canonical_terms:
+- term: human layer 9
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Focus human effort on goals, boundaries, and final judgment.
+page_path: ../#ch9
+visual_plan:
+  engine: graphviz
+  purpose: Focus human effort on goals, boundaries, and final judgment.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 9: Human Layer 9 teach?'
+  expected_concept_edge:
+  - ch9_layer9
+  - teaches
+  - governing_agents

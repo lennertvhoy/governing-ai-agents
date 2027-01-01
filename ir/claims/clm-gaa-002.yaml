@@ -1,0 +1,12 @@
+id: clm-gaa-002
+statement: 'All 10 chapters remain anchored at #ch1 through #ch10, each opening with
+  a plain-words summary before deep technical detail.'
+kind: invariant
+transferability: general
+reliability: ast_verified
+source_refs:
+- path: README.md
+  selector: headings
+  sha256: 44f807f5b7d55258f85321739687943f40bbeabacca3af6d3b0c19c7be5dadc5
+adr_ref: docs/adr/0001-two-tier-handbook.yaml
+last_verified: '2027-01-01'

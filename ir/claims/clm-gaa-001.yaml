@@ -1,0 +1,12 @@
+id: clm-gaa-001
+statement: The ecosystem manifest records the live metadata and URLs connecting Governing
+  AI Agents to the hub site.
+kind: fact
+transferability: general
+reliability: ast_verified
+source_refs:
+- path: ecosystem-manifest.json
+  selector: '*'
+  sha256: 238a718613dc8fc07d1cdb6354802b33916e151e8857d43efbdc2fdd1a668350
+adr_ref: docs/adr/0001-two-tier-handbook.yaml
+last_verified: '2027-01-01'

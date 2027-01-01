@@ -1,0 +1,24 @@
+id: ch2-memory
+title: 'Ch 2: Shared Memory'
+quadrant: explanation
+audience: cold_student
+prerequisites:
+- ch1-queues
+canonical_terms:
+- term: shared memory
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Keep decisions in plain files instead of long chat threads.
+page_path: ../#ch2
+visual_plan:
+  engine: graphviz
+  purpose: Keep decisions in plain files instead of long chat threads.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 2: Shared Memory teach?'
+  expected_concept_edge:
+  - ch2_memory
+  - teaches
+  - governing_agents

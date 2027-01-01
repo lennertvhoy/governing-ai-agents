@@ -1,0 +1,13 @@
+id: 0001-two-tier-handbook
+date: '2027-01-01'
+decision: Keep all 10 chapters, 38 prompts, 11 SVGs, PDFs, and audio intact while
+  adding plain-language summaries, readable scrollable SVGs, and a deterministic Reference
+  & Concept Map.
+rejected_alternative: Replacing the handbook wholesale or dropping existing stories,
+  prompts, or audio recordings.
+failure_prevented: Losing verified stories/audio or forcing cold readers to decode
+  tiny 3 px mobile SVGs and dense prose without orientation.
+transferable: true
+affects_claims:
+- clm-gaa-001
+- clm-gaa-002

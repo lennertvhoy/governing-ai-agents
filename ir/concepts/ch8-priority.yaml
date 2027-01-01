@@ -1,0 +1,25 @@
+id: ch8-priority
+title: 'Ch 8: Queue Priority'
+quadrant: howto
+audience: cold_student
+prerequisites:
+- ch1-queues
+- ch6-projects
+canonical_terms:
+- term: queue priority
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Decide what runs now and unfreeze stuck queues.
+page_path: ../#ch8
+visual_plan:
+  engine: graphviz
+  purpose: Decide what runs now and unfreeze stuck queues.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 8: Queue Priority teach?'
+  expected_concept_edge:
+  - ch8_priority
+  - teaches
+  - governing_agents

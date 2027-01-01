@@ -1,0 +1,24 @@
+id: ch10-practice
+title: 'Ch 10: First Project'
+quadrant: tutorial
+audience: cold_student
+prerequisites:
+- ch9-layer9
+canonical_terms:
+- term: first project
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Set up your own file-backed AI project step by step.
+page_path: ../#ch10
+visual_plan:
+  engine: graphviz
+  purpose: Set up your own file-backed AI project step by step.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 10: First Project teach?'
+  expected_concept_edge:
+  - ch10_practice
+  - teaches
+  - governing_agents

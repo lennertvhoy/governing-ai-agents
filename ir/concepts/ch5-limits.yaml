@@ -1,0 +1,24 @@
+id: ch5-limits
+title: 'Ch 5: Six Real Limits'
+quadrant: explanation
+audience: cold_student
+prerequisites:
+- ch4-tests
+canonical_terms:
+- term: six real limits
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Stop agents from blocking work with invented gates.
+page_path: ../#ch5
+visual_plan:
+  engine: graphviz
+  purpose: Stop agents from blocking work with invented gates.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 5: Six Real Limits teach?'
+  expected_concept_edge:
+  - ch5_limits
+  - teaches
+  - governing_agents

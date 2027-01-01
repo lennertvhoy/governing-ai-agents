@@ -1,0 +1,24 @@
+id: ch7-isolation
+title: 'Ch 7: Data Isolation'
+quadrant: explanation
+audience: cold_student
+prerequisites:
+- ch5-limits
+canonical_terms:
+- term: data isolation
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Separate work/personal data and prevent double sends.
+page_path: ../#ch7
+visual_plan:
+  engine: graphviz
+  purpose: Separate work/personal data and prevent double sends.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 7: Data Isolation teach?'
+  expected_concept_edge:
+  - ch7_isolation
+  - teaches
+  - governing_agents

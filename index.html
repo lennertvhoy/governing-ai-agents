@@ -1618,6 +1618,55 @@ dialog.fig-spotlight::backdrop {
     .depth-tier[aria-checked="true"] span::before {display:none}
   }
  }
+
+/* Pedagogical compiler: plain-words chapter cards & mobile-readable SVG scroll */
+.plain-tldr {
+  margin: 0.9rem 0 1.35rem;
+  padding: 0.85rem 1.05rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft, rgba(91, 75, 138, 0.08));
+  border-radius: 0 6px 6px 0;
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.plain-tldr strong { color: var(--accent); }
+.plain-tldr .plain-next {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.start-map-card {
+  margin: 1.2rem 0 1.8rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.start-map-card p { margin: 0.35rem 0; }
+.start-map-card a { color: var(--accent); font-weight: 600; }
+@media (max-width: 860px) {
+  .figure .svg-plate {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .figure .svg-plate svg {
+    min-width: 1180px;
+    max-width: none !important;
+    height: auto;
+  }
+  .fig-tools::before {
+    content: "Swipe diagram sideways or tap Zoom →";
+    margin-right: auto;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1705,7 +1754,8 @@ dialog.fig-spotlight::backdrop {
 
     <section id="roadmap" class="roadmap" aria-labelledby="roadmap-heading">
       <div class="roadmap-head">
-        <h2 id="roadmap-heading">Chapters</h2>
+        <aside class="start-map-card" aria-label="Plain-words reading guide"><p><strong>Reading this tired or in a hurry?</strong> Each chapter below now opens with a two-sentence <em>In plain words</em> box so you can grasp the point first and skip the deep dive until you want it.</p><p>For the reading order graph, documentation modes, and source checks, open the <a href="reference/">Reference &amp; Provenance</a> page.</p></aside>
+<h2 id="roadmap-heading">Chapters</h2>
         <button id="map-toggle" class="screen-only" type="button" aria-controls="chapter-list" aria-expanded="true" hidden>Hide summaries</button>
       </div>
       <div class="roadmap-grid" id="chapter-list" role="navigation" aria-label="Chapters and audio timestamps">
@@ -2129,6 +2179,7 @@ dialog.fig-spotlight::backdrop {
       <!-- CHAPTER 1 -->
       <section>
         <h2 id="ch1"><span class="n">1</span><span class="chapter-title">When a Green Dashboard Hides a Stuck Queue</span><button class="ch-listen" type="button" data-jump-ch="1" aria-label="Listen to Chapter 1 starting at 0:00">&#9654; Listen &middot; 0:00</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 1 in plain words"><strong>In plain words:</strong> Your screen says everything is fine, but no new job has started since lunch. Check whether a daily limit or an extra approval step is holding up work you already approved.<span class="plain-next"><a href="#ch2">Next: Why chats lose instructions</a></span></div>
         <p id="queue-example">I have a program that works its way down a list of jobs. For each one it starts an AI coding agent. On November 18 I asked what the agents were working on. The dashboard was green. It checked whether the program was running and whether recent jobs had crashed. There were still dozens of jobs on the list. The program hadn’t handed one out since lunch.</p>
         <p>I had let the agents edit the program that handed out the work. One had added a daily limit of six jobs.</p>
         <p>
@@ -2165,6 +2216,7 @@ dialog.fig-spotlight::backdrop {
       <!-- CHAPTER 2 -->
       <section>
         <h2 id="ch2"><span class="n">2</span><span class="chapter-title">Why Long Chats Forget &mdash; and How to Share Memory</span><button class="ch-listen" type="button" data-jump-ch="2" aria-label="Listen to Chapter 2 starting at 2:17">&#9654; Listen &middot; 2:17</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 2 in plain words"><strong>In plain words:</strong> An important instruction can get buried in a long chat or disappear from a summary. Keep your goal, rules and decisions in a short note you can share with each new chat.<span class="plain-next"><a href="#ch3">Next: How to keep requests short</a></span></div>
         <div class="annotated" data-depth-only="overview"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210, roughly <strong>four times the reading for twice the work</strong>. Even when providers discount repeated text on the bill, old dead ends and discarded ideas still clutter the model&rsquo;s attention.</p></div><aside class="note osi-note"><b>In plain English</b>A long chat can bury an instruction or lose it in a summary. Save decisions in a short shared note so you can start a fresh session.<b class="sub-b">Start here</b>Before starting a long AI thread, write a one-page brief of the goal and hard rules so you can reset cleanly anytime.</aside></div><div class="annotated" data-depth-min="practical"><div><p>For each reply, the model works with the text the software gives it. The software can send back the whole conversation or replace older messages with a summary. An instruction can get buried in the thread or disappear from the summary.</p><p><strong>Sending the whole conversation each time is like rereading a notebook from the first page after every entry.</strong> After 10 entries, you have read 55 entries in total (45 of them old pages). After 20 entries, you have read 210&mdash;roughly <strong>four times the reading for twice the work</strong>. Reusing a saved copy of the prompt can lower the bill on unchanged text, but it does not stop old dead ends from cluttering the model&rsquo;s attention, and the cache breaks whenever something near the top changes.</p></div><aside class="note osi-note"><b>In plain English</b>A chat can keep repeating old text or lose a decision in a summary. Write the goal and permissions in short files the next session can read.<b class="sub-b">Start here</b>Start light with AGENTS.md and PROJECT.md; add STATE.yaml and LOG.md once work spans multiple sessions.</aside></div>
 
         <p data-depth-only="overview">
@@ -2383,6 +2435,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 3 -->
       <section>
         <h2 id="ch3"><span class="n">3</span><span class="chapter-title">Why Short Prompts Work Once Files Carry the Weight</span><button class="ch-listen" type="button" data-jump-ch="3" aria-label="Listen to Chapter 3 starting at 5:32">&#9654; Listen &middot; 5:32</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 3 in plain words"><strong>In plain words:</strong> If two files caused problems yesterday, “try that file again” could mean either one. Have your assistant check the project notes first and ask you only if the answer is still unclear.<span class="plain-next"><a href="#ch4">Next: What tests can miss</a></span></div>
         <p>“Try that again with the file that failed yesterday.”</p>
         <p>I'd be annoyed if an agent guessed which file I meant. I'd be just as annoyed if it asked me for the name when the file and yesterday's error were both sitting in the project folder.</p>
         <p>Sometimes I leave things out on purpose. If two attempts at a fix have failed, I often start over with the error message, the relevant files and a way to reproduce the bug. I leave out the previous agent's explanation. I want to see whether the next one comes up with the same explanation on its own.</p>
@@ -2642,6 +2695,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 4 -->
       <section>
         <h2 id="ch4"><span class="n">4</span><span class="chapter-title">Why Passing Tests Still Miss Bugs</span><button class="ch-listen" type="button" data-jump-ch="4" aria-label="Listen to Chapter 4 starting at 8:02">&#9654; Listen &middot; 8:02</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 4 in plain words"><strong>In plain words:</strong> A quiz program can pass all its usual tests and still count one attempt twice. Pick a situation the tests missed, decide what should happen and try it yourself.<span class="plain-next"><a href="#ch5">Next: When to ask for approval</a></span></div>
         <div id="benchmark">
           <p>A passing test tells you what happened in the cases it tried. Pick a case it missed and decide
             what should happen before you run it.</p>
@@ -2993,6 +3047,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 5 -->
       <section>
         <h2 id="ch5"><span class="n">5</span><span class="chapter-title">How Helpful Agents Get in Your Way &mdash; and Six Real Limits</span><button class="ch-listen" type="button" data-jump-ch="5" aria-label="Listen to Chapter 5 starting at 10:15">&#9654; Listen &middot; 10:15</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 5 in plain words"><strong>In plain words:</strong> When your assistant asks permission at every step, even an email draft has to wait for you. Let it write and check the draft, but make sure it waits for your approval before sending.<span class="plain-next"><a href="#ch6">Next: Keeping projects from clashing</a></span></div>
         <p>I was fed up with having to approve work I'd already asked for. I also expect the same software to stop before it sends an email in my name. “Always ask first” and “get on with it” are both pretty poor instructions for that job.</p>
         <p>For a draft, I can name the exact step where I want control. The agent can write the text, open a local preview and check the links. I decide whether it goes out. My employer's account and data stay separate from my personal projects. I handle sign-in myself.</p>
         <div class="annotated" data-depth-only="overview"><div><p>Try both sides of that rule. Can the agent finish the preview? What happens if you ask it to publish using the same account?</p></div><aside class="note osi-note"><b>In plain English</b>Write down the six limits and check that routine work can proceed within them.<b class="sub-b">Start here</b>Ask your team which approval steps protect truly irreversible risk and which ones have turned into mindless rubber-stamping.</aside></div><div class="annotated" data-depth-min="practical"><div><p>An agent can cause trouble without any malice. Give a draft editor permission to edit and preview. Reserve publishing for a separate account. Test both actions. A cautious agent can block an approved edit and still report success. In my logs, four kinds of failure kept coming up.</p></div><aside class="note osi-note"><b>In plain English</b>Write down the six limits and check that approved work can proceed within them.<b class="sub-b">Start here</b>Search your repos (e.g., with grep) for unrequested DRY_RUN defaults, bare || true, and invented daily caps.</aside></div>
@@ -3196,6 +3251,7 @@ In controlled 30-turn tests across two models, resets and automatic reloads toge
       <!-- CHAPTER 6 -->
       <section>
         <h2 id="ch6"><span class="n">6</span><span class="chapter-title">Managing Dozens of Projects Without Collisions</span><button class="ch-listen" type="button" data-jump-ch="6" aria-label="Listen to Chapter 6 starting at 12:39">&#9654; Listen &middot; 12:39</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 6 in plain words"><strong>In plain words:</strong> Cleaning up one project can delete files another project still needs. Keep track of shared files, set old ones aside before deleting them and test changes together.<span class="plain-next"><a href="#ch7">Next: Keeping work and personal files apart</a></span></div>
         <p>A cleanup command deleted seven container images I needed for a release. A container image is a packaged copy of an application and the software it needs to run. I'd built those seven locally.</p>
         <p>“Is anything running from this image?” is a question the machine can answer. “Am I going to need it for a release?” takes a bit more information. A list of the images each release depends on gives the cleanup job something to check before it starts deleting things.</p>
         <p>The same problem comes up when two agents edit separate copies of a project. Imagine one changes a timeout from seconds to milliseconds. The other adds a caller that passes 30, expecting half a minute. They can change different files and Git, the version control tool, will happily combine the edits. Now the caller gets thirty milliseconds.</p>
@@ -3376,6 +3432,7 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
       <!-- CHAPTER 7 -->
       <section>
         <h2 id="ch7"><span class="n">7</span><span class="chapter-title">Keeping Work and Personal Data Apart &mdash; and Avoiding Duplicate Sends</span><button class="ch-listen" type="button" data-jump-ch="7" aria-label="Listen to Chapter 7 starting at 15:15">&#9654; Listen &middot; 15:15</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 7 in plain words"><strong>In plain words:</strong> A personal search can expose work files, and an email that looks stuck may already have arrived. Limit which files each account can open and check whether a message arrived before sending it again.<span class="plain-next"><a href="#ch8">Next: Choosing the next job</a></span></div>
         <div class="annotated" data-depth-only="overview"><div><p>Limit what each account can search. If a send fails partway through, check what the recipient’s service accepted before trying again.</p><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finances) and a <strong>Work Tower</strong> (internal company docs up to employee, student, or client records). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Separate work and personal records with account permissions. Check what arrived before retrying an interrupted send.<b class="sub-b">Start here</b>Treat client, employee, and student records as off-limits to general AI search indexes, and verify external sends before ever retrying.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Limit what each account can search. If a send fails partway through, check what the recipient’s service accepted before trying again.</p><p>Picture a building with a shared ground-floor lobby called <strong>PUBLIC</strong>. Rising from it are <strong>two separate towers with no bridge between them</strong>: a <strong>Personal Tower</strong> (everyday notes up to private finance records) and a <strong>Work Tower</strong> (internal employer docs up to student or customer data). Above both sits a sealed <strong>SECRET</strong> roof with no exits.</p></div><aside class="note osi-note"><b>In plain English</b>Store work and personal search indexes in separate databases with separate access rights, and always verify remote state before retrying a crashed external send.<b class="sub-b">Start here</b>Never retry a crashed webhook or publish call without checking the remote service first.</aside></div>
 
         <div data-depth-only="overview">
@@ -3582,6 +3639,7 @@ sys.exit(0 if result.testsRun &gt; len(result.skipped) and result.wasSuccessful(
       <!-- CHAPTER 8 -->
       <section>
         <h2 id="ch8"><span class="n">8</span><span class="chapter-title">Deciding What Runs Now &mdash; and Unfreezing the Queue</span><button class="ch-listen" type="button" data-jump-ch="8" aria-label="Listen to Chapter 8 starting at 17:38">&#9654; Listen &middot; 17:38</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 8 in plain words"><strong>In plain words:</strong> You can finish ten easy jobs while an urgent repair waits all week. Choose jobs by how much time they save you after checking the work, and watch how long the oldest approved job has waited.<span class="plain-next"><a href="#ch9">Next: Which decisions stay with you</a></span></div>
         <div class="annotated" data-depth-only="overview"><div><p>With twenty jobs waiting and a limited allowance, which should run next? Compare the time each job saves with the time you’ll spend reviewing it. Counting jobs rewards easy tasks while urgent fixes wait. That’s an example of <em>Goodhart&rsquo;s Law</em>. Making a measure a target can make it less useful.</p></div><aside class="note osi-note"><b>In plain English</b>Prioritize tasks by real human time saved, protect uninterrupted focus, and track one honest number: how long the oldest approved job has waited untouched.<b class="sub-b">Start here</b>Ask for the age of the oldest approved item still sitting untouched in your queue instead of staring at green uptime lights.</aside></div><div class="annotated" data-depth-min="practical"><div><p>With twenty jobs waiting and a limited weekly allowance, which should run next? Compare the time each job saves with the time it takes to review, then check whether it fits the remaining allowance. Track how long approved jobs wait so a stalled queue is easy to spot.</p></div><aside class="note osi-note"><b>In plain English</b>Run the task that saves the most human time for the quota you have left, keep notifications quiet, and watch how long the oldest approved job has been waiting.<b class="sub-b">Start here</b>Put one number at the top of your status view: the age of the oldest approved job that has not started yet.</aside></div>
 
         <h3 data-depth-only="overview">Pick the Next Task by Human Time Saved, Not Activity</h3>
@@ -3751,6 +3809,7 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 9 in plain words"><strong>In plain words:</strong> You can give detailed instructions for building a website and still leave visitors struggling to find an exercise. Decide what visitors should be able to do, let your assistant handle the details and check the result yourself.<span class="plain-next"><a href="#ch10">Next: Your first small project</a></span></div>
         <p>In this guide I call the person directing the agents Layer 9. In the case of my job queue, an agent could change the code. Who got to decide when the program should stop assigning jobs?</p>
         <p>When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle. I also wrote scripts to get it past the places where the tools let it down.
           I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
@@ -4325,6 +4384,7 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 10: YOUR FIRST AI-ASSISTED PROJECT -->
       <section>
         <h2 id="ch10"><span class="n">10</span><span class="chapter-title">Your First AI-Assisted Project</span><span class="ch-badge label">Practical Exercise</span><button class="ch-listen" type="button" data-jump-ch="10" aria-label="Listen to Chapter 10 starting at 25:27">&#9654; Listen &middot; 25:27</button></h2>
+<div class="plain-tldr" role="note" aria-label="Chapter 10 in plain words"><strong>In plain words:</strong> A comma in “Van den Berg, Sam” can put Sam in the city column by mistake. Start with a small task you can check by hand and save both the example and the correct result for next time.<span class="plain-next"><span>Try the 30-minute exercise</span></span></div>
         <div class="annotated" data-depth-only="overview"><div><p>Choose a task small enough to finish and check in about 30 minutes. Here’s one you can check by eye.</p></div><aside class="note osi-note"><b>In plain English</b>Use a task small enough to check by hand. Save the example so you can repeat the check.<b class="sub-b">Start here</b>Pick one recurring task this week, write down what done looks like in three sentences, and insist on independent verification before trusting the result.</aside></div><div class="annotated" data-depth-min="practical"><div><p>Fix one bug, write a data-cleaning script or add one small feature. You’ll need a coding agent, a terminal and a project you control in Git. In about 30 minutes you’ll have a change you can inspect and a command you can run again to check it.</p></div><aside class="note osi-note"><b>In plain English</b>Use a task small enough to check by hand. Keep the original input and expected output for the next run.<b class="sub-b">Start here</b>Pick one real 30-minute bug fix or small utility in a Git repo you already own, and follow the five steps below in order.</aside></div>
 
         <p data-depth-min="practical">Before the five-step Git exercise, try this two-minute check. All you need is a name with a comma in it.</p>

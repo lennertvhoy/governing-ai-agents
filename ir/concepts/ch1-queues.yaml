@@ -1,0 +1,23 @@
+id: ch1-queues
+title: 'Ch 1: Stuck Queues'
+quadrant: explanation
+audience: cold_student
+prerequisites: []
+canonical_terms:
+- term: stuck queues
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Spot when a green status light hides blocked work.
+page_path: ../#ch1
+visual_plan:
+  engine: graphviz
+  purpose: Spot when a green status light hides blocked work.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 1: Stuck Queues teach?'
+  expected_concept_edge:
+  - ch1_queues
+  - teaches
+  - governing_agents

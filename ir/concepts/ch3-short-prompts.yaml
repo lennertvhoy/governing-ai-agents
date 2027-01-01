@@ -1,0 +1,24 @@
+id: ch3-short-prompts
+title: 'Ch 3: Short Prompts'
+quadrant: howto
+audience: cold_student
+prerequisites:
+- ch2-memory
+canonical_terms:
+- term: short prompts
+  aliases_banned: []
+claim_ids:
+- clm-gaa-002
+learning_objective: Use short prompts once files carry project rules.
+page_path: ../#ch3
+visual_plan:
+  engine: graphviz
+  purpose: Use short prompts once files carry project rules.
+  must_represent_claims:
+  - clm-gaa-002
+assessment_probes:
+- q: 'What does Ch 3: Short Prompts teach?'
+  expected_concept_edge:
+  - ch3_short_prompts
+  - teaches
+  - governing_agents
