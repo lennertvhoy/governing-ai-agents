@@ -1601,6 +1601,26 @@ dialog.fig-spotlight::backdrop {
   .fig-tools::before { content: "Swipe diagram sideways or tap Zoom →"; margin-right: auto; font-size: 0.78rem; color: var(--muted); }
 }
 
+
+.worked-example {
+  margin: 1rem 0 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 0.7rem 1rem;
+}
+.worked-example summary {
+  cursor: pointer;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.worked-example-body {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
 </style>
 <style>
         @media screen { main.page#main [id] {scroll-margin-top:4rem} }
@@ -3522,31 +3542,22 @@ SELECT COUNT(*) AS verified_completions_24h
       <!-- CHAPTER 9: LESS SCAFFOLDING, HIGHER ABSTRACTION (THE HUMAN JOB AT LAYER 9) -->
       <section>
         <h2 id="ch9"><span class="n">9</span><span class="chapter-title">Less Scaffolding, Higher Abstraction: The Human Job at Layer 9</span><button class="ch-listen" type="button" data-jump-ch="9" aria-label="Listen to Chapter 9 starting at 20:05">&#9654; Listen &middot; 20:05</button></h2>
-        <p>Earlier in this guide, an agent edited the job queue that handed out work and added a limit that stopped it. Who gets to decide when that program should stop assigning jobs? In this guide I call the person directing the agents Layer 9.</p>
-        <p>That Layer 9 role shifts as the tools improve. When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle. I also wrote scripts to get it past the places where the tools let it down. I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
-        <p>If I can ask for a working program in the time I used to spend explaining one function, <strong>what do I want to spend my day doing?</strong> First, what I tried removing — then <a href="#abstraction">how we think at higher levels of abstraction</a> and <a href="#voice-and-gestures">what we might still choose to do ourselves</a>.</p>
-        <h3 id="shorter-instructions">1. Which instructions could I delete?</h3>
-        <p>A shorter brief can save reading time and still lose a crucial decision. To see what you can cut,
-          run the same task with both versions and check the results against the same requirements.</p>
-        <p>I tried shorter instructions in two templates.
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a>
-          keeps software project notes in plain files.
-          <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">StudyState</a>
-          keeps track of what to study next. I left the scripts that check the work in place.</p>
-        <p>Both shorter versions scored better overall. The catch is that my scoring system rewards
-          having less to read. <strong>The scores on hidden tests stayed the same</strong> in both comparisons.
-          I had four matched pairs for the project template and two for the study template.
-          Try scoring the same pairs again with no points for brevity. Which version wins if you count only the hidden tests? What else would you need to measure before claiming a benefit on the next task?</p>
-        <p>My first website draft looked like a portfolio. I wanted a teaching notebook. A useful test for the next draft was whether a visitor could find one exercise to try immediately. That’s a decision I’d keep, even in a shorter brief.</p>
-        <p>For the quiz in <a href="#benchmark">Chapter 4</a>, I’d keep one precise sentence about
-          repeated attempts and a test that submits the same number twice.
-          That’s the distinction I’d look for in your own instructions. What could you remove
-          without losing a decision someone will have to make again?</p>
-        <p>I ran the comparisons in <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>,
-          a local tool that runs agents in isolated workspaces and shows their proposed edits.
-          The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a>
-          describes the tasks and how the templates were scored.</p>
-        <p>What I can leave out also depends on how much of the job a newer model can handle on its own.</p>
+        <p>When AI tools improve, the human job shifts upward: instead of guiding every step, you decide what matters and when the work stops. In this guide I call the person holding those decisions Layer 9.</p>
+        <p>When I started working with agents, I spent hours breaking a job into steps small enough for a model to handle, and writing scripts to get past the places where the tools let it down. I can remove some of those scripts now. The more interesting change is how much higher up I can start the conversation.</p>
+        <p>If I can ask for a working program in the time I used to spend explaining one function, <strong>what do I want to spend my day doing?</strong> First, how to tell which instructions you can safely remove — then <a href="#abstraction">how we think at higher levels of abstraction</a> and <a href="#voice-and-gestures">what we might still choose to do ourselves</a>.</p>
+        <h3 id="shorter-instructions">1. Which instructions can you safely delete?</h3>
+        <p>A shorter brief saves reading time, yet cutting the wrong sentence can erase a decision someone later has to guess. To test what you can safely remove, run the same task with both versions and score them against the same requirements — <strong>without giving extra points for brevity.</strong></p>
+        <p>Keep any rule that captures a real choice or prevents a repeated mistake: for example, a single sentence defining how to handle duplicate submissions plus a test that sends the same input twice. Cut filler and step-by-step hints the tools no longer need.</p>
+        <details class="worked-example">
+          <summary><strong>Worked example &amp; evidence:</strong> testing shorter instructions in ProjectState and StudyState</summary>
+          <div class="worked-example-body">
+            <p>I tried shorter instructions in two templates. <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/projectstate/">ProjectState</a> keeps software project notes in plain files. <a href="https://lennertvhoy.github.io/Lenny_Guides/workflows/studystate/">StudyState</a> keeps track of what to study next. I left the scripts that check the work in place.</p>
+            <p>Both shorter versions scored better overall. The catch is that my scoring system rewards having less to read. <strong>The scores on hidden tests stayed the same</strong> in both comparisons. I had four matched pairs for the project template and two for the study template. Try scoring the same pairs again with no points for brevity. Which version wins if you count only the hidden tests? What else would you need to measure before claiming a benefit on the next task?</p>
+            <p>Two concrete rules worth keeping even in a shorter brief: on a website draft, deciding whether a visitor can immediately find one exercise to try; and for the quiz in <a href="#benchmark">Chapter 4</a>, one precise sentence about repeated attempts plus a test that submits the same number twice.</p>
+            <p>I ran the comparisons in <a href="https://lennertvhoy.github.io/StatePort-Site/">StatePort</a>, a local tool that runs agents in isolated workspaces and shows their proposed edits. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a> describes the tasks and how the templates were scored.</p>
+          </div>
+        </details>
+        <p>What you can safely leave out also depends on how much of the job a newer model can handle on its own.</p>
         <p>
           <strong>METR</strong> (Model Evaluation &amp; Threat Research, an independent AI evaluation lab)
           measures the difficulty of software and machine-learning tasks by the time a human expert needs.
